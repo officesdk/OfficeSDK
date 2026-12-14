@@ -1,12 +1,12 @@
 # 产品概览
 
-Office SDK 让桌面与移动应用离线打开、编辑、保存 Word、PowerPoint、Excel 与 PDF 文件，全程不依赖网络服务。它由三个部分组成，调用顺序是 **editor → runtime → kit**。
+OfficeSDK 让桌面与移动应用离线打开、编辑、保存 Word、PowerPoint、Excel 与 PDF 文件，全程不依赖网络服务。它由三个部分组成，调用顺序是 **editor → runtime → kit**。
 
 ## 三个部分
 
 | 部分 | 是什么 | 运行在哪里 | 负责 | 怎么获取 |
 | --- | --- | --- | --- | --- |
-| **editor**（页面整合包） | npm 包 `@officesdk/officesdk-core-editor` | 应用里的 WebView 页面 | 创建 Writer、Presentation、Sheet、PDF 四种编辑器；把用户的编辑变成变化交给宿主；提供 JS API，让 AI 或业务代码修改文档 | `npm install @officesdk/officesdk-core-editor` |
+| **editor**（页面整合包） | npm 包 `@officesdk/officesdk-core-editor` | 应用里的 WebView 页面 | 创建 Writer、Slide、Sheet、PDF 四种编辑器；把用户的编辑变成变化交给宿主；提供 JS API，让 AI 或业务代码修改文档 | `npm install @officesdk/officesdk-core-editor` |
 | **runtime** | 本地文档进程 `offline-kit-runtime`（Windows 为 `.exe`；HarmonyOS 为 N-API 模块 `liboffline_kit.so`） | 应用随附的本地进程（HarmonyOS 上运行在应用进程内） | 持有文件：打开、合并编辑、保存、导出，管理会话与未保存的修改 | GitHub Release 的 `officesdk-core-runtime-<版本>-<target>.tar.gz`，或 `npx offline-kit fetch` |
 | **kit** | 文档引擎 | 目前在 runtime 包里，由 runtime 调用 | 格式转换与渲染：runtime 打开、保存、导出文件时用它在 Office 格式与编辑器内容之间转换 | 目前随 runtime 包提供；独立发布后续提供，见 [kit 文档引擎](./kit.md) |
 
@@ -39,9 +39,9 @@ Office SDK 让桌面与移动应用离线打开、编辑、保存 Word、PowerPo
 <SequenceDiagram flow="ai" lang="zh" />
 
 1. AI 或业务代码把修改要求交给 Host。
-2. Host 调用 editor 的 JS API：Presentation 的 `PowerPoint.run`、Sheet 的区域写入、Writer 的 `Word.run`。
+2. Host 调用 editor 的 JS API：Slide 的 `PowerPoint.run`、Sheet 的区域写入、Writer 的 `Word.run`。
 3. 修改立即显示在编辑器里，并像手工编辑一样经 `change` 事件交给 runtime。
-4. 需要回滚时，Presentation 沿编辑器历史撤销，撤销同样经 `change` 交给 runtime。
+4. 需要回滚时，Slide 沿编辑器历史撤销，撤销同样经 `change` 交给 runtime。
 5. 保存仍由 Host 发 `save`。
 
 调用方法与示例见[用 JS API 修改文档](./ai-editing.md)。

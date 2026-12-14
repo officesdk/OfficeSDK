@@ -1,8 +1,8 @@
 ---
 layout: home
-title: Office SDK
+title: OfficeSDK
 hero:
-  name: Office SDK
+  name: OfficeSDK
   text: 离线文档编辑套件
   tagline: 在你的桌面或移动应用里打开、编辑、保存 Word、PowerPoint、Excel 与 PDF 文件，全程不依赖网络服务。
   actions:
@@ -20,7 +20,7 @@ hero:
       link: /api/
 features:
   - title: editor（页面整合包）
-    details: npm 包 @officesdk/officesdk-core-editor 运行在应用的 WebView 里，创建 Writer、Presentation、Sheet、PDF 四种编辑器，并提供 JS API 让 AI 修改文档。
+    details: npm 包 @officesdk/officesdk-core-editor 运行在应用的 WebView 里，创建 Writer、Slide、Sheet、PDF 四种编辑器，并提供 JS API 让 AI 修改文档。
     link: /guide/ai-editing
   - title: runtime（本地文档进程）
     details: 随应用分发的本地程序，负责打开、合并编辑、保存与导出文件。宿主应用通过标准输入输出与它交换命令帧。

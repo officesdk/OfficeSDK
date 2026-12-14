@@ -1,0 +1,5982 @@
+{
+ "suite": "writer",
+ "namespace": "Word",
+ "modules": [
+  {
+   "id": "document",
+   "title": {
+    "zh": "文档与运行时",
+    "en": "Document and runtime"
+   },
+   "classes": [
+    {
+     "name": "RequestContext",
+     "members": [
+      {
+       "name": "application",
+       "kind": "property",
+       "type": "Application",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "document",
+       "kind": "property",
+       "type": "Document",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Application",
+     "members": [
+      {
+       "name": "createDocument",
+       "kind": "method",
+       "type": "(base64File?: string) => DocumentCreated",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "openDocument",
+       "kind": "method",
+       "type": "(filePath: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "retrieveStylesFromBase64",
+       "kind": "method",
+       "type": "(base64File: string) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Document",
+     "members": [
+      {
+       "name": "addStyle",
+       "kind": "method",
+       "type": "(name: string, type: string) => Style",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "body",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "changeTrackingMode",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "close",
+       "kind": "method",
+       "type": "(closeBehavior?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "contentControls",
+       "kind": "collection",
+       "type": "ContentControlCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "customXmlParts",
+       "kind": "collection",
+       "type": "CustomXmlPartCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteBookmark",
+       "kind": "method",
+       "type": "(name: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAnnotationById",
+       "kind": "method",
+       "type": "(id: string) => Annotation",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getBookmarkRange",
+       "kind": "method",
+       "type": "(name: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getBookmarkRangeOrNullObject",
+       "kind": "method",
+       "type": "(name: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getContentControls",
+       "kind": "method",
+       "type": "(options?: Record<string, unknown>) => ContentControlCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getEndnoteBody",
+       "kind": "method",
+       "type": "() => Body",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFootnoteBody",
+       "kind": "method",
+       "type": "() => Body",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParagraphByUniqueLocalId",
+       "kind": "method",
+       "type": "(id: string) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getSelection",
+       "kind": "method",
+       "type": "() => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getStyles",
+       "kind": "method",
+       "type": "() => StyleCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "importStylesFromJson",
+       "kind": "method",
+       "type": "(stylesJson: string, importedStylesConflictBehavior?: string) => ClientResult<string[]>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertFileFromBase64",
+       "kind": "method",
+       "type": "(base64File: string, insertLocation: string, insertFileOptions?: Record<string, unknown>) => SectionCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onAnnotationClicked",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onAnnotationHovered",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onAnnotationInserted",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onAnnotationPopupAction",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onAnnotationRemoved",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onContentControlAdded",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onParagraphAdded",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onParagraphChanged",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onParagraphDeleted",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "properties",
+       "kind": "property",
+       "type": "DocumentProperties",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "save",
+       "kind": "method",
+       "type": "(saveBehavior?: string, fileName?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "saved",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "search",
+       "kind": "method",
+       "type": "(searchText: string, searchOptions?: Record<string, unknown>) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "sections",
+       "kind": "collection",
+       "type": "SectionCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "settings",
+       "kind": "collection",
+       "type": "SettingCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "DocumentCreated",
+     "members": [
+      {
+       "name": "open",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "properties",
+   "title": {
+    "zh": "文档属性与自定义数据",
+    "en": "Document properties and custom data"
+   },
+   "classes": [
+    {
+     "name": "DocumentProperties",
+     "members": [
+      {
+       "name": "applicationName",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "author",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "category",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "comments",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "company",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "creationDate",
+       "kind": "property",
+       "type": "Date",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "customProperties",
+       "kind": "collection",
+       "type": "CustomPropertyCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "format",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "keywords",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lastAuthor",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lastPrintDate",
+       "kind": "property",
+       "type": "Date",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lastSaveTime",
+       "kind": "property",
+       "type": "Date",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "manager",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "revisionNumber",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "security",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "subject",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "template",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "title",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomProperty",
+     "members": [
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "key",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "value",
+       "kind": "property",
+       "type": "unknown",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomPropertyCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(key: string, value: unknown) => CustomProperty",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteAll",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => CustomProperty",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(key: string) => CustomProperty",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Setting",
+     "members": [
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "key",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "value",
+       "kind": "property",
+       "type": "unknown",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SettingCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(key: string, value: unknown) => Setting",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteAll",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => Setting",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(key: string) => Setting",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomXmlPart",
+     "members": [
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteAttribute",
+       "kind": "method",
+       "type": "(xpath: string, namespaceMappings: Record<string, string>, name: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteElement",
+       "kind": "method",
+       "type": "(xpath: string, namespaceMappings: Record<string, string>) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getXml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertAttribute",
+       "kind": "method",
+       "type": "(xpath: string, namespaceMappings: Record<string, string>, name: string, value: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertElement",
+       "kind": "method",
+       "type": "(xpath: string, xml: string, namespaceMappings: Record<string, string>, index?: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "namespaceUri",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "query",
+       "kind": "method",
+       "type": "(xpath: string, namespaceMappings: Record<string, string>) => ClientResult<string[]>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setXml",
+       "kind": "method",
+       "type": "(xml: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "updateAttribute",
+       "kind": "method",
+       "type": "(xpath: string, namespaceMappings: Record<string, string>, name: string, value: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "updateElement",
+       "kind": "method",
+       "type": "(xpath: string, xml: string, namespaceMappings: Record<string, string>) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomXmlPartCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(xml: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByNamespace",
+       "kind": "method",
+       "type": "(namespaceUri: string) => CustomXmlPartScopedCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(id: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomXmlPartScopedCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(id: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getOnlyItem",
+       "kind": "method",
+       "type": "() => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getOnlyItemOrNullObject",
+       "kind": "method",
+       "type": "() => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "title": {
+    "zh": "正文、段落、区域与节",
+    "en": "Body, paragraphs, ranges and sections"
+   },
+   "classes": [
+    {
+     "name": "Body",
+     "members": [
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "contentControls",
+       "kind": "collection",
+       "type": "ContentControlCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fields",
+       "kind": "collection",
+       "type": "FieldCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "font",
+       "kind": "property",
+       "type": "Font",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "footnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getComments",
+       "kind": "method",
+       "type": "() => CommentCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getContentControls",
+       "kind": "method",
+       "type": "(options?: Record<string, unknown>) => ContentControlCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getHtml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getOoxml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "(rangeLocation?: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getReviewedText",
+       "kind": "method",
+       "type": "(changeTrackingVersion?: string) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getTrackedChanges",
+       "kind": "method",
+       "type": "() => TrackedChangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "inlinePictures",
+       "kind": "collection",
+       "type": "InlinePictureCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertBreak",
+       "kind": "method",
+       "type": "(breakType: string, insertLocation: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertContentControl",
+       "kind": "method",
+       "type": "(contentControlType?: string) => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertFileFromBase64",
+       "kind": "method",
+       "type": "(base64File: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertHtml",
+       "kind": "method",
+       "type": "(html: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertInlinePictureFromBase64",
+       "kind": "method",
+       "type": "(base64EncodedImage: string, insertLocation: string) => InlinePicture",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertOoxml",
+       "kind": "method",
+       "type": "(ooxml: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertParagraph",
+       "kind": "method",
+       "type": "(paragraphText: string, insertLocation: string) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertTable",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number, insertLocation: string, values?: string[][]) => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertText",
+       "kind": "method",
+       "type": "(text: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lists",
+       "kind": "collection",
+       "type": "ListCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "paragraphs",
+       "kind": "collection",
+       "type": "ParagraphCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentBody",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentBodyOrNullObject",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControl",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControlOrNullObject",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentSection",
+       "kind": "property",
+       "type": "Section",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentSectionOrNullObject",
+       "kind": "property",
+       "type": "Section",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "search",
+       "kind": "method",
+       "type": "(searchText: string, searchOptions?: Record<string, unknown>) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "(selectionMode?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "style",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleBuiltIn",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tables",
+       "kind": "collection",
+       "type": "TableCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Paragraph",
+     "members": [
+      {
+       "name": "alignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "attachToList",
+       "kind": "method",
+       "type": "(listId: number, level: number) => List",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "contentControls",
+       "kind": "collection",
+       "type": "ContentControlCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "detachFromList",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fields",
+       "kind": "collection",
+       "type": "FieldCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "firstLineIndent",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "font",
+       "kind": "property",
+       "type": "Font",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "footnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAnnotations",
+       "kind": "method",
+       "type": "() => AnnotationCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getComments",
+       "kind": "method",
+       "type": "() => CommentCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getContentControls",
+       "kind": "method",
+       "type": "(options?: Record<string, unknown>) => ContentControlCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getHtml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNext",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextOrNullObject",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getOoxml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getPrevious",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getPreviousOrNullObject",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "(rangeLocation?: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getReviewedText",
+       "kind": "method",
+       "type": "(changeTrackingVersion?: string) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getText",
+       "kind": "method",
+       "type": "(options?: Record<string, unknown>) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getTextRanges",
+       "kind": "method",
+       "type": "(endingMarks: string[], trimSpacing?: boolean) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getTrackedChanges",
+       "kind": "method",
+       "type": "() => TrackedChangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "inlinePictures",
+       "kind": "collection",
+       "type": "InlinePictureCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertAnnotations",
+       "kind": "method",
+       "type": "(annotations: Record<string, unknown>) => ClientResult<string[]>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertBreak",
+       "kind": "method",
+       "type": "(breakType: string, insertLocation: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertContentControl",
+       "kind": "method",
+       "type": "(contentControlType?: string) => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertFileFromBase64",
+       "kind": "method",
+       "type": "(base64File: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertHtml",
+       "kind": "method",
+       "type": "(html: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertInlinePictureFromBase64",
+       "kind": "method",
+       "type": "(base64EncodedImage: string, insertLocation: string) => InlinePicture",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertOoxml",
+       "kind": "method",
+       "type": "(ooxml: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertParagraph",
+       "kind": "method",
+       "type": "(paragraphText: string, insertLocation: string) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertTable",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number, insertLocation: string, values?: string[][]) => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertText",
+       "kind": "method",
+       "type": "(text: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isLastParagraph",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isListItem",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "leftIndent",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineSpacing",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineUnitAfter",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineUnitBefore",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "list",
+       "kind": "property",
+       "type": "List",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "listItem",
+       "kind": "property",
+       "type": "ListItem",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "listItemOrNullObject",
+       "kind": "property",
+       "type": "ListItem",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "listOrNullObject",
+       "kind": "property",
+       "type": "List",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lists",
+       "kind": "collection",
+       "type": "ListCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "outlineLevel",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "paragraphs",
+       "kind": "collection",
+       "type": "ParagraphCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentBody",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControl",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControlOrNullObject",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTable",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCell",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCellOrNullObject",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableOrNullObject",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rightIndent",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "search",
+       "kind": "method",
+       "type": "(searchText: string, searchOptions?: Record<string, unknown>) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "(selectionMode?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "spaceAfter",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "spaceBefore",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "split",
+       "kind": "method",
+       "type": "(delimiters: string[], trimDelimiters?: boolean, trimSpacing?: boolean) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "startNewList",
+       "kind": "method",
+       "type": "() => List",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "style",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleBuiltIn",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tableNestingLevel",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tables",
+       "kind": "collection",
+       "type": "TableCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "uniqueLocalId",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ParagraphCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getLast",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getLastOrNullObject",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ParagraphFormat",
+     "members": [
+      {
+       "name": "alignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "firstLineIndent",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "keepTogether",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "keepWithNext",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "leftIndent",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineSpacing",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineUnitAfter",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineUnitBefore",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "mirrorIndents",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "outlineLevel",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rightIndent",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "spaceAfter",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "spaceBefore",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "widowControl",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Range",
+     "members": [
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "compareLocationWith",
+       "kind": "method",
+       "type": "(range: Range) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "contentControls",
+       "kind": "collection",
+       "type": "ContentControlCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "expandTo",
+       "kind": "method",
+       "type": "(range: Range) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "expandToOrNullObject",
+       "kind": "method",
+       "type": "(range: Range) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fields",
+       "kind": "collection",
+       "type": "FieldCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "font",
+       "kind": "property",
+       "type": "Font",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "footnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getBookmarks",
+       "kind": "method",
+       "type": "(includeHidden?: boolean, includeAdjacent?: boolean) => ClientResult<string[]>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getComments",
+       "kind": "method",
+       "type": "() => CommentCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getContentControls",
+       "kind": "method",
+       "type": "(options?: Record<string, unknown>) => ContentControlCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getHtml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getHyperlinkRanges",
+       "kind": "method",
+       "type": "() => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextTextRange",
+       "kind": "method",
+       "type": "(endingMarks: string[], trimSpacing?: boolean) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextTextRangeOrNullObject",
+       "kind": "method",
+       "type": "(endingMarks: string[], trimSpacing?: boolean) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getOoxml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "(rangeLocation?: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getReviewedText",
+       "kind": "method",
+       "type": "(changeTrackingVersion?: string) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getSubrange",
+       "kind": "method",
+       "type": "(start: number, length: number) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": "Writer extension: a bounded subrange in Unicode code points, not UTF-16 offsets."
+      },
+      {
+       "name": "getTextRanges",
+       "kind": "method",
+       "type": "(endingMarks: string[], trimSpacing?: boolean) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getTrackedChanges",
+       "kind": "method",
+       "type": "() => TrackedChangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "highlight",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "hyperlink",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "inlinePictures",
+       "kind": "collection",
+       "type": "InlinePictureCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertBookmark",
+       "kind": "method",
+       "type": "(name: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertBreak",
+       "kind": "method",
+       "type": "(breakType: string, insertLocation: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertComment",
+       "kind": "method",
+       "type": "(commentText: string) => Comment",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertContentControl",
+       "kind": "method",
+       "type": "(contentControlType?: string) => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertEndnote",
+       "kind": "method",
+       "type": "(insertText?: string) => NoteItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertField",
+       "kind": "method",
+       "type": "(insertLocation: string, fieldType?: string, text?: string, removeFormatting?: boolean) => Field",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertFileFromBase64",
+       "kind": "method",
+       "type": "(base64File: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertFootnote",
+       "kind": "method",
+       "type": "(insertText?: string) => NoteItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertHtml",
+       "kind": "method",
+       "type": "(html: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertInlinePictureFromBase64",
+       "kind": "method",
+       "type": "(base64EncodedImage: string, insertLocation: string) => InlinePicture",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertOoxml",
+       "kind": "method",
+       "type": "(ooxml: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertParagraph",
+       "kind": "method",
+       "type": "(paragraphText: string, insertLocation: string) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertTable",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number, insertLocation: string, values?: string[][]) => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertText",
+       "kind": "method",
+       "type": "(text: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "intersectWith",
+       "kind": "method",
+       "type": "(range: Range) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "intersectWithOrNullObject",
+       "kind": "method",
+       "type": "(range: Range) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isEmpty",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lists",
+       "kind": "collection",
+       "type": "ListCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "paragraphs",
+       "kind": "collection",
+       "type": "ParagraphCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentBody",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControl",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControlOrNullObject",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTable",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCell",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCellOrNullObject",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableOrNullObject",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "removeHighlight",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "search",
+       "kind": "method",
+       "type": "(searchText: string, searchOptions?: Record<string, unknown>) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "(selectionMode?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "split",
+       "kind": "method",
+       "type": "(delimiters: string[], multiParagraphs?: boolean, trimDelimiters?: boolean, trimSpacing?: boolean) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "style",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleBuiltIn",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tables",
+       "kind": "collection",
+       "type": "TableCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "RangeCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SearchOptions",
+     "members": [
+      {
+       "name": "ignorePunct",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "ignoreSpace",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "matchCase",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "matchPrefix",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "matchSuffix",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "matchWholeWord",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "matchWildcards",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Section",
+     "members": [
+      {
+       "name": "body",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFooter",
+       "kind": "method",
+       "type": "(type: string) => Body",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getHeader",
+       "kind": "method",
+       "type": "(type: string) => Body",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNext",
+       "kind": "method",
+       "type": "() => Section",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextOrNullObject",
+       "kind": "method",
+       "type": "() => Section",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SectionCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => Section",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => Section",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "styles",
+   "title": {
+    "zh": "字符格式与样式",
+    "en": "Character formatting and styles"
+   },
+   "classes": [
+    {
+     "name": "Font",
+     "members": [
+      {
+       "name": "bold",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "color",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "doubleStrikeThrough",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "highlightColor",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "italic",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "name",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "size",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "strikeThrough",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "subscript",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "superscript",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "underline",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Style",
+     "members": [
+      {
+       "name": "baseStyle",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "builtIn",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "font",
+       "kind": "property",
+       "type": "Font",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "inUse",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "linked",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "nameLocal",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "nextParagraphStyle",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "paragraphFormat",
+       "kind": "property",
+       "type": "ParagraphFormat",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "priority",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "quickStyle",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "shading",
+       "kind": "property",
+       "type": "Shading",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tableStyle",
+       "kind": "property",
+       "type": "TableStyle",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "unhideWhenUsed",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "visibility",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "StyleCollection",
+     "members": [
+      {
+       "name": "getByName",
+       "kind": "method",
+       "type": "(name: string) => Style",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByNameOrNullObject",
+       "kind": "method",
+       "type": "(name: string) => Style",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(index: number) => Style",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Shading",
+     "members": [
+      {
+       "name": "backgroundPatternColor",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lists",
+   "title": {
+    "zh": "列表",
+    "en": "Lists"
+   },
+   "classes": [
+    {
+     "name": "List",
+     "members": [
+      {
+       "name": "getLevelParagraphs",
+       "kind": "method",
+       "type": "(level: number) => ParagraphCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getLevelString",
+       "kind": "method",
+       "type": "(level: number) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertParagraph",
+       "kind": "method",
+       "type": "(paragraphText: string, insertLocation: string) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "levelExistences",
+       "kind": "property",
+       "type": "boolean[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "levelTypes",
+       "kind": "property",
+       "type": "string[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "paragraphs",
+       "kind": "collection",
+       "type": "ParagraphCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setLevelAlignment",
+       "kind": "method",
+       "type": "(level: number, alignment: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setLevelBullet",
+       "kind": "method",
+       "type": "(level: number, listBullet: string, charCode?: number, fontName?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setLevelIndents",
+       "kind": "method",
+       "type": "(level: number, textIndent: number, bulletNumberPictureIndent: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setLevelNumbering",
+       "kind": "method",
+       "type": "(level: number, listNumbering: string, formatString?: Array<string | number>) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setLevelStartingNumber",
+       "kind": "method",
+       "type": "(level: number, startingNumber: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ListCollection",
+     "members": [
+      {
+       "name": "getById",
+       "kind": "method",
+       "type": "(id: number) => List",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByIdOrNullObject",
+       "kind": "method",
+       "type": "(id: number) => List",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => List",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => List",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(id: number) => List",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ListItem",
+     "members": [
+      {
+       "name": "getAncestor",
+       "kind": "method",
+       "type": "(parentOnly?: boolean) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAncestorOrNullObject",
+       "kind": "method",
+       "type": "(parentOnly?: boolean) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getDescendants",
+       "kind": "method",
+       "type": "(directChildrenOnly?: boolean) => ParagraphCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "level",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "listString",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "siblingIndex",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "title": {
+    "zh": "表格",
+    "en": "Tables"
+   },
+   "classes": [
+    {
+     "name": "Table",
+     "members": [
+      {
+       "name": "addColumns",
+       "kind": "method",
+       "type": "(insertLocation: string, columnCount: number, values?: string[][]) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addRows",
+       "kind": "method",
+       "type": "(insertLocation: string, rowCount: number, values?: string[][]) => TableRowCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "alignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "autoFitWindow",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteColumns",
+       "kind": "method",
+       "type": "(columnIndex: number, columnCount?: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteRows",
+       "kind": "method",
+       "type": "(rowIndex: number, rowCount?: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "distributeColumns",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fields",
+       "kind": "collection",
+       "type": "FieldCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "font",
+       "kind": "property",
+       "type": "Font",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "footnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getBorder",
+       "kind": "method",
+       "type": "(borderLocation: string) => TableBorder",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCell",
+       "kind": "method",
+       "type": "(rowIndex: number, cellIndex: number) => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCellOrNullObject",
+       "kind": "method",
+       "type": "(rowIndex: number, cellIndex: number) => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCellPadding",
+       "kind": "method",
+       "type": "(cellPaddingLocation: string) => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNext",
+       "kind": "method",
+       "type": "() => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextOrNullObject",
+       "kind": "method",
+       "type": "() => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParagraphAfter",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParagraphAfterOrNullObject",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParagraphBefore",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParagraphBeforeOrNullObject",
+       "kind": "method",
+       "type": "() => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "(rangeLocation?: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "headerRowCount",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "horizontalAlignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertContentControl",
+       "kind": "method",
+       "type": "(contentControlType?: string) => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertParagraph",
+       "kind": "method",
+       "type": "(paragraphText: string, insertLocation: string) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertTable",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number, insertLocation: string, values?: string[][]) => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isUniform",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "mergeCells",
+       "kind": "method",
+       "type": "(topRow: number, firstCell: number, bottomRow: number, lastCell: number) => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "nestingLevel",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentBody",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControl",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControlOrNullObject",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTable",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCell",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCellOrNullObject",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableOrNullObject",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rowCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rows",
+       "kind": "collection",
+       "type": "TableRowCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "search",
+       "kind": "method",
+       "type": "(searchText: string, searchOptions?: Record<string, unknown>) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "(selectionMode?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setCellPadding",
+       "kind": "method",
+       "type": "(cellPaddingLocation: string, cellPadding: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "shadingColor",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "style",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleBandedColumns",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleBandedRows",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleBuiltIn",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleFirstColumn",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleLastColumn",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleTotalRow",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tables",
+       "kind": "collection",
+       "type": "TableCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "values",
+       "kind": "property",
+       "type": "string[][]",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "verticalAlignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "width",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableRow",
+     "members": [
+      {
+       "name": "cellCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "cells",
+       "kind": "collection",
+       "type": "TableCellCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fields",
+       "kind": "collection",
+       "type": "FieldCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "font",
+       "kind": "property",
+       "type": "Font",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "footnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getBorder",
+       "kind": "method",
+       "type": "(borderLocation: string) => TableBorder",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCellPadding",
+       "kind": "method",
+       "type": "(cellPaddingLocation: string) => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNext",
+       "kind": "method",
+       "type": "() => TableRow",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextOrNullObject",
+       "kind": "method",
+       "type": "() => TableRow",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "horizontalAlignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertRows",
+       "kind": "method",
+       "type": "(insertLocation: string, rowCount: number, values?: string[][]) => TableRowCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isHeader",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "merge",
+       "kind": "method",
+       "type": "() => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTable",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "preferredHeight",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rowIndex",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "search",
+       "kind": "method",
+       "type": "(searchText: string, searchOptions?: Record<string, unknown>) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "(selectionMode?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setCellPadding",
+       "kind": "method",
+       "type": "(cellPaddingLocation: string, cellPadding: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "shadingColor",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "values",
+       "kind": "property",
+       "type": "string[][]",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "verticalAlignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableRowCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => TableRow",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => TableRow",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableCell",
+     "members": [
+      {
+       "name": "body",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "cellIndex",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "columnWidth",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteColumn",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteRow",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getBorder",
+       "kind": "method",
+       "type": "(borderLocation: string) => TableBorder",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCellPadding",
+       "kind": "method",
+       "type": "(cellPaddingLocation: string) => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNext",
+       "kind": "method",
+       "type": "() => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextOrNullObject",
+       "kind": "method",
+       "type": "() => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "horizontalAlignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertColumns",
+       "kind": "method",
+       "type": "(insertLocation: string, columnCount: number, values?: string[][]) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertRows",
+       "kind": "method",
+       "type": "(insertLocation: string, rowCount: number, values?: string[][]) => TableRowCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentRow",
+       "kind": "property",
+       "type": "TableRow",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTable",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rowIndex",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setCellPadding",
+       "kind": "method",
+       "type": "(cellPaddingLocation: string, cellPadding: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "shadingColor",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "split",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "value",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "verticalAlignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "width",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableCellCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableBorder",
+     "members": [
+      {
+       "name": "color",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "width",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableStyle",
+     "members": [
+      {
+       "name": "bottomCellMargin",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "cellSpacing",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "leftCellMargin",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rightCellMargin",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "topCellMargin",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "content-controls",
+   "title": {
+    "zh": "内容控件",
+    "en": "Content controls"
+   },
+   "classes": [
+    {
+     "name": "ContentControl",
+     "members": [
+      {
+       "name": "appearance",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "cannotDelete",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "cannotEdit",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "checkboxContentControl",
+       "kind": "property",
+       "type": "CheckboxContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "color",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "comboBoxContentControl",
+       "kind": "property",
+       "type": "ComboBoxContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "contentControls",
+       "kind": "collection",
+       "type": "ContentControlCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(keepContent?: boolean) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "dropDownListContentControl",
+       "kind": "property",
+       "type": "DropDownListContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fields",
+       "kind": "collection",
+       "type": "FieldCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "font",
+       "kind": "property",
+       "type": "Font",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "footnotes",
+       "kind": "collection",
+       "type": "NoteItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getComments",
+       "kind": "method",
+       "type": "() => CommentCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getContentControls",
+       "kind": "method",
+       "type": "(options?: Record<string, unknown>) => ContentControlCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getHtml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getOoxml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "(rangeLocation?: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getReviewedText",
+       "kind": "method",
+       "type": "(changeTrackingVersion?: string) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getTextRanges",
+       "kind": "method",
+       "type": "(endingMarks: string[], trimSpacing?: boolean) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getTrackedChanges",
+       "kind": "method",
+       "type": "() => TrackedChangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "inlinePictures",
+       "kind": "collection",
+       "type": "InlinePictureCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertBreak",
+       "kind": "method",
+       "type": "(breakType: string, insertLocation: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertContentControl",
+       "kind": "method",
+       "type": "(contentControlType?: string) => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertFileFromBase64",
+       "kind": "method",
+       "type": "(base64File: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertHtml",
+       "kind": "method",
+       "type": "(html: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertInlinePictureFromBase64",
+       "kind": "method",
+       "type": "(base64EncodedImage: string, insertLocation: string) => InlinePicture",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertOoxml",
+       "kind": "method",
+       "type": "(ooxml: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertParagraph",
+       "kind": "method",
+       "type": "(paragraphText: string, insertLocation: string) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertTable",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number, insertLocation: string, values?: string[][]) => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertText",
+       "kind": "method",
+       "type": "(text: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lists",
+       "kind": "collection",
+       "type": "ListCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onDataChanged",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onDeleted",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onEntered",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onExited",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "onSelectionChanged",
+       "kind": "event",
+       "type": "EventHandlers",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "paragraphs",
+       "kind": "collection",
+       "type": "ParagraphCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentBody",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControl",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControlOrNullObject",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTable",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCell",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCellOrNullObject",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableOrNullObject",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "placeholderText",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "removeWhenEdited",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "search",
+       "kind": "method",
+       "type": "(searchText: string, searchOptions?: Record<string, unknown>) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "(selectionMode?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "split",
+       "kind": "method",
+       "type": "(delimiters: string[], multiParagraphs?: boolean, trimDelimiters?: boolean, trimSpacing?: boolean) => RangeCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "style",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleBuiltIn",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "subtype",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tables",
+       "kind": "collection",
+       "type": "TableCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tag",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "title",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ContentControlCollection",
+     "members": [
+      {
+       "name": "getByChangeTrackingStates",
+       "kind": "method",
+       "type": "(changeTrackingStates: string[]) => ContentControlCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getById",
+       "kind": "method",
+       "type": "(id: number) => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByIdOrNullObject",
+       "kind": "method",
+       "type": "(id: number) => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByTag",
+       "kind": "method",
+       "type": "(tag: string) => ContentControlCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByTitle",
+       "kind": "method",
+       "type": "(title: string) => ContentControlCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByTypes",
+       "kind": "method",
+       "type": "(types: string[]) => ContentControlCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(id: number) => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ContentControlListItem",
+     "members": [
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "displayText",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "index",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "value",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ContentControlListItemCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => ContentControlListItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => ContentControlListItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CheckboxContentControl",
+     "members": [
+      {
+       "name": "isChecked",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "DropDownListContentControl",
+     "members": [
+      {
+       "name": "addListItem",
+       "kind": "method",
+       "type": "(displayText: string, value?: string, index?: number) => ContentControlListItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteAllListItems",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "listItems",
+       "kind": "collection",
+       "type": "ContentControlListItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ComboBoxContentControl",
+     "members": [
+      {
+       "name": "addListItem",
+       "kind": "method",
+       "type": "(displayText: string, value?: string, index?: number) => ContentControlListItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteAllListItems",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "listItems",
+       "kind": "collection",
+       "type": "ContentControlListItemCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "title": {
+    "zh": "批注、修订与标注",
+    "en": "Comments, tracked changes and annotations"
+   },
+   "classes": [
+    {
+     "name": "Comment",
+     "members": [
+      {
+       "name": "authorEmail",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "authorName",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "content",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "contentRange",
+       "kind": "property",
+       "type": "CommentContentRange",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "creationDate",
+       "kind": "property",
+       "type": "Date",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "() => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "replies",
+       "kind": "collection",
+       "type": "CommentReplyCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "reply",
+       "kind": "method",
+       "type": "(replyText: string) => CommentReply",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "resolved",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CommentCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => Comment",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => Comment",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CommentReply",
+     "members": [
+      {
+       "name": "authorEmail",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "authorName",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "content",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "contentRange",
+       "kind": "property",
+       "type": "CommentContentRange",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "creationDate",
+       "kind": "property",
+       "type": "Date",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentComment",
+       "kind": "property",
+       "type": "Comment",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CommentReplyCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => CommentReply",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => CommentReply",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CommentContentRange",
+     "members": [
+      {
+       "name": "bold",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "hyperlink",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertText",
+       "kind": "method",
+       "type": "(text: string, insertLocation: string) => CommentContentRange",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isEmpty",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "italic",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "strikeThrough",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "underline",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TrackedChange",
+     "members": [
+      {
+       "name": "accept",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "author",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "date",
+       "kind": "property",
+       "type": "Date",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNext",
+       "kind": "method",
+       "type": "() => TrackedChange",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextOrNullObject",
+       "kind": "method",
+       "type": "() => TrackedChange",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "() => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "reject",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TrackedChangeCollection",
+     "members": [
+      {
+       "name": "acceptAll",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => TrackedChange",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => TrackedChange",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rejectAll",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Annotation",
+     "members": [
+      {
+       "name": "critiqueAnnotation",
+       "kind": "property",
+       "type": "CritiqueAnnotation",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "state",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "AnnotationCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => Annotation",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => Annotation",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CritiqueAnnotation",
+     "members": [
+      {
+       "name": "accept",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "critique",
+       "kind": "property",
+       "type": "Record<string, unknown>",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "range",
+       "kind": "property",
+       "type": "Range",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "reject",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fields",
+   "title": {
+    "zh": "域、脚注尾注与图片",
+    "en": "Fields, notes and pictures"
+   },
+   "classes": [
+    {
+     "name": "Field",
+     "members": [
+      {
+       "name": "code",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "data",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNext",
+       "kind": "method",
+       "type": "() => Field",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextOrNullObject",
+       "kind": "method",
+       "type": "() => Field",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "kind",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "locked",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentBody",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControl",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControlOrNullObject",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTable",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCell",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCellOrNullObject",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableOrNullObject",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "result",
+       "kind": "property",
+       "type": "Range",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "(selectionMode?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "updateResult",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "FieldCollection",
+     "members": [
+      {
+       "name": "getByTypes",
+       "kind": "method",
+       "type": "(types: string[]) => FieldCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => Field",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => Field",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "NoteItem",
+     "members": [
+      {
+       "name": "body",
+       "kind": "property",
+       "type": "Body",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNext",
+       "kind": "method",
+       "type": "() => NoteItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextOrNullObject",
+       "kind": "method",
+       "type": "() => NoteItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "reference",
+       "kind": "property",
+       "type": "Range",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "NoteItemCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => NoteItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => NoteItem",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "InlinePicture",
+     "members": [
+      {
+       "name": "altTextDescription",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "altTextTitle",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getBase64ImageSrc",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNext",
+       "kind": "method",
+       "type": "() => InlinePicture",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getNextOrNullObject",
+       "kind": "method",
+       "type": "() => InlinePicture",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "(rangeLocation?: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "height",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "hyperlink",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertBreak",
+       "kind": "method",
+       "type": "(breakType: string, insertLocation: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertContentControl",
+       "kind": "method",
+       "type": "(contentControlType?: string) => ContentControl",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertFileFromBase64",
+       "kind": "method",
+       "type": "(base64File: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertHtml",
+       "kind": "method",
+       "type": "(html: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertInlinePictureFromBase64",
+       "kind": "method",
+       "type": "(base64EncodedImage: string, insertLocation: string) => InlinePicture",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertOoxml",
+       "kind": "method",
+       "type": "(ooxml: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertParagraph",
+       "kind": "method",
+       "type": "(paragraphText: string, insertLocation: string) => Paragraph",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertText",
+       "kind": "method",
+       "type": "(text: string, insertLocation: string) => Range",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lockAspectRatio",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "paragraph",
+       "kind": "property",
+       "type": "Paragraph",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControl",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentContentControlOrNullObject",
+       "kind": "property",
+       "type": "ContentControl",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTable",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCell",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableCellOrNullObject",
+       "kind": "property",
+       "type": "TableCell",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentTableOrNullObject",
+       "kind": "property",
+       "type": "Table",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "(selectionMode?: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "width",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "InlinePictureCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirst",
+       "kind": "method",
+       "type": "() => InlinePicture",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFirstOrNullObject",
+       "kind": "method",
+       "type": "() => InlinePicture",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

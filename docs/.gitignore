@@ -3,3 +3,8 @@ node_modules/
 .vitepress/cache/
 # 构建时由 scripts/gen-api.mjs 生成
 api/
+# 构建时由 scripts/gen-jsapi.mjs 生成
+reference/jsapi/_*.md
+en/reference/jsapi/_*.md
+guide/_kit-*.md
+en/guide/_kit-*.md

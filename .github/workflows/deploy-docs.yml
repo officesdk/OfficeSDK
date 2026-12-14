@@ -1,5 +1,5 @@
 # 构建文档站并发布到 GitHub Pages。
-# 本文件随文档源同步到门面仓库 officesdk/officesdk-core 的 .github/workflows/deploy-docs.yml（scripts/release/docs-sync.mjs），
+# 本文件随文档源同步到门面仓库 officesdk/OfficeSDK 的 .github/workflows/deploy-docs.yml（scripts/release/docs-sync.mjs），
 # 文档源在该仓库的 docs/ 目录；只有 docs/ 或本工作流变化时才构建（只改 README 版本表不触发）。
 # 一次性设置：仓库 Settings → Pages → Build and deployment → Source 选「GitHub Actions」。
 name: Deploy docs

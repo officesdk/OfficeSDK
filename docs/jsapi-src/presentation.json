@@ -1,0 +1,4105 @@
+{
+ "suite": "presentation",
+ "namespace": "PowerPoint",
+ "modules": [
+  {
+   "id": "presentation",
+   "title": {
+    "zh": "幻灯片文件与运行时",
+    "en": "Presentation and runtime"
+   },
+   "classes": [
+    {
+     "name": "RequestContext",
+     "members": [
+      {
+       "name": "application",
+       "kind": "property",
+       "type": "Application",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "presentation",
+       "kind": "property",
+       "type": "Presentation",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Presentation",
+     "members": [
+      {
+       "name": "bindings",
+       "kind": "collection",
+       "type": "BindingCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "customXmlParts",
+       "kind": "collection",
+       "type": "CustomXmlPartCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "focusAttention",
+       "kind": "method",
+       "type": "(rect: PowerPointAttentionRect | null) => void",
+       "access": "-",
+       "status": "declared",
+       "en": "Outlines an area of the active slide while a script writes into it, so a person watching can see where the work is about to happen."
+      },
+      {
+       "name": "getSelectedShapes",
+       "kind": "method",
+       "type": "() => ShapeScopedCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getSelectedSlides",
+       "kind": "method",
+       "type": "() => SlideCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getSelectedTextRange",
+       "kind": "method",
+       "type": "() => TextRange",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getSelectedTextRangeOrNullObject",
+       "kind": "method",
+       "type": "() => TextRange",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "insertSlidesFromBase64",
+       "kind": "method",
+       "type": "(base64File: string, options?: InsertSlideOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "pageSetup",
+       "kind": "property",
+       "type": "PageSetup",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "properties",
+       "kind": "property",
+       "type": "DocumentProperties",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setSelectedSlides",
+       "kind": "method",
+       "type": "(slideIds: string[], options?: { preserveAttention?: boolean; }) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "slideMasters",
+       "kind": "collection",
+       "type": "SlideMasterCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "slides",
+       "kind": "collection",
+       "type": "SlideCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tags",
+       "kind": "collection",
+       "type": "TagCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "title",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "PageSetup",
+     "members": [
+      {
+       "name": "slideHeight",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "slideWidth",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "properties",
+   "title": {
+    "zh": "文档属性与自定义数据",
+    "en": "Document properties and custom data"
+   },
+   "classes": [
+    {
+     "name": "DocumentProperties",
+     "members": [
+      {
+       "name": "author",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "category",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "comments",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "company",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "creationDate",
+       "kind": "property",
+       "type": "Date",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "customProperties",
+       "kind": "collection",
+       "type": "CustomPropertyCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "keywords",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lastAuthor",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "manager",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "revisionNumber",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "subject",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "title",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomProperty",
+     "members": [
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "key",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "value",
+       "kind": "property",
+       "type": "boolean | Date | number | string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomPropertyCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(key: string, value: boolean | Date | number | string) => CustomProperty",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteAll",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => CustomProperty",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => CustomProperty",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(key: string) => CustomProperty",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomXmlPart",
+     "members": [
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getXml",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "namespaceUri",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setXml",
+       "kind": "method",
+       "type": "(xml: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomXmlPartCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(xml: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByNamespace",
+       "kind": "method",
+       "type": "(namespaceUri: string) => CustomXmlPartScopedCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(id: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "CustomXmlPartScopedCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(xml: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByNamespace",
+       "kind": "method",
+       "type": "(namespaceUri: string) => CustomXmlPartScopedCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(id: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getOnlyItem",
+       "kind": "method",
+       "type": "() => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getOnlyItemOrNullObject",
+       "kind": "method",
+       "type": "() => CustomXmlPart",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Tag",
+     "members": [
+      {
+       "name": "key",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "value",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TagCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(key: string, value: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(key: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => Tag",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => Tag",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(key: string) => Tag",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Binding",
+     "members": [
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getShape",
+       "kind": "method",
+       "type": "() => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "BindingCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(shape: Shape, bindingType: string, id: string) => Binding",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addFromSelection",
+       "kind": "method",
+       "type": "(bindingType: string, id: string) => Binding",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => Binding",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => Binding",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(key: string) => Binding",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slides",
+   "title": {
+    "zh": "幻灯片、母版与版式",
+    "en": "Slides, masters and layouts"
+   },
+   "classes": [
+    {
+     "name": "SlideCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(options?: AddSlideOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "exportAsBase64Presentation",
+       "kind": "method",
+       "type": "(values: Array<string | Slide>) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => Slide",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => Slide",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => Slide",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideScopedCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(options?: AddSlideOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "exportAsBase64Presentation",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => Slide",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => Slide",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => Slide",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Slide",
+     "members": [
+      {
+       "name": "applyLayout",
+       "kind": "method",
+       "type": "(slideLayout: SlideLayout) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "background",
+       "kind": "property",
+       "type": "SlideBackground",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "customXmlParts",
+       "kind": "collection",
+       "type": "CustomXmlPartCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "exportAsBase64",
+       "kind": "method",
+       "type": "() => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getImageAsBase64",
+       "kind": "method",
+       "type": "(options?: SlideGetImageOptions) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "hyperlinks",
+       "kind": "collection",
+       "type": "HyperlinkCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "index",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "layout",
+       "kind": "property",
+       "type": "SlideLayout",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "moveTo",
+       "kind": "method",
+       "type": "(slideIndex: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setSelectedShapes",
+       "kind": "method",
+       "type": "(shapeIds: string[]) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "shapes",
+       "kind": "collection",
+       "type": "ShapeCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "slideMaster",
+       "kind": "property",
+       "type": "SlideMaster",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tags",
+       "kind": "collection",
+       "type": "TagCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "themeColorScheme",
+       "kind": "property",
+       "type": "ThemeColorScheme",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideMasterCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => SlideMaster",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => SlideMaster",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => SlideMaster",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideMaster",
+     "members": [
+      {
+       "name": "background",
+       "kind": "property",
+       "type": "SlideMasterBackground",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "customXmlParts",
+       "kind": "collection",
+       "type": "CustomXmlPartCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "layouts",
+       "kind": "collection",
+       "type": "SlideLayoutCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "name",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "shapes",
+       "kind": "collection",
+       "type": "ShapeCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "themeColorScheme",
+       "kind": "property",
+       "type": "ThemeColorScheme",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideLayoutCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => SlideLayout",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => SlideLayout",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => SlideLayout",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideLayout",
+     "members": [
+      {
+       "name": "background",
+       "kind": "property",
+       "type": "SlideLayoutBackground",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "customXmlParts",
+       "kind": "collection",
+       "type": "CustomXmlPartCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "name",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "shapes",
+       "kind": "collection",
+       "type": "ShapeCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "themeColorScheme",
+       "kind": "property",
+       "type": "ThemeColorScheme",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ThemeColorScheme",
+     "members": [
+      {
+       "name": "getThemeColor",
+       "kind": "method",
+       "type": "(color: string) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setThemeColor",
+       "kind": "method",
+       "type": "(color: string, rgbColor: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "backgrounds",
+   "title": {
+    "zh": "背景",
+    "en": "Backgrounds"
+   },
+   "classes": [
+    {
+     "name": "SlideBackground",
+     "members": [
+      {
+       "name": "areBackgroundGraphicsHidden",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fill",
+       "kind": "property",
+       "type": "SlideBackgroundFill",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isMasterBackgroundFollowed",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "reset",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideLayoutBackground",
+     "members": [
+      {
+       "name": "areBackgroundGraphicsHidden",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fill",
+       "kind": "property",
+       "type": "SlideBackgroundFill",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isMasterBackgroundFollowed",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "reset",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideMasterBackground",
+     "members": [
+      {
+       "name": "fill",
+       "kind": "property",
+       "type": "SlideBackgroundFill",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideBackgroundFill",
+     "members": [
+      {
+       "name": "getGradientFillOrNullObject",
+       "kind": "method",
+       "type": "() => SlideBackgroundGradientFill",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getPatternFillOrNullObject",
+       "kind": "method",
+       "type": "() => SlideBackgroundPatternFill",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getPictureOrTextureFillOrNullObject",
+       "kind": "method",
+       "type": "() => SlideBackgroundPictureOrTextureFill",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getSolidFillOrNullObject",
+       "kind": "method",
+       "type": "() => SlideBackgroundSolidFill",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setGradientFill",
+       "kind": "method",
+       "type": "(options?: SlideBackgroundGradientFillOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setPatternFill",
+       "kind": "method",
+       "type": "(options?: SlideBackgroundPatternFillOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setPictureOrTextureFill",
+       "kind": "method",
+       "type": "(options: SlideBackgroundPictureOrTextureFillOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setSolidFill",
+       "kind": "method",
+       "type": "(options?: SlideBackgroundSolidFillOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideBackgroundSolidFill",
+     "members": [
+      {
+       "name": "color",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "transparency",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideBackgroundGradientFill",
+     "members": [
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideBackgroundPatternFill",
+     "members": [
+      {
+       "name": "backgroundColor",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "foregroundColor",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "pattern",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "SlideBackgroundPictureOrTextureFill",
+     "members": [
+      {
+       "name": "setImage",
+       "kind": "method",
+       "type": "(base64EncodedImage: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "transparency",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shapes",
+   "title": {
+    "zh": "形状",
+    "en": "Shapes"
+   },
+   "classes": [
+    {
+     "name": "ShapeCollection",
+     "members": [
+      {
+       "name": "addChart",
+       "kind": "method",
+       "type": "(options?: ChartAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addCustomGeometry",
+       "kind": "method",
+       "type": "(options: ShapeCustomGeometryOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": "Adds an editable custom geometry from validated path commands."
+      },
+      {
+       "name": "addDiagram",
+       "kind": "method",
+       "type": "(layoutTypeId: string, options?: DiagramAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": "Adds a native, editable SmartArt diagram from a DiagramML layout id."
+      },
+      {
+       "name": "addGeometricShape",
+       "kind": "method",
+       "type": "(geometricShapeType: string, options?: ShapeAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addGroup",
+       "kind": "method",
+       "type": "(values: Array<string | Shape>) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addImage",
+       "kind": "method",
+       "type": "(base64EncodedImage: string, options?: ShapeAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": "Adds an editable picture object from a Base64 encoded image."
+      },
+      {
+       "name": "addLine",
+       "kind": "method",
+       "type": "(connectorType?: string, options?: ShapeAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addTable",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number, options?: TableAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addTextBox",
+       "kind": "method",
+       "type": "(text: string, options?: ShapeAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ShapeScopedCollection",
+     "members": [
+      {
+       "name": "addChart",
+       "kind": "method",
+       "type": "(options?: ChartAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addCustomGeometry",
+       "kind": "method",
+       "type": "(options: ShapeCustomGeometryOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": "Adds an editable custom geometry from validated path commands."
+      },
+      {
+       "name": "addDiagram",
+       "kind": "method",
+       "type": "(layoutTypeId: string, options?: DiagramAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": "Adds a native, editable SmartArt diagram from a DiagramML layout id."
+      },
+      {
+       "name": "addGeometricShape",
+       "kind": "method",
+       "type": "(geometricShapeType: string, options?: ShapeAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addGroup",
+       "kind": "method",
+       "type": "(values: Array<string | Shape>) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addImage",
+       "kind": "method",
+       "type": "(base64EncodedImage: string, options?: ShapeAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": "Adds an editable picture object from a Base64 encoded image."
+      },
+      {
+       "name": "addLine",
+       "kind": "method",
+       "type": "(connectorType?: string, options?: ShapeAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addTable",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number, options?: TableAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addTextBox",
+       "kind": "method",
+       "type": "(text: string, options?: ShapeAddOptions) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItem",
+       "kind": "method",
+       "type": "(key: string) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemOrNullObject",
+       "kind": "method",
+       "type": "(id: string) => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "group",
+       "kind": "method",
+       "type": "() => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Shape",
+     "members": [
+      {
+       "name": "adjustments",
+       "kind": "property",
+       "type": "Adjustments",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "altTextDescription",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "altTextTitle",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "blackWhiteMode",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "creationId",
+       "kind": "property",
+       "type": "string | null",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "customXmlParts",
+       "kind": "collection",
+       "type": "CustomXmlPartCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "effects",
+       "kind": "property",
+       "type": "ShapeEffects",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endConnectionIndex",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endTargetRef",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fill",
+       "kind": "property",
+       "type": "ShapeFill",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "flipHorizontal",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "flipVertical",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getImageAsBase64",
+       "kind": "method",
+       "type": "(options?: ShapeGetImageOptions) => ClientResult<string>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParentSlide",
+       "kind": "method",
+       "type": "() => Slide",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParentSlideLayout",
+       "kind": "method",
+       "type": "() => SlideLayout",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParentSlideLayoutOrNullObject",
+       "kind": "method",
+       "type": "() => SlideLayout",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParentSlideMaster",
+       "kind": "method",
+       "type": "() => SlideMaster",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParentSlideMasterOrNullObject",
+       "kind": "method",
+       "type": "() => SlideMaster",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParentSlideOrNullObject",
+       "kind": "method",
+       "type": "() => Slide",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getTable",
+       "kind": "method",
+       "type": "() => Table",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getTextFrameOrNullObject",
+       "kind": "method",
+       "type": "() => TextFrame",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "group",
+       "kind": "property",
+       "type": "ShapeGroup",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "height",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "hiddenFill",
+       "kind": "property",
+       "type": "unknown",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "hiddenLine",
+       "kind": "property",
+       "type": "unknown",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isDecorative",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "left",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "level",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineFormat",
+       "kind": "property",
+       "type": "ShapeLineFormat",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "name",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "parentGroup",
+       "kind": "property",
+       "type": "Shape",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "placeholderFormat",
+       "kind": "property",
+       "type": "PlaceholderFormat",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rotation",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setEffects",
+       "kind": "method",
+       "type": "(options: ShapeEffectsOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setHiddenEffects",
+       "kind": "method",
+       "type": "(options: ShapeEffectsOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": "Preserve disabled effects for subsequent editing without rendering them."
+      },
+      {
+       "name": "setHyperlink",
+       "kind": "method",
+       "type": "(options?: HyperlinkAddOptions) => Hyperlink",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setZOrder",
+       "kind": "method",
+       "type": "(position: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "shapeLocks",
+       "kind": "property",
+       "type": "unknown",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "startConnectionIndex",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "startTargetRef",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tags",
+       "kind": "collection",
+       "type": "TagCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "textFrame",
+       "kind": "property",
+       "type": "TextFrame",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "top",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "visible",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "width",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "zOrderPosition",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ShapeGroup",
+     "members": [
+      {
+       "name": "creationId",
+       "kind": "property",
+       "type": "string | null",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setCoordinateSystem",
+       "kind": "method",
+       "type": "(options: GroupCoordinateSystem) => void",
+       "access": "-",
+       "status": "declared",
+       "en": "Set the child coordinate origin and size, in points, without flattening."
+      },
+      {
+       "name": "shape",
+       "kind": "property",
+       "type": "Shape",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "shapes",
+       "kind": "collection",
+       "type": "ShapeScopedCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "ungroup",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ShapeFill",
+     "members": [
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "foregroundColor",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setGradientFill",
+       "kind": "method",
+       "type": "(options: ShapeGradientFillOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setImage",
+       "kind": "method",
+       "type": "(base64EncodedImage: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setPatternFill",
+       "kind": "method",
+       "type": "(options?: ShapePatternFillOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setSolidColor",
+       "kind": "method",
+       "type": "(color: string) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "transparency",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ShapeLineFormat",
+     "members": [
+      {
+       "name": "alignment",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "beginArrowheadLength",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "beginArrowheadStyle",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "beginArrowheadWidth",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "capStyle",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": "Local precision extensions for DrawingML line endpoints and joins."
+      },
+      {
+       "name": "color",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "dashStyle",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endArrowheadLength",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endArrowheadStyle",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "endArrowheadWidth",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "joinStyle",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "miterLimit",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setGradientFill",
+       "kind": "method",
+       "type": "(options: ShapeGradientFillOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "style",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "transparency",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "visible",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "weight",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Adjustments",
+     "members": [
+      {
+       "name": "count",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(index: number) => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "PlaceholderFormat",
+     "members": [
+      {
+       "name": "containedType",
+       "kind": "property",
+       "type": "string | null",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ShapeEffects",
+     "members": [
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "title": {
+    "zh": "文本",
+    "en": "Text"
+   },
+   "classes": [
+    {
+     "name": "TextFrame",
+     "members": [
+      {
+       "name": "autoFitFontScale",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": "Local extension: stored normal-autofit scale, above 0 and at most 1."
+      },
+      {
+       "name": "autoFitLineSpaceReduction",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": "Local extension: stored line-space reduction, from 0 to 1."
+      },
+      {
+       "name": "autoSizeSetting",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "bodyRotation",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "bottomMargin",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "columnCount",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "columnSpacing",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "compatibleLineSpacing",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteText",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "firstLastParagraphSpacing",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "forceAntialias",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fromWordArt",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParentShape",
+       "kind": "method",
+       "type": "() => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "hasText",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "horizontalOverflow",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "leftMargin",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rightMargin",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text3D",
+       "kind": "property",
+       "type": "unknown",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "textRange",
+       "kind": "property",
+       "type": "TextRange",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "topMargin",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "verticalAlignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "verticalOverflow",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "verticalText",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "wordWrap",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TextRange",
+     "members": [
+      {
+       "name": "font",
+       "kind": "property",
+       "type": "ShapeFont",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getParentTextFrame",
+       "kind": "method",
+       "type": "() => TextFrame",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getSubstring",
+       "kind": "method",
+       "type": "(start: number, length?: number) => TextRange",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "hyperlinks",
+       "kind": "collection",
+       "type": "HyperlinkScopedCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "length",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "paragraphFormat",
+       "kind": "property",
+       "type": "ParagraphFormat",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setHyperlink",
+       "kind": "method",
+       "type": "(options?: HyperlinkAddOptions) => Hyperlink",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setSelected",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "start",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "ShapeFont",
+     "members": [
+      {
+       "name": "allCaps",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "bold",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "color",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "colorTransparency",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "doubleStrikethrough",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "eastAsianName",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "italic",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "kerning",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "language",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineColor",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineTransparency",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineWeight",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "name",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setGradientFill",
+       "kind": "method",
+       "type": "(options: ShapeGradientFillOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "size",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "smallCaps",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "spacing",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": "Local extensions for native DrawingML precision authoring."
+      },
+      {
+       "name": "strikethrough",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "subscript",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "superscript",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "underline",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "underlineColor",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": "Local extension: six-digit RGB or FollowText (DrawingML uFillTx)."
+      }
+     ]
+    },
+    {
+     "name": "ParagraphFormat",
+     "members": [
+      {
+       "name": "bulletFormat",
+       "kind": "property",
+       "type": "BulletFormat",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "defaultTabSize",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "eastAsianLineBreak",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "firstLineIndent",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fontAlignment",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "hangingPunctuation",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "horizontalAlignment",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "indentLevel",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "latinLineBreak",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "lineSpacingMultiple",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": "Local extension: percent line spacing expressed as a multiple (1.2 = 120%)."
+      },
+      {
+       "name": "lineSpacingPoints",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": "Local DrawingML spacing, font alignment and signed first-line indent extensions."
+      },
+      {
+       "name": "marginLeft",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "marginRight",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rightToLeft",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "spaceAfterMultiple",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "spaceAfterPoints",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "spaceBeforeMultiple",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "spaceBeforePoints",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tabs",
+       "kind": "property",
+       "type": "unknown",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "BulletFormat",
+     "members": [
+      {
+       "name": "character",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "color",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fontName",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "size",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "style",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "visible",
+       "kind": "property",
+       "type": "boolean | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "title": {
+    "zh": "表格",
+    "en": "Tables"
+   },
+   "classes": [
+    {
+     "name": "Table",
+     "members": [
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "(options?: TableClearOptions) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "columnCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "columns",
+       "kind": "collection",
+       "type": "TableColumnCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCellOrNullObject",
+       "kind": "method",
+       "type": "(rowIndex: number, columnIndex: number) => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getMergedAreas",
+       "kind": "method",
+       "type": "() => TableCellCollection",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getShape",
+       "kind": "method",
+       "type": "() => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "mergeCells",
+       "kind": "method",
+       "type": "(rowIndex: number, columnIndex: number, rowCount: number, columnCount: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rowCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rows",
+       "kind": "collection",
+       "type": "TableRowCollection",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "styleSettings",
+       "kind": "property",
+       "type": "TableStyleSettings",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "values",
+       "kind": "property",
+       "type": "string[][]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableRowCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(index?: number | null, count?: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteRows",
+       "kind": "method",
+       "type": "(rows: TableRow[]) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => TableRow",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableRow",
+     "members": [
+      {
+       "name": "currentHeight",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "height",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rowIndex",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableColumnCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(index?: number | null, count?: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteColumns",
+       "kind": "method",
+       "type": "(columns: TableColumn[]) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => TableColumn",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableColumn",
+     "members": [
+      {
+       "name": "columnIndex",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "width",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableCellCollection",
+     "members": [
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAtOrNullObject",
+       "kind": "method",
+       "type": "(row: number, column: number) => TableCell",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableCell",
+     "members": [
+      {
+       "name": "borders",
+       "kind": "property",
+       "type": "Borders",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "columnCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "columnIndex",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "fill",
+       "kind": "property",
+       "type": "ShapeFill",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "font",
+       "kind": "property",
+       "type": "ShapeFont",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "horizontalAlignment",
+       "kind": "property",
+       "type": "string | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "indentLevel",
+       "kind": "property",
+       "type": "number | null",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "margins",
+       "kind": "property",
+       "type": "Margins",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "resize",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rowCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rowIndex",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "split",
+       "kind": "method",
+       "type": "(rowCount: number, columnCount: number) => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "textRuns",
+       "kind": "property",
+       "type": "Array<Record<string, unknown>>",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "verticalAlignment",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "TableStyleSettings",
+     "members": [
+      {
+       "name": "areColumnsBanded",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "areRowsBanded",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isFirstColumnHighlighted",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isFirstRowHighlighted",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isLastColumnHighlighted",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isLastRowHighlighted",
+       "kind": "property",
+       "type": "boolean",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "style",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Borders",
+     "members": [
+      {
+       "name": "bottom",
+       "kind": "property",
+       "type": "Border",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "diagonalDown",
+       "kind": "property",
+       "type": "Border",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "diagonalUp",
+       "kind": "property",
+       "type": "Border",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "left",
+       "kind": "property",
+       "type": "Border",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "right",
+       "kind": "property",
+       "type": "Border",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "top",
+       "kind": "property",
+       "type": "Border",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Border",
+     "members": [
+      {
+       "name": "color",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "dashStyle",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "transparency",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "weight",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "Margins",
+     "members": [
+      {
+       "name": "bottom",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "left",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "right",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "top",
+       "kind": "property",
+       "type": "number",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hyperlinks",
+   "title": {
+    "zh": "超链接",
+    "en": "Hyperlinks"
+   },
+   "classes": [
+    {
+     "name": "Hyperlink",
+     "members": [
+      {
+       "name": "address",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getLinkedShapeOrNullObject",
+       "kind": "method",
+       "type": "() => Shape",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getLinkedTextRangeOrNullObject",
+       "kind": "method",
+       "type": "() => TextRange",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "screenTip",
+       "kind": "property",
+       "type": "string",
+       "access": "rw",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "HyperlinkCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(target: TextRange | Shape, options?: HyperlinkAddOptions) => Hyperlink",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => Hyperlink",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "HyperlinkScopedCollection",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(target: TextRange | Shape, options?: HyperlinkAddOptions) => Hyperlink",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCount",
+       "kind": "method",
+       "type": "() => ClientResult<number>",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItemAt",
+       "kind": "method",
+       "type": "(index: number) => Hyperlink",
+       "access": "-",
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "items",
+       "kind": "property",
+       "type": "T[]",
+       "access": "r",
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "differences": [
+  {
+   "className": "Presentation",
+   "member": "setSelectedSlides",
+   "change": "changed",
+   "officeJs": "setSelectedSlides(slideIds: string[]): void",
+   "sdk": "setSelectedSlides(slideIds: string[], options?: { preserveAttention?: boolean; }): void"
+  },
+  {
+   "className": "ParagraphFormat",
+   "member": "horizontalAlignment",
+   "change": "relaxed",
+   "officeJs": "horizontalAlignment: PowerPoint.ParagraphHorizontalAlignment | \"Left\" | \"Center\" | \"Right\" | \"Justify\" | \"JustifyLow\" | \"Distributed\" | \"ThaiDistributed\" | null",
+   "sdk": "horizontalAlignment: string | null"
+  },
+  {
+   "className": "ShapeFont",
+   "member": "underline",
+   "change": "relaxed",
+   "officeJs": "underline: PowerPoint.ShapeFontUnderlineStyle | \"None\" | \"Single\" | \"Double\" | \"Heavy\" | \"Dotted\" | \"DottedHeavy\" | \"Dash\" | \"DashHeavy\" | \"DashLong\" | \"DashLongHeavy\" | \"DotDash\" | \"DotDashHeavy\" | \"DotDotDash\" | \"DotDotDashHeavy\" | \"Wavy\" | \"WavyHeavy\" | \"WavyDouble\" | null",
+   "sdk": "underline: string | null"
+  },
+  {
+   "className": "TextFrame",
+   "member": "autoSizeSetting",
+   "change": "relaxed",
+   "officeJs": "autoSizeSetting: PowerPoint.ShapeAutoSize | \"AutoSizeNone\" | \"AutoSizeTextToFitShape\" | \"AutoSizeShapeToFitText\" | \"AutoSizeMixed\"",
+   "sdk": "autoSizeSetting: string"
+  },
+  {
+   "className": "TextFrame",
+   "member": "verticalAlignment",
+   "change": "relaxed",
+   "officeJs": "verticalAlignment: PowerPoint.TextVerticalAlignment | \"Top\" | \"Middle\" | \"Bottom\" | \"TopCentered\" | \"MiddleCentered\" | \"BottomCentered\"",
+   "sdk": "verticalAlignment: string"
+  },
+  {
+   "className": "Hyperlink",
+   "member": "type",
+   "change": "relaxed",
+   "officeJs": "readonly type: PowerPoint.HyperlinkType | \"TextRange\" | \"Shape\"",
+   "sdk": "readonly type: string"
+  },
+  {
+   "className": "PlaceholderFormat",
+   "member": "type",
+   "change": "relaxed",
+   "officeJs": "readonly type: PowerPoint.PlaceholderType | \"Unsupported\" | \"Date\" | \"SlideNumber\" | \"Footer\" | \"Header\" | \"Title\" | \"Body\" | \"CenterTitle\" | \"Subtitle\" | \"VerticalTitle\" | \"VerticalBody\" | \"Content\" | \"Chart\" | \"Table\" | \"OnlinePicture\" | \"SmartArt\" | \"Media\" | \"VerticalContent\" | \"Picture\" | \"Cameo\"",
+   "sdk": "readonly type: string"
+  },
+  {
+   "className": "Border",
+   "member": "dashStyle",
+   "change": "relaxed",
+   "officeJs": "dashStyle: PowerPoint.ShapeLineDashStyle | \"Dash\" | \"DashDot\" | \"DashDotDot\" | \"LongDash\" | \"LongDashDot\" | \"RoundDot\" | \"Solid\" | \"SquareDot\" | \"LongDashDotDot\" | \"SystemDash\" | \"SystemDot\" | \"SystemDashDot\" | undefined",
+   "sdk": "dashStyle: string"
+  },
+  {
+   "className": "ShapeFill",
+   "member": "type",
+   "change": "relaxed",
+   "officeJs": "readonly type: PowerPoint.ShapeFillType | \"NoFill\" | \"Solid\" | \"Gradient\" | \"Pattern\" | \"PictureAndTexture\" | \"SlideBackground\"",
+   "sdk": "readonly type: string"
+  },
+  {
+   "className": "TableCell",
+   "member": "horizontalAlignment",
+   "change": "relaxed",
+   "officeJs": "horizontalAlignment: PowerPoint.ParagraphHorizontalAlignment | \"Left\" | \"Center\" | \"Right\" | \"Justify\" | \"JustifyLow\" | \"Distributed\" | \"ThaiDistributed\" | null",
+   "sdk": "horizontalAlignment: string | null"
+  },
+  {
+   "className": "TableCell",
+   "member": "verticalAlignment",
+   "change": "relaxed",
+   "officeJs": "verticalAlignment: PowerPoint.TextVerticalAlignment | \"Top\" | \"Middle\" | \"Bottom\" | \"TopCentered\" | \"MiddleCentered\" | \"BottomCentered\"",
+   "sdk": "verticalAlignment: string"
+  },
+  {
+   "className": "TableStyleSettings",
+   "member": "style",
+   "change": "relaxed",
+   "officeJs": "style: PowerPoint.TableStyle | \"NoStyleNoGrid\" | \"ThemedStyle1Accent1\" | \"ThemedStyle1Accent2\" | \"ThemedStyle1Accent3\" | \"ThemedStyle1Accent4\" | \"ThemedStyle1Accent5\" | \"ThemedStyle1Accent6\" | \"NoStyleTableGrid\" | \"ThemedStyle2Accent1\" | \"ThemedStyle2Accent2\" | \"ThemedStyle2Accent3\" | \"ThemedStyle2Accent4\" | \"ThemedStyle2Accent5\" | \"ThemedStyle2Accent6\" | \"LightStyle1\" | \"LightStyle1Accent1\" | \"LightStyle1Accent2\" | \"LightStyle1Accent3\" | \"LightStyle1Accent4\" | \"LightStyle1Accent5\" | \"LightStyle1Accent6\" | \"LightStyle2\" | \"LightStyle2Accent1\" | \"LightStyle2Accent2\" | \"LightStyle2Accent3\" | \"LightStyle2Accent4\" | \"LightStyle2Accent5\" | \"LightStyle2Accent6\" | \"LightStyle3\" | \"LightStyle3Accent1\" | \"LightStyle3Accent2\" | \"LightStyle3Accent3\" | \"LightStyle3Accent4\" | \"LightStyle3Accent5\" | \"LightStyle3Accent6\" | \"MediumStyle1\" | \"MediumStyle1Accent1\" | \"MediumStyle1Accent2\" | \"MediumStyle1Accent3\" | \"MediumStyle1Accent4\" | \"MediumStyle1Accent5\" | \"MediumStyle1Accent6\" | \"MediumStyle2\" | \"MediumStyle2Accent1\" | \"MediumStyle2Accent2\" | \"MediumStyle2Accent3\" | \"MediumStyle2Accent4\" | \"MediumStyle2Accent5\" | \"MediumStyle2Accent6\" | \"MediumStyle3\" | \"MediumStyle3Accent1\" | \"MediumStyle3Accent2\" | \"MediumStyle3Accent3\" | \"MediumStyle3Accent4\" | \"MediumStyle3Accent5\" | \"MediumStyle3Accent6\" | \"MediumStyle4\" | \"MediumStyle4Accent1\" | \"MediumStyle4Accent2\" | \"MediumStyle4Accent3\" | \"MediumStyle4Accent4\" | \"MediumStyle4Accent5\" | \"MediumStyle4Accent6\" | \"DarkStyle1\" | \"DarkStyle1Accent1\" | \"DarkStyle1Accent2\" | \"DarkStyle1Accent3\" | \"DarkStyle1Accent4\" | \"DarkStyle1Accent5\" | \"DarkStyle1Accent6\" | \"DarkStyle2\" | \"DarkStyle2Accent1\" | \"DarkStyle2Accent2\" | \"DarkStyle2Accent3\"",
+   "sdk": "style: string"
+  },
+  {
+   "className": "ShapeCollection",
+   "member": "addGeometricShape",
+   "change": "relaxed",
+   "officeJs": "addGeometricShape(geometricShapeType: PowerPoint.GeometricShapeType, options?: PowerPoint.ShapeAddOptions): PowerPoint.Shape",
+   "sdk": "addGeometricShape(geometricShapeType: string, options?: ShapeAddOptions): Shape"
+  },
+  {
+   "className": "ShapeCollection",
+   "member": "addLine",
+   "change": "relaxed",
+   "officeJs": "addLine(connectorType?: PowerPoint.ConnectorType, options?: PowerPoint.ShapeAddOptions): PowerPoint.Shape",
+   "sdk": "addLine(connectorType?: string, options?: ShapeAddOptions): Shape"
+  },
+  {
+   "className": "SlideBackgroundGradientFill",
+   "member": "type",
+   "change": "relaxed",
+   "officeJs": "type: PowerPoint.SlideBackgroundGradientFillType | \"Unsupported\" | \"Linear\" | \"Radial\" | \"Rectangular\" | \"Path\" | \"ShadeFromTitle\"",
+   "sdk": "type: string"
+  },
+  {
+   "className": "SlideBackgroundPatternFill",
+   "member": "pattern",
+   "change": "relaxed",
+   "officeJs": "pattern: PowerPoint.SlideBackgroundPatternFillType | \"Unsupported\" | \"Percent5\" | \"Percent10\" | \"Percent20\" | \"Percent25\" | \"Percent30\" | \"Percent40\" | \"Percent50\" | \"Percent60\" | \"Percent70\" | \"Percent75\" | \"Percent80\" | \"Percent90\" | \"Horizontal\" | \"Vertical\" | \"LightHorizontal\" | \"LightVertical\" | \"DarkHorizontal\" | \"DarkVertical\" | \"NarrowHorizontal\" | \"NarrowVertical\" | \"DashedHorizontal\" | \"DashedVertical\" | \"Cross\" | \"DownwardDiagonal\" | \"UpwardDiagonal\" | \"LightDownwardDiagonal\" | \"LightUpwardDiagonal\" | \"DarkDownwardDiagonal\" | \"DarkUpwardDiagonal\" | \"WideDownwardDiagonal\" | \"WideUpwardDiagonal\" | \"DashedDownwardDiagonal\" | \"DashedUpwardDiagonal\" | \"DiagonalCross\" | \"SmallCheckerBoard\" | \"LargeCheckerBoard\" | \"SmallGrid\" | \"LargeGrid\" | \"DottedGrid\" | \"SmallConfetti\" | \"LargeConfetti\" | \"HorizontalBrick\" | \"DiagonalBrick\" | \"SolidDiamond\" | \"OutlinedDiamond\" | \"DottedDiamond\" | \"Plaid\" | \"Sphere\" | \"Weave\" | \"Divot\" | \"Shingle\" | \"Wave\" | \"Trellis\" | \"ZigZag\"",
+   "sdk": "pattern: string"
+  },
+  {
+   "className": "SlideBackgroundFill",
+   "member": "type",
+   "change": "relaxed",
+   "officeJs": "readonly type: PowerPoint.SlideBackgroundFillType | \"Unsupported\" | \"Solid\" | \"Gradient\" | \"PictureOrTexture\" | \"Pattern\"",
+   "sdk": "readonly type: string"
+  },
+  {
+   "className": "SlideBackgroundFill",
+   "member": "setPictureOrTextureFill",
+   "change": "changed",
+   "officeJs": "setPictureOrTextureFill(options?: PowerPoint.SlideBackgroundPictureOrTextureFillOptions): void",
+   "sdk": "setPictureOrTextureFill(options: SlideBackgroundPictureOrTextureFillOptions): void"
+  },
+  {
+   "className": "ThemeColorScheme",
+   "member": "getThemeColor",
+   "change": "relaxed",
+   "officeJs": "getThemeColor(color: PowerPoint.ThemeColor): OfficeExtension.ClientResult<string>",
+   "sdk": "getThemeColor(color: string): ClientResult<string>"
+  },
+  {
+   "className": "ThemeColorScheme",
+   "member": "setThemeColor",
+   "change": "relaxed",
+   "officeJs": "setThemeColor(color: PowerPoint.ThemeColor, rgbColor: string): void",
+   "sdk": "setThemeColor(color: string, rgbColor: string): void"
+  },
+  {
+   "className": "SlideLayout",
+   "member": "type",
+   "change": "relaxed",
+   "officeJs": "readonly type: PowerPoint.SlideLayoutType | \"Blank\" | \"Chart\" | \"ChartAndText\" | \"ClipArtAndText\" | \"ClipArtAndVerticalText\" | \"Comparison\" | \"ContentWithCaption\" | \"Custom\" | \"FourObjects\" | \"LargeObject\" | \"MediaClipAndText\" | \"Mixed\" | \"Object\" | \"ObjectAndText\" | \"ObjectAndTwoObjects\" | \"ObjectOverText\" | \"OrganizationChart\" | \"PictureWithCaption\" | \"SectionHeader\" | \"Table\" | \"Text\" | \"TextAndChart\" | \"TextAndClipArt\" | \"TextAndMediaClip\" | \"TextAndObject\" | \"TextAndTwoObjects\" | \"TextOverObject\" | \"Title\" | \"TitleOnly\" | \"TwoColumnText\" | \"TwoObjects\" | \"TwoObjectsAndObject\" | \"TwoObjectsAndText\" | \"TwoObjectsOverText\" | \"VerticalText\" | \"VerticalTitleAndText\" | \"VerticalTitleAndTextOverChart\"",
+   "sdk": "readonly type: string"
+  },
+  {
+   "className": "ShapeLineFormat",
+   "member": "dashStyle",
+   "change": "relaxed",
+   "officeJs": "dashStyle: PowerPoint.ShapeLineDashStyle | \"Dash\" | \"DashDot\" | \"DashDotDot\" | \"LongDash\" | \"LongDashDot\" | \"RoundDot\" | \"Solid\" | \"SquareDot\" | \"LongDashDotDot\" | \"SystemDash\" | \"SystemDot\" | \"SystemDashDot\"",
+   "sdk": "dashStyle: string"
+  },
+  {
+   "className": "ShapeLineFormat",
+   "member": "style",
+   "change": "relaxed",
+   "officeJs": "style: PowerPoint.ShapeLineStyle | \"Single\" | \"ThickBetweenThin\" | \"ThickThin\" | \"ThinThick\" | \"ThinThin\"",
+   "sdk": "style: string"
+  },
+  {
+   "className": "Shape",
+   "member": "type",
+   "change": "relaxed",
+   "officeJs": "readonly type: PowerPoint.ShapeType | \"Unsupported\" | \"Image\" | \"GeometricShape\" | \"Group\" | \"Line\" | \"Table\" | \"Callout\" | \"Chart\" | \"ContentApp\" | \"Diagram\" | \"Freeform\" | \"Graphic\" | \"Ink\" | \"Media\" | \"Model3D\" | \"Ole\" | \"Placeholder\" | \"SmartArt\" | \"TextBox\"",
+   "sdk": "readonly type: string"
+  },
+  {
+   "className": "Shape",
+   "member": "setZOrder",
+   "change": "relaxed",
+   "officeJs": "setZOrder(position: PowerPoint.ShapeZOrder): void",
+   "sdk": "setZOrder(position: string): void"
+  },
+  {
+   "className": "Binding",
+   "member": "type",
+   "change": "relaxed",
+   "officeJs": "readonly type: PowerPoint.BindingType | \"Shape\"",
+   "sdk": "readonly type: string"
+  },
+  {
+   "className": "BindingCollection",
+   "member": "add",
+   "change": "relaxed",
+   "officeJs": "add(shape: PowerPoint.Shape, bindingType: PowerPoint.BindingType, id: string): PowerPoint.Binding",
+   "sdk": "add(shape: Shape, bindingType: string, id: string): Binding"
+  },
+  {
+   "className": "CustomProperty",
+   "member": "type",
+   "change": "relaxed",
+   "officeJs": "readonly type: PowerPoint.DocumentPropertyType | \"Boolean\" | \"Date\" | \"Number\" | \"String\"",
+   "sdk": "readonly type: string"
+  }
+ ]
+}

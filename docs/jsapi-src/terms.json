@@ -1,0 +1,2510 @@
+{
+ "abacAttributeValues": {
+  "zh": "当前应用到该敏感度标签的基于属性的访问控制（ABAC）属性值",
+  "en": "The attribute-based access control (ABAC) attribute values applied to this label"
+ },
+ "accept": {
+  "zh": "接受这条修订或建议",
+  "en": "Accepts the tracked change or suggestion"
+ },
+ "acceptAll": {
+  "zh": "接受集合中的全部修订",
+  "en": "Accepts all tracked changes in the collection"
+ },
+ "activeCell": {
+  "zh": "当前活动单元格；没有时为 null",
+  "en": "The active cell, or null when there is none"
+ },
+ "activeSheet": {
+  "zh": "当前活动工作表",
+  "en": "The active worksheet"
+ },
+ "add": {
+  "zh": "向集合添加一项",
+  "en": "Adds an item to the collection"
+ },
+ "addChangeListener": {
+  "zh": "监听内容变化，返回取消监听的函数",
+  "en": "Listens for content changes; returns a function that stops listening"
+ },
+ "addChart": {
+  "zh": "添加带内嵌数据的图表",
+  "en": "Adds a chart with its data embedded"
+ },
+ "addColumns": {
+  "zh": "在指定位置插入若干列",
+  "en": "Inserts columns at the given index"
+ },
+ "addCustomGeometry": {
+  "zh": "按路径命令添加可编辑的自定义形状",
+  "en": "Adds an editable custom shape from path commands"
+ },
+ "addDiagram": {
+  "zh": "按布局添加可编辑的 SmartArt 图示",
+  "en": "Adds an editable SmartArt diagram from a layout"
+ },
+ "addErrorListener": {
+  "zh": "监听编辑器错误，返回取消监听的函数",
+  "en": "Listens for editor errors; returns a function that stops listening"
+ },
+ "addFromSelection": {
+  "zh": "用选区（或指定区域）插入图表，返回图表 id 与类型",
+  "en": "Inserts a chart from the selection (or a given range); resolves with its id and type"
+ },
+ "addGeometricShape": {
+  "zh": "在幻灯片上添加几何形状",
+  "en": "Adds a geometric shape to the slide"
+ },
+ "addGroup": {
+  "zh": "把多个形状组合成一个组合",
+  "en": "Groups several shapes into a shape group"
+ },
+ "addHorizontalScrollListener": {
+  "zh": "监听水平滚动，返回取消监听的函数",
+  "en": "Listens for horizontal scrolling; returns a function that stops listening"
+ },
+ "addImage": {
+  "zh": "用 Base64 图片添加图片对象",
+  "en": "Adds a picture from a Base64-encoded image"
+ },
+ "addLine": {
+  "zh": "在幻灯片上添加线条",
+  "en": "Adds a line to the slide"
+ },
+ "addListItem": {
+  "zh": "为下拉列表或组合框添加选项",
+  "en": "Adds an item to a drop-down list or combo box"
+ },
+ "addMouseMoveListener": {
+  "zh": "监听鼠标移动，返回取消监听的函数",
+  "en": "Listens for mouse moves; returns a function that stops listening"
+ },
+ "addPicture": {
+  "zh": "在幻灯片上添加图片",
+  "en": "Adds a picture to the slide"
+ },
+ "addRangeListener": {
+  "zh": "监听选区变化，返回取消监听的函数",
+  "en": "Listens for selection changes; returns a function that stops listening"
+ },
+ "address": {
+  "zh": "A1 样式的区域地址，例如 `Sheet1!A1:C3`",
+  "en": "A1-style address, for example `Sheet1!A1:C3`"
+ },
+ "addRows": {
+  "zh": "在指定位置插入若干行",
+  "en": "Inserts rows at the given index"
+ },
+ "addSaveStatusChangedListener": {
+  "zh": "监听保存状态变化，返回取消监听的函数",
+  "en": "Listens for save status changes; returns a function that stops listening"
+ },
+ "addStyle": {
+  "zh": "新增一个样式",
+  "en": "Adds a style"
+ },
+ "addTable": {
+  "zh": "在幻灯片上添加表格",
+  "en": "Adds a table to the slide"
+ },
+ "addTextBox": {
+  "zh": "在幻灯片上添加文本框",
+  "en": "Adds a text box to the slide"
+ },
+ "addUndoRedoStateChangedListener": {
+  "zh": "Called when undo or redo availability may have changed; read getUndoRedoState() for the value.",
+  "en": "Called when undo or redo availability may have changed; read getUndoRedoState() for the value."
+ },
+ "addUrlChangedListener": {
+  "zh": "监听地址变化，返回取消监听的函数",
+  "en": "Listens for URL changes; returns a function that stops listening"
+ },
+ "addVerticalScrollListener": {
+  "zh": "监听垂直滚动，返回取消监听的函数",
+  "en": "Listens for vertical scrolling; returns a function that stops listening"
+ },
+ "addViewportSizeChangedListener": {
+  "zh": "监听可视区域大小变化，返回取消监听的函数",
+  "en": "Listens for viewport size changes; returns a function that stops listening"
+ },
+ "addWorksheet": {
+  "zh": "在指定位置新增工作表（省略位置时加在末尾）",
+  "en": "Adds a worksheet at the given index (at the end without one)"
+ },
+ "adjustments": {
+  "zh": "形状的调整点",
+  "en": "The adjustment values of the shape"
+ },
+ "advanceAfter": {
+  "zh": "自动换片前的等待时间",
+  "en": "Time before the slide advances automatically"
+ },
+ "advanceOnClick": {
+  "zh": "单击时是否换片",
+  "en": "Whether a click advances the slide"
+ },
+ "alignment": {
+  "zh": "对齐方式",
+  "en": "Alignment"
+ },
+ "allCaps": {
+  "zh": "是否全部大写",
+  "en": "Whether all letters are capitals"
+ },
+ "altTextDescription": {
+  "zh": "替代文字的说明",
+  "en": "Alternative text description"
+ },
+ "altTextTitle": {
+  "zh": "替代文字的标题",
+  "en": "Alternative text title"
+ },
+ "angle": {
+  "zh": "角度",
+  "en": "Angle"
+ },
+ "animations": {
+  "zh": "幻灯片的动画序列",
+  "en": "The slide's animation sequence"
+ },
+ "appearance": {
+  "zh": "内容控件的外观",
+  "en": "Appearance of the content control"
+ },
+ "application": {
+  "zh": "应用对象",
+  "en": "The application object"
+ },
+ "applicationName": {
+  "zh": "创建文档的应用名",
+  "en": "Name of the application that created the document"
+ },
+ "applyLayout": {
+  "zh": "为幻灯片套用指定版式",
+  "en": "Applies the given layout to the slide"
+ },
+ "areBackgroundGraphicsHidden": {
+  "zh": "是否隐藏背景图形",
+  "en": "Whether background graphics are hidden"
+ },
+ "areColumnsBanded": {
+  "zh": "是否使用镶边列",
+  "en": "Whether columns are banded"
+ },
+ "areRowsBanded": {
+  "zh": "是否使用镶边行",
+  "en": "Whether rows are banded"
+ },
+ "attachToList": {
+  "zh": "把段落加入已有列表",
+  "en": "Attaches the paragraph to an existing list"
+ },
+ "author": {
+  "zh": "作者",
+  "en": "Author"
+ },
+ "authorEmail": {
+  "zh": "作者邮箱",
+  "en": "Author's email"
+ },
+ "authorName": {
+  "zh": "作者名",
+  "en": "Author's name"
+ },
+ "autoFitFontScale": {
+  "zh": "文字缩小以适应形状时的字号比例（0 到 1）",
+  "en": "Font scale while text shrinks to fit the shape (0 to 1)"
+ },
+ "autoFitLineSpaceReduction": {
+  "zh": "文字缩小以适应形状时的行距缩减比例（0 到 1）",
+  "en": "Line spacing reduction while text shrinks to fit the shape (0 to 1)"
+ },
+ "autoFitWindow": {
+  "zh": "按窗口宽度自动调整表格",
+  "en": "Autofits the table to the window width"
+ },
+ "autoSizeSetting": {
+  "zh": "文本框的自动调整方式",
+  "en": "How the text frame autofits"
+ },
+ "background": {
+  "zh": "背景",
+  "en": "Background"
+ },
+ "backgroundColor": {
+  "zh": "背景色",
+  "en": "Background color"
+ },
+ "backgroundPatternColor": {
+  "zh": "图案背景色",
+  "en": "Pattern background color"
+ },
+ "baseStyle": {
+  "zh": "基于的样式",
+  "en": "The style this one is based on"
+ },
+ "beginArrowheadLength": {
+  "zh": "起点箭头长度",
+  "en": "Begin arrowhead length"
+ },
+ "beginArrowheadStyle": {
+  "zh": "起点箭头样式",
+  "en": "Begin arrowhead style"
+ },
+ "beginArrowheadWidth": {
+  "zh": "起点箭头宽度",
+  "en": "Begin arrowhead width"
+ },
+ "bindings": {
+  "zh": "幻灯片文件上的绑定集合",
+  "en": "Bindings of the presentation"
+ },
+ "blackWhiteMode": {
+  "zh": "黑白模式下的显示方式",
+  "en": "How the shape shows in black-and-white mode"
+ },
+ "blur": {
+  "zh": "模糊半径",
+  "en": "Blur radius"
+ },
+ "body": {
+  "zh": "正文",
+  "en": "The body"
+ },
+ "bodyRotation": {
+  "zh": "文字区域的旋转角度",
+  "en": "Rotation of the text body"
+ },
+ "bold": {
+  "zh": "是否加粗",
+  "en": "Whether text is bold"
+ },
+ "borders": {
+  "zh": "边框集合",
+  "en": "The borders"
+ },
+ "bottom": {
+  "zh": "下边框",
+  "en": "Bottom border"
+ },
+ "bottomCellMargin": {
+  "zh": "单元格下边距",
+  "en": "Bottom cell margin"
+ },
+ "bottomMargin": {
+  "zh": "下边距",
+  "en": "Bottom margin"
+ },
+ "builtIn": {
+  "zh": "是否为内置样式",
+  "en": "Whether the style is built in"
+ },
+ "bulletFormat": {
+  "zh": "项目符号格式",
+  "en": "Bullet format"
+ },
+ "cancelSearch": {
+  "zh": "取消查找",
+  "en": "Cancels the search"
+ },
+ "cannotDelete": {
+  "zh": "是否禁止删除",
+  "en": "Whether deletion is prevented"
+ },
+ "cannotEdit": {
+  "zh": "是否禁止编辑",
+  "en": "Whether editing is prevented"
+ },
+ "capStyle": {
+  "zh": "线端样式",
+  "en": "Line cap style"
+ },
+ "category": {
+  "zh": "类别",
+  "en": "Category"
+ },
+ "cellCount": {
+  "zh": "单元格数",
+  "en": "Number of cells"
+ },
+ "cellIndex": {
+  "zh": "单元格在行中的序号",
+  "en": "Index of the cell in its row"
+ },
+ "cells": {
+  "zh": "单元格集合",
+  "en": "The cells"
+ },
+ "cellSpacing": {
+  "zh": "单元格间距",
+  "en": "Cell spacing"
+ },
+ "changeTrackingMode": {
+  "zh": "修订模式",
+  "en": "Change tracking mode"
+ },
+ "character": {
+  "zh": "character",
+  "en": "character"
+ },
+ "charts": {
+  "zh": "工作表的图表",
+  "en": "The worksheet's charts"
+ },
+ "checkboxContentControl": {
+  "zh": "复选框内容控件的数据",
+  "en": "Checkbox content control data"
+ },
+ "children": {
+  "zh": "子标签",
+  "en": "Sublabels"
+ },
+ "clear": {
+  "zh": "清除内容或格式",
+  "en": "Clears the content or formatting"
+ },
+ "close": {
+  "zh": "关闭",
+  "en": "Closes it"
+ },
+ "code": {
+  "zh": "域代码",
+  "en": "Field code"
+ },
+ "color": {
+  "zh": "颜色",
+  "en": "Color"
+ },
+ "colorTransparency": {
+  "zh": "文字颜色的透明度",
+  "en": "Transparency of the font color"
+ },
+ "column": {
+  "zh": "列号（从 0 开始）",
+  "en": "Column index (zero-based)"
+ },
+ "columnCount": {
+  "zh": "列数",
+  "en": "Number of columns"
+ },
+ "columnIndex": {
+  "zh": "列序号（从 0 开始）",
+  "en": "Column index (zero-based)"
+ },
+ "columns": {
+  "zh": "列集合",
+  "en": "The columns"
+ },
+ "columnSpacing": {
+  "zh": "栏间距",
+  "en": "Column spacing"
+ },
+ "columnWidth": {
+  "zh": "列宽",
+  "en": "Column width"
+ },
+ "comboBoxContentControl": {
+  "zh": "组合框内容控件的数据",
+  "en": "Combo box content control data"
+ },
+ "comments": {
+  "zh": "备注或批注",
+  "en": "Comments"
+ },
+ "company": {
+  "zh": "公司",
+  "en": "Company"
+ },
+ "compareLocationWith": {
+  "zh": "比较两个位置的先后与包含关系",
+  "en": "Compares the location with another one"
+ },
+ "compatibleLineSpacing": {
+  "zh": "是否使用兼容行距",
+  "en": "Whether compatible line spacing is used"
+ },
+ "containedType": {
+  "zh": "占位符中内容的类型",
+  "en": "Type of content in the placeholder"
+ },
+ "content": {
+  "zh": "内容",
+  "en": "Content"
+ },
+ "contentControls": {
+  "zh": "内容控件集合",
+  "en": "Content controls"
+ },
+ "contentRange": {
+  "zh": "批注所指的内容区域",
+  "en": "The range a comment refers to"
+ },
+ "convertToShape": {
+  "zh": "把文本框转换成形状",
+  "en": "Converts the text box into a shape"
+ },
+ "count": {
+  "zh": "调整点个数",
+  "en": "Number of adjustment points"
+ },
+ "createDocument": {
+  "zh": "新建一个文档对象",
+  "en": "Creates a new document object"
+ },
+ "creationDate": {
+  "zh": "创建时间",
+  "en": "Creation date"
+ },
+ "creationId": {
+  "zh": "创建 ID",
+  "en": "Creation ID"
+ },
+ "critique": {
+  "zh": "建议内容",
+  "en": "The critique"
+ },
+ "critiqueAnnotation": {
+  "zh": "建议标注",
+  "en": "The critique annotation"
+ },
+ "currentHeight": {
+  "zh": "行的当前高度",
+  "en": "Current height of the row"
+ },
+ "customProperties": {
+  "zh": "自定义属性集合",
+  "en": "Custom properties"
+ },
+ "customXmlParts": {
+  "zh": "自定义 XML 部件集合",
+  "en": "Custom XML parts"
+ },
+ "dashStyle": {
+  "zh": "虚线样式",
+  "en": "Dash style"
+ },
+ "data": {
+  "zh": "数据",
+  "en": "Data"
+ },
+ "date": {
+  "zh": "日期",
+  "en": "Date"
+ },
+ "defaultTabSize": {
+  "zh": "默认制表位间距",
+  "en": "Default tab stop spacing"
+ },
+ "delay": {
+  "zh": "延迟时间",
+  "en": "Delay"
+ },
+ "delete": {
+  "zh": "删除",
+  "en": "Deletes it"
+ },
+ "deleteAll": {
+  "zh": "删除集合中的全部项",
+  "en": "Deletes all items in the collection"
+ },
+ "deleteAllListItems": {
+  "zh": "删除全部选项",
+  "en": "Deletes all list items"
+ },
+ "deleteAttribute": {
+  "zh": "删除 XML 属性",
+  "en": "Deletes an XML attribute"
+ },
+ "deleteBookmark": {
+  "zh": "删除书签",
+  "en": "Deletes a bookmark"
+ },
+ "deleteColumn": {
+  "zh": "删除列",
+  "en": "Deletes a column"
+ },
+ "deleteColumns": {
+  "zh": "删除若干列",
+  "en": "Deletes columns"
+ },
+ "deleteElement": {
+  "zh": "删除 XML 元素",
+  "en": "Deletes an XML element"
+ },
+ "deleteRow": {
+  "zh": "删除行",
+  "en": "Deletes a row"
+ },
+ "deleteRows": {
+  "zh": "删除若干行",
+  "en": "Deletes rows"
+ },
+ "deleteText": {
+  "zh": "删除文本框中的全部文字",
+  "en": "Deletes all text in the text frame"
+ },
+ "detachFromList": {
+  "zh": "把段落移出列表",
+  "en": "Detaches the paragraph from its list"
+ },
+ "diagonalDown": {
+  "zh": "左上到右下的斜线边框",
+  "en": "Diagonal border from top left to bottom right"
+ },
+ "diagonalUp": {
+  "zh": "左下到右上的斜线边框",
+  "en": "Diagonal border from bottom left to top right"
+ },
+ "direction": {
+  "zh": "方向",
+  "en": "Direction"
+ },
+ "displayText": {
+  "zh": "显示文字",
+  "en": "Display text"
+ },
+ "distance": {
+  "zh": "距离",
+  "en": "Distance"
+ },
+ "distributeColumns": {
+  "zh": "平均分布列宽",
+  "en": "Distributes column widths evenly"
+ },
+ "document": {
+  "zh": "文档",
+  "en": "The document"
+ },
+ "doubleStrikethrough": {
+  "zh": "是否双删除线",
+  "en": "Whether text has a double strikethrough"
+ },
+ "doubleStrikeThrough": {
+  "zh": "是否双删除线",
+  "en": "Whether text has a double strikethrough"
+ },
+ "dropDownListContentControl": {
+  "zh": "下拉列表内容控件的数据",
+  "en": "Drop-down list content control data"
+ },
+ "duration": {
+  "zh": "时长",
+  "en": "Duration"
+ },
+ "eastAsianLineBreak": {
+  "zh": "是否按东亚文字规则换行",
+  "en": "Whether East Asian line-break rules apply"
+ },
+ "eastAsianName": {
+  "zh": "东亚文字字体",
+  "en": "East Asian font name"
+ },
+ "effect": {
+  "zh": "效果",
+  "en": "The effect"
+ },
+ "effects": {
+  "zh": "形状效果（阴影、发光等）",
+  "en": "Shape effects such as shadow and glow"
+ },
+ "endArrowheadLength": {
+  "zh": "终点箭头长度",
+  "en": "End arrowhead length"
+ },
+ "endArrowheadStyle": {
+  "zh": "终点箭头样式",
+  "en": "End arrowhead style"
+ },
+ "endArrowheadWidth": {
+  "zh": "终点箭头宽度",
+  "en": "End arrowhead width"
+ },
+ "endConnectionIndex": {
+  "zh": "连接线终点所连的连接点序号",
+  "en": "Connection site index at the connector end"
+ },
+ "endnotes": {
+  "zh": "尾注集合",
+  "en": "Endnotes"
+ },
+ "endTargetRef": {
+  "zh": "连接线终点所连的形状",
+  "en": "Shape the connector end is attached to"
+ },
+ "eventSubscription": {
+  "zh": "事件订阅",
+  "en": "Event subscriptions"
+ },
+ "expandTo": {
+  "zh": "扩展到包含另一个区域",
+  "en": "Expands to include another range"
+ },
+ "expandToOrNullObject": {
+  "zh": "扩展到包含另一个区域；不能扩展时返回空对象",
+  "en": "Expands to include another range, or returns a null object"
+ },
+ "exportAsBase64": {
+  "zh": "把幻灯片导出为单独的幻灯片文件（Base64）",
+  "en": "Exports the slide as its own presentation (Base64)"
+ },
+ "exportAsBase64Presentation": {
+  "zh": "把集合中的幻灯片导出为单独的幻灯片文件（Base64）",
+  "en": "Exports the slides as their own presentation (Base64)"
+ },
+ "ext": {
+  "zh": "扩展能力入口（Office.js 没有）",
+  "en": "Extensions (not part of Office.js)"
+ },
+ "fields": {
+  "zh": "域集合",
+  "en": "Fields"
+ },
+ "fill": {
+  "zh": "填充",
+  "en": "Fill"
+ },
+ "firstLastParagraphSpacing": {
+  "zh": "首段段前与末段段后间距是否生效",
+  "en": "Whether space before the first and after the last paragraph applies"
+ },
+ "firstLineIndent": {
+  "zh": "首行缩进",
+  "en": "First line indent"
+ },
+ "flipHorizontal": {
+  "zh": "是否水平翻转",
+  "en": "Whether flipped horizontally"
+ },
+ "flipVertical": {
+  "zh": "是否垂直翻转",
+  "en": "Whether flipped vertically"
+ },
+ "focusAttention": {
+  "zh": "脚本写入时在当前幻灯片上标出区域，只作显示、不改文档",
+  "en": "Outlines an area of the active slide while a script writes; visual only, the document is unchanged"
+ },
+ "font": {
+  "zh": "字体",
+  "en": "Font"
+ },
+ "fontAlignment": {
+  "zh": "文字在行内的垂直对齐方式",
+  "en": "Vertical alignment of text within the line"
+ },
+ "fontName": {
+  "zh": "fontName",
+  "en": "fontName"
+ },
+ "fontScale": {
+  "zh": "字号缩放比例",
+  "en": "Font scale"
+ },
+ "footnotes": {
+  "zh": "脚注集合",
+  "en": "Footnotes"
+ },
+ "forceAntialias": {
+  "zh": "是否强制文字抗锯齿",
+  "en": "Whether text is always antialiased"
+ },
+ "foregroundColor": {
+  "zh": "前景色",
+  "en": "Foreground color"
+ },
+ "format": {
+  "zh": "格式",
+  "en": "Format"
+ },
+ "fromWordArt": {
+  "zh": "是否按艺术字处理文字",
+  "en": "Whether text is treated as WordArt"
+ },
+ "get": {
+  "zh": "读取指定位置的值",
+  "en": "Gets the value at the given index"
+ },
+ "getActiveCell": {
+  "zh": "当前活动单元格",
+  "en": "The active cell"
+ },
+ "getActiveSlideOrNullObject": {
+  "zh": "当前在编辑区显示的幻灯片；没有时返回空对象",
+  "en": "The slide shown in the editing area, or a null object"
+ },
+ "getActiveWorksheet": {
+  "zh": "当前活动工作表",
+  "en": "The active worksheet"
+ },
+ "getAncestor": {
+  "zh": "取指定类型的祖先 XML 节点",
+  "en": "Gets an ancestor XML node of the given type"
+ },
+ "getAncestorOrNullObject": {
+  "zh": "取祖先 XML 节点；没有时返回空对象",
+  "en": "Gets an ancestor XML node, or a null object"
+ },
+ "getAnnotationById": {
+  "zh": "按 ID 取标注",
+  "en": "Gets an annotation by ID"
+ },
+ "getAnnotations": {
+  "zh": "取标注",
+  "en": "Gets the annotations"
+ },
+ "getAttributes": {
+  "zh": "取当前用户可用的 ABAC 属性",
+  "en": "Gets the ABAC attributes available to the current user"
+ },
+ "getBase64ImageSrc": {
+  "zh": "取图片的 Base64 数据",
+  "en": "Gets the picture as Base64"
+ },
+ "getBookmarkRange": {
+  "zh": "取书签所在区域",
+  "en": "Gets the range of a bookmark"
+ },
+ "getBookmarkRangeOrNullObject": {
+  "zh": "取书签所在区域；没有时返回空对象",
+  "en": "Gets the range of a bookmark, or a null object"
+ },
+ "getBookmarks": {
+  "zh": "取区域内的书签名",
+  "en": "Gets the bookmark names in the range"
+ },
+ "getBorder": {
+  "zh": "取指定位置的边框",
+  "en": "Gets the border at the given location"
+ },
+ "getBounding": {
+  "zh": "区域在浏览器窗口中的位置；不在可视区时为 null",
+  "en": "Where the range is drawn in the browser window; null when not visible"
+ },
+ "getByChangeTrackingStates": {
+  "zh": "按修订状态筛选",
+  "en": "Filters by change tracking state"
+ },
+ "getById": {
+  "zh": "按 ID 取",
+  "en": "Gets an item by ID"
+ },
+ "getByIdOrNullObject": {
+  "zh": "按 ID 取；没有时返回空对象",
+  "en": "Gets an item by ID, or a null object"
+ },
+ "getByName": {
+  "zh": "按名称取",
+  "en": "Gets an item by name"
+ },
+ "getByNameOrNullObject": {
+  "zh": "按名称取；没有时返回空对象",
+  "en": "Gets an item by name, or a null object"
+ },
+ "getByNamespace": {
+  "zh": "按命名空间筛选自定义 XML 部件",
+  "en": "Gets custom XML parts in a namespace"
+ },
+ "getByTag": {
+  "zh": "按标记筛选",
+  "en": "Gets items by tag"
+ },
+ "getByTitle": {
+  "zh": "按标题筛选",
+  "en": "Gets items by title"
+ },
+ "getByTypes": {
+  "zh": "按类型筛选",
+  "en": "Gets items by type"
+ },
+ "getCell": {
+  "zh": "取单元格",
+  "en": "Gets a cell"
+ },
+ "getCellData": {
+  "zh": "取单元格的值与样式",
+  "en": "Gets the cell's value and style"
+ },
+ "getCellOrNullObject": {
+  "zh": "取指定行列的单元格；没有时返回空对象",
+  "en": "Gets the cell at a row and column, or a null object"
+ },
+ "getCellPadding": {
+  "zh": "取单元格内边距",
+  "en": "Gets the cell padding"
+ },
+ "getCellText": {
+  "zh": "取单元格显示的文字",
+  "en": "Gets the cell's displayed text"
+ },
+ "getCellValue": {
+  "zh": "取单元格的值（带类型）",
+  "en": "Gets the cell's typed value"
+ },
+ "getComments": {
+  "zh": "取批注",
+  "en": "Gets the comments"
+ },
+ "getContent": {
+  "zh": "取整个工作簿的内容",
+  "en": "Gets the workbook content"
+ },
+ "getContentControls": {
+  "zh": "取内容控件",
+  "en": "Gets the content controls"
+ },
+ "getCount": {
+  "zh": "集合中的项数",
+  "en": "Number of items in the collection"
+ },
+ "getCurrentOrNullObject": {
+  "zh": "幻灯片文件当前的敏感度标签；没有时返回空对象",
+  "en": "The presentation's current sensitivity label, or a null object"
+ },
+ "getData": {
+  "zh": "按行取值与样式",
+  "en": "Gets values and styles row by row"
+ },
+ "getDescendants": {
+  "zh": "取后代 XML 节点",
+  "en": "Gets descendant XML nodes"
+ },
+ "getEndnoteBody": {
+  "zh": "取尾注正文",
+  "en": "Gets the endnote body"
+ },
+ "getFirst": {
+  "zh": "集合中的第一项",
+  "en": "The first item in the collection"
+ },
+ "getFirstOrNullObject": {
+  "zh": "集合中的第一项；为空时返回空对象",
+  "en": "The first item, or a null object when empty"
+ },
+ "getFooter": {
+  "zh": "取页脚",
+  "en": "Gets a footer"
+ },
+ "getFootnoteBody": {
+  "zh": "取脚注正文",
+  "en": "Gets the footnote body"
+ },
+ "getGradientFillOrNullObject": {
+  "zh": "渐变填充属性；不是渐变时返回空对象",
+  "en": "Gradient fill properties, or a null object"
+ },
+ "getGraphicOrNullObject": {
+  "zh": "形状是图形时返回图形对象，否则返回空对象",
+  "en": "The graphic object, or a null object"
+ },
+ "getHeader": {
+  "zh": "取页眉",
+  "en": "Gets a header"
+ },
+ "getHtml": {
+  "zh": "取 HTML 表示",
+  "en": "Gets the HTML representation"
+ },
+ "getHyperlinkRanges": {
+  "zh": "取区域内的超链接",
+  "en": "Gets the hyperlink ranges"
+ },
+ "getImageAsBase64": {
+  "zh": "把幻灯片渲染成图片（Base64）",
+  "en": "Renders the slide as an image (Base64)"
+ },
+ "getItem": {
+  "zh": "按键或 ID 取",
+  "en": "Gets an item by key or ID"
+ },
+ "getItemAt": {
+  "zh": "按位置取（从 0 开始）",
+  "en": "Gets an item by zero-based index"
+ },
+ "getItemAtOrNullObject": {
+  "zh": "按位置取；没有时返回空对象",
+  "en": "Gets an item by index, or a null object"
+ },
+ "getItemOrNullObject": {
+  "zh": "按键或 ID 取；没有时返回空对象",
+  "en": "Gets an item by key or ID, or a null object"
+ },
+ "getLabelingCapabilities": {
+  "zh": "宿主支持的敏感度标签能力",
+  "en": "Host capabilities for sensitivity labels"
+ },
+ "getLabelingCapability": {
+  "zh": "宿主的敏感度标签能力",
+  "en": "Host capability for sensitivity labels"
+ },
+ "getLabels": {
+  "zh": "当前用户可用的敏感度标签",
+  "en": "Sensitivity labels available to the current user"
+ },
+ "getLast": {
+  "zh": "集合中的最后一项",
+  "en": "The last item in the collection"
+ },
+ "getLastOrNullObject": {
+  "zh": "集合中的最后一项；为空时返回空对象",
+  "en": "The last item, or a null object when empty"
+ },
+ "getLevelParagraphs": {
+  "zh": "取列表某一级的段落",
+  "en": "Gets the paragraphs at a list level"
+ },
+ "getLevelString": {
+  "zh": "取列表某一级的编号文字",
+  "en": "Gets the bullet or number text of a list level"
+ },
+ "getLinkedShapeOrNullObject": {
+  "zh": "超链接所在的形状；没有时返回空对象",
+  "en": "The shape the hyperlink is on, or a null object"
+ },
+ "getLinkedTextRangeOrNullObject": {
+  "zh": "超链接所在的文字区域；没有时返回空对象",
+  "en": "The text range the hyperlink is on, or a null object"
+ },
+ "getMergedAreas": {
+  "zh": "表格中的合并区域",
+  "en": "Merged areas of the table"
+ },
+ "getNext": {
+  "zh": "下一项",
+  "en": "The next item"
+ },
+ "getNextOrNullObject": {
+  "zh": "下一项；没有时返回空对象",
+  "en": "The next item, or a null object"
+ },
+ "getNextTextRange": {
+  "zh": "下一个文字区域",
+  "en": "The next text range"
+ },
+ "getNextTextRangeOrNullObject": {
+  "zh": "下一个文字区域；没有时返回空对象",
+  "en": "The next text range, or a null object"
+ },
+ "getOnlyItem": {
+  "zh": "集合只有一项时返回它",
+  "en": "Returns the item when the collection has exactly one"
+ },
+ "getOnlyItemOrNullObject": {
+  "zh": "集合只有一项时返回它，否则返回空对象",
+  "en": "Returns the only item, or a null object"
+ },
+ "getOoxml": {
+  "zh": "取 OOXML 表示",
+  "en": "Gets the OOXML representation"
+ },
+ "getParagraphAfter": {
+  "zh": "下一个段落",
+  "en": "The next paragraph"
+ },
+ "getParagraphAfterOrNullObject": {
+  "zh": "下一个段落；没有时返回空对象",
+  "en": "The next paragraph, or a null object"
+ },
+ "getParagraphBefore": {
+  "zh": "上一个段落",
+  "en": "The previous paragraph"
+ },
+ "getParagraphBeforeOrNullObject": {
+  "zh": "上一个段落；没有时返回空对象",
+  "en": "The previous paragraph, or a null object"
+ },
+ "getParagraphByUniqueLocalId": {
+  "zh": "按段落唯一 ID 取段落",
+  "en": "Gets a paragraph by its unique local ID"
+ },
+ "getParentShape": {
+  "zh": "文本框所在的形状",
+  "en": "The shape that holds the text frame"
+ },
+ "getParentSlide": {
+  "zh": "形状所在的幻灯片",
+  "en": "The slide that holds the shape"
+ },
+ "getParentSlideLayout": {
+  "zh": "形状所在的版式",
+  "en": "The layout that holds the shape"
+ },
+ "getParentSlideLayoutOrNullObject": {
+  "zh": "形状所在的版式；没有时返回空对象",
+  "en": "The layout that holds the shape, or a null object"
+ },
+ "getParentSlideMaster": {
+  "zh": "形状所在的母版",
+  "en": "The master that holds the shape"
+ },
+ "getParentSlideMasterOrNullObject": {
+  "zh": "形状所在的母版；没有时返回空对象",
+  "en": "The master that holds the shape, or a null object"
+ },
+ "getParentSlideOrNullObject": {
+  "zh": "形状所在的幻灯片；没有时返回空对象",
+  "en": "The slide that holds the shape, or a null object"
+ },
+ "getParentTextFrame": {
+  "zh": "文字区域所在的文本框",
+  "en": "The text frame that holds the text range"
+ },
+ "getPatternFillOrNullObject": {
+  "zh": "图案填充属性；不是图案时返回空对象",
+  "en": "Pattern fill properties, or a null object"
+ },
+ "getPhysicalPosition": {
+  "zh": "区域在页面上的位置与大小",
+  "en": "Position and size of a range on the page"
+ },
+ "getPictureOrTextureFillOrNullObject": {
+  "zh": "图片或纹理填充属性；不是时返回空对象",
+  "en": "Picture or texture fill properties, or a null object"
+ },
+ "getPrevious": {
+  "zh": "上一项",
+  "en": "The previous item"
+ },
+ "getPreviousOrNullObject": {
+  "zh": "上一项；没有时返回空对象",
+  "en": "The previous item, or a null object"
+ },
+ "getRange": {
+  "zh": "取区域",
+  "en": "Gets a range"
+ },
+ "getReviewedText": {
+  "zh": "取接受或拒绝修订后的文字",
+  "en": "Gets the text with tracked changes accepted or rejected"
+ },
+ "getSelectedShapes": {
+  "zh": "当前幻灯片里选中的形状",
+  "en": "Selected shapes on the current slide"
+ },
+ "getSelectedSlides": {
+  "zh": "当前选中的幻灯片",
+  "en": "Selected slides"
+ },
+ "getSelectedTextRange": {
+  "zh": "当前选中的文字区域",
+  "en": "The selected text range"
+ },
+ "getSelectedTextRangeOrNullObject": {
+  "zh": "当前选中的文字区域；没有时返回空对象",
+  "en": "The selected text range, or a null object"
+ },
+ "getSelection": {
+  "zh": "当前选区",
+  "en": "The current selection"
+ },
+ "getSelections": {
+  "zh": "工作表的选区",
+  "en": "The worksheet's selections"
+ },
+ "getShape": {
+  "zh": "表格所在的形状",
+  "en": "The shape that holds the table"
+ },
+ "getSolidFillOrNullObject": {
+  "zh": "纯色填充属性；不是纯色时返回空对象",
+  "en": "Solid fill properties, or a null object"
+ },
+ "getStyles": {
+  "zh": "文档的样式集合",
+  "en": "The document's styles"
+ },
+ "getSubrange": {
+  "zh": "Writer extension: a bounded subrange in Unicode code points, not UTF-16 offsets.",
+  "en": "Writer extension: a bounded subrange in Unicode code points, not UTF-16 offsets."
+ },
+ "getSubstring": {
+  "zh": "取指定范围的子文字区域",
+  "en": "Gets a text range for a substring"
+ },
+ "getTable": {
+  "zh": "形状是表格时返回表格",
+  "en": "The table, when the shape is a table"
+ },
+ "getText": {
+  "zh": "取文字",
+  "en": "Gets the text"
+ },
+ "getTextFrameOrNullObject": {
+  "zh": "形状的文本框；没有时返回空对象",
+  "en": "The shape's text frame, or a null object"
+ },
+ "getTextRanges": {
+  "zh": "按分隔符把区域拆成多个文字区域",
+  "en": "Splits the range into text ranges by separators"
+ },
+ "getThemeColor": {
+  "zh": "取主题色的颜色值",
+  "en": "Gets the color value of a theme color"
+ },
+ "getTrackedChanges": {
+  "zh": "取修订",
+  "en": "Gets the tracked changes"
+ },
+ "getUndoRedoState": {
+  "zh": "Whether undo and redo are available in the workbook (Sheet's own state, without the page's checks).",
+  "en": "Whether undo and redo are available in the workbook (Sheet's own state, without the page's checks)."
+ },
+ "getUsedRange": {
+  "zh": "从 A1 到最后一个有内容单元格的区域；空表为 null",
+  "en": "The range from A1 to the last cell with content; null for an empty sheet"
+ },
+ "getValue": {
+  "zh": "按行取值（带类型）",
+  "en": "Gets typed values row by row"
+ },
+ "getViewportSize": {
+  "zh": "可视区域大小",
+  "en": "Size of the visible area"
+ },
+ "getWorksheetById": {
+  "zh": "按 ID 取工作表",
+  "en": "Gets a worksheet by ID"
+ },
+ "getWorksheets": {
+  "zh": "全部工作表",
+  "en": "All worksheets"
+ },
+ "getXml": {
+  "zh": "取 XML 内容",
+  "en": "Gets the XML content"
+ },
+ "gradient": {
+  "zh": "渐变填充（不是渐变时为 null）",
+  "en": "The gradient fill (null when the fill is not a gradient)"
+ },
+ "group": {
+  "zh": "把集合中的形状组合起来",
+  "en": "Groups the shapes in the collection"
+ },
+ "hangingPunctuation": {
+  "zh": "是否允许标点悬挂在边距外",
+  "en": "Whether punctuation may hang outside the margin"
+ },
+ "hasText": {
+  "zh": "是否有文字",
+  "en": "Whether there is text"
+ },
+ "headerRowCount": {
+  "zh": "标题行数",
+  "en": "Number of header rows"
+ },
+ "height": {
+  "zh": "高度",
+  "en": "Height"
+ },
+ "hiddenFill": {
+  "zh": "保留但不显示的填充",
+  "en": "Fill kept with the shape but not rendered"
+ },
+ "hiddenLine": {
+  "zh": "保留但不显示的线条",
+  "en": "Line kept with the shape but not rendered"
+ },
+ "highlight": {
+  "zh": "高亮区域",
+  "en": "Highlights the range"
+ },
+ "highlightColor": {
+  "zh": "高亮颜色",
+  "en": "Highlight color"
+ },
+ "horizontalAlignment": {
+  "zh": "水平对齐",
+  "en": "Horizontal alignment"
+ },
+ "horizontalOverflow": {
+  "zh": "文字水平溢出方式",
+  "en": "How text overflows horizontally"
+ },
+ "hyperlink": {
+  "zh": "超链接",
+  "en": "Hyperlink"
+ },
+ "hyperlinks": {
+  "zh": "超链接集合",
+  "en": "Hyperlinks"
+ },
+ "id": {
+  "zh": "ID",
+  "en": "ID"
+ },
+ "ignorePunct": {
+  "zh": "查找时忽略标点",
+  "en": "Ignore punctuation when searching"
+ },
+ "ignoreSpace": {
+  "zh": "查找时忽略空白",
+  "en": "Ignore whitespace when searching"
+ },
+ "importStylesFromJson": {
+  "zh": "从 JSON 导入样式",
+  "en": "Imports styles from JSON"
+ },
+ "indentLevel": {
+  "zh": "缩进级别",
+  "en": "Indent level"
+ },
+ "index": {
+  "zh": "序号（从 0 开始）",
+  "en": "Zero-based index"
+ },
+ "inlinePictures": {
+  "zh": "嵌入式图片集合",
+  "en": "Inline pictures"
+ },
+ "insertAnnotations": {
+  "zh": "插入标注",
+  "en": "Inserts annotations"
+ },
+ "insertAttribute": {
+  "zh": "插入 XML 属性",
+  "en": "Inserts an XML attribute"
+ },
+ "insertBookmark": {
+  "zh": "插入书签",
+  "en": "Inserts a bookmark"
+ },
+ "insertBreak": {
+  "zh": "插入分隔符（分页、分节、换行等）",
+  "en": "Inserts a break (page, section, line…)"
+ },
+ "insertColumns": {
+  "zh": "插入列",
+  "en": "Inserts columns"
+ },
+ "insertComment": {
+  "zh": "插入批注",
+  "en": "Inserts a comment"
+ },
+ "insertContentControl": {
+  "zh": "插入内容控件",
+  "en": "Inserts a content control"
+ },
+ "insertElement": {
+  "zh": "插入 XML 元素",
+  "en": "Inserts an XML element"
+ },
+ "insertEndnote": {
+  "zh": "插入尾注",
+  "en": "Inserts an endnote"
+ },
+ "insertField": {
+  "zh": "插入域",
+  "en": "Inserts a field"
+ },
+ "insertFileFromBase64": {
+  "zh": "插入 Base64 编码的文档",
+  "en": "Inserts a document from Base64"
+ },
+ "insertFootnote": {
+  "zh": "插入脚注",
+  "en": "Inserts a footnote"
+ },
+ "insertHtml": {
+  "zh": "插入 HTML",
+  "en": "Inserts HTML"
+ },
+ "insertInlinePictureFromBase64": {
+  "zh": "插入 Base64 编码的图片",
+  "en": "Inserts a picture from Base64"
+ },
+ "insertOoxml": {
+  "zh": "插入 OOXML",
+  "en": "Inserts OOXML"
+ },
+ "insertParagraph": {
+  "zh": "插入段落",
+  "en": "Inserts a paragraph"
+ },
+ "insertRows": {
+  "zh": "插入行",
+  "en": "Inserts rows"
+ },
+ "insertSlidesFromBase64": {
+  "zh": "从另一份幻灯片文件（Base64）插入幻灯片",
+  "en": "Inserts slides from another presentation (Base64)"
+ },
+ "insertTable": {
+  "zh": "插入表格",
+  "en": "Inserts a table"
+ },
+ "insertText": {
+  "zh": "插入文字",
+  "en": "Inserts text"
+ },
+ "inspect": {
+  "zh": "检查版面问题（文字溢出、超出幻灯片、遮挡、字体缺失等），返回问题清单",
+  "en": "Checks layout problems (overflowing text, off-slide shapes, overlap, missing fonts…) and returns a report"
+ },
+ "intersectWith": {
+  "zh": "与另一个区域的交集",
+  "en": "The intersection with another range"
+ },
+ "intersectWithOrNullObject": {
+  "zh": "与另一个区域的交集；没有交集时返回空对象",
+  "en": "The intersection with another range, or a null object"
+ },
+ "inUse": {
+  "zh": "样式是否在用",
+  "en": "Whether the style is in use"
+ },
+ "isAbacAttributesRequired": {
+  "zh": "应用该标签时是否必须选择 ABAC 属性",
+  "en": "Whether ABAC attributes are required to apply the label"
+ },
+ "isAbacEnabled": {
+  "zh": "该标签是否启用 ABAC",
+  "en": "Whether the label uses ABAC"
+ },
+ "isActive": {
+  "zh": "是否为活动工作表",
+  "en": "Whether it is the active worksheet"
+ },
+ "isChecked": {
+  "zh": "是否勾选",
+  "en": "Whether it is checked"
+ },
+ "isDecorative": {
+  "zh": "是否为装饰性对象",
+  "en": "Whether it is decorative"
+ },
+ "isEmpty": {
+  "zh": "是否为空",
+  "en": "Whether it is empty"
+ },
+ "isEnabled": {
+  "zh": "是否启用",
+  "en": "Whether it is enabled"
+ },
+ "isFirstColumnHighlighted": {
+  "zh": "是否突出首列",
+  "en": "Whether the first column is highlighted"
+ },
+ "isFirstRowHighlighted": {
+  "zh": "是否突出首行",
+  "en": "Whether the first row is highlighted"
+ },
+ "isHeader": {
+  "zh": "是否为标题行",
+  "en": "Whether it is a header row"
+ },
+ "isLastColumnHighlighted": {
+  "zh": "是否突出末列",
+  "en": "Whether the last column is highlighted"
+ },
+ "isLastParagraph": {
+  "zh": "是否为最后一个段落",
+  "en": "Whether it is the last paragraph"
+ },
+ "isLastRowHighlighted": {
+  "zh": "是否突出末行",
+  "en": "Whether the last row is highlighted"
+ },
+ "isListItem": {
+  "zh": "是否为列表项",
+  "en": "Whether it is a list item"
+ },
+ "isMasterBackgroundFollowed": {
+  "zh": "是否沿用母版背景",
+  "en": "Whether the master background is followed"
+ },
+ "isUniform": {
+  "zh": "所有行是否列数相同",
+  "en": "Whether all rows have the same number of columns"
+ },
+ "italic": {
+  "zh": "是否倾斜",
+  "en": "Whether text is italic"
+ },
+ "items": {
+  "zh": "已加载的集合项",
+  "en": "The loaded items of the collection"
+ },
+ "joinStyle": {
+  "zh": "线条连接样式",
+  "en": "Line join style"
+ },
+ "keepTogether": {
+  "zh": "段落是否不分页",
+  "en": "Whether the paragraph's lines stay on one page"
+ },
+ "keepWithNext": {
+  "zh": "是否与下段同页",
+  "en": "Whether the paragraph stays with the next one"
+ },
+ "kerning": {
+  "zh": "开始调整字距的最小字号（磅）",
+  "en": "Smallest font size, in points, that gets kerning"
+ },
+ "key": {
+  "zh": "键",
+  "en": "Key"
+ },
+ "keywords": {
+  "zh": "关键词",
+  "en": "Keywords"
+ },
+ "kind": {
+  "zh": "种类",
+  "en": "Kind"
+ },
+ "language": {
+  "zh": "文字语言",
+  "en": "Language of the text"
+ },
+ "lastAuthor": {
+  "zh": "最后修改者",
+  "en": "Last author"
+ },
+ "lastPrintDate": {
+  "zh": "最后打印时间",
+  "en": "Last print date"
+ },
+ "lastSaveTime": {
+  "zh": "最后保存时间",
+  "en": "Last save time"
+ },
+ "latinLineBreak": {
+  "zh": "是否允许拉丁文单词在中间断行",
+  "en": "Whether Latin words may break mid-word"
+ },
+ "layout": {
+  "zh": "版式",
+  "en": "Layout"
+ },
+ "layouts": {
+  "zh": "版式集合",
+  "en": "Layouts"
+ },
+ "left": {
+  "zh": "左侧位置或左边框",
+  "en": "Left position or left border"
+ },
+ "leftCellMargin": {
+  "zh": "单元格左边距",
+  "en": "Left cell margin"
+ },
+ "leftIndent": {
+  "zh": "左缩进",
+  "en": "Left indent"
+ },
+ "leftMargin": {
+  "zh": "左边距",
+  "en": "Left margin"
+ },
+ "length": {
+  "zh": "长度",
+  "en": "Length"
+ },
+ "level": {
+  "zh": "级别",
+  "en": "Level"
+ },
+ "levelExistences": {
+  "zh": "列表各级是否存在",
+  "en": "Whether each list level exists"
+ },
+ "levelTypes": {
+  "zh": "列表各级的类型",
+  "en": "Type of each list level"
+ },
+ "lineColor": {
+  "zh": "文字轮廓颜色",
+  "en": "Color of the text outline"
+ },
+ "lineFormat": {
+  "zh": "线条格式",
+  "en": "Line format"
+ },
+ "lineSpacing": {
+  "zh": "行距",
+  "en": "Line spacing"
+ },
+ "lineSpacingMultiple": {
+  "zh": "按倍数设置的行距（1.2 即 120%）",
+  "en": "Line spacing as a multiple (1.2 means 120%)"
+ },
+ "lineSpacingPoints": {
+  "zh": "以磅为单位的行距",
+  "en": "Line spacing in points"
+ },
+ "lineSpacingReduction": {
+  "zh": "自动调整时的行距缩减",
+  "en": "Line spacing reduction when autofitting"
+ },
+ "lineTransparency": {
+  "zh": "文字轮廓透明度",
+  "en": "Transparency of the text outline"
+ },
+ "lineUnitAfter": {
+  "zh": "段后网格行数",
+  "en": "Grid lines after the paragraph"
+ },
+ "lineUnitBefore": {
+  "zh": "段前网格行数",
+  "en": "Grid lines before the paragraph"
+ },
+ "lineWeight": {
+  "zh": "文字轮廓粗细",
+  "en": "Weight of the text outline"
+ },
+ "linked": {
+  "zh": "是否为链接样式",
+  "en": "Whether the style is linked"
+ },
+ "list": {
+  "zh": "所属列表",
+  "en": "The list it belongs to"
+ },
+ "listItem": {
+  "zh": "列表项",
+  "en": "The list item"
+ },
+ "listItemOrNullObject": {
+  "zh": "列表项；不是列表项时返回空对象",
+  "en": "The list item, or a null object"
+ },
+ "listItems": {
+  "zh": "选项集合",
+  "en": "The list items"
+ },
+ "listOrNullObject": {
+  "zh": "所属列表；没有时返回空对象",
+  "en": "The list, or a null object"
+ },
+ "lists": {
+  "zh": "列表集合",
+  "en": "Lists"
+ },
+ "listString": {
+  "zh": "列表编号文字",
+  "en": "The list number or bullet text"
+ },
+ "locateCell": {
+  "zh": "滚动到指定单元格",
+  "en": "Scrolls to the given cell"
+ },
+ "lockAspectRatio": {
+  "zh": "是否锁定纵横比",
+  "en": "Whether the aspect ratio is locked"
+ },
+ "locked": {
+  "zh": "是否锁定",
+  "en": "Whether it is locked"
+ },
+ "manager": {
+  "zh": "经理",
+  "en": "Manager"
+ },
+ "marginLeft": {
+  "zh": "段落左缩进（磅）",
+  "en": "Left indent of the paragraph, in points"
+ },
+ "marginRight": {
+  "zh": "段落右缩进（磅）",
+  "en": "Right indent of the paragraph, in points"
+ },
+ "margins": {
+  "zh": "边距",
+  "en": "Margins"
+ },
+ "matchCase": {
+  "zh": "查找时区分大小写",
+  "en": "Match case when searching"
+ },
+ "matchPrefix": {
+  "zh": "查找时匹配前缀",
+  "en": "Match prefix when searching"
+ },
+ "matchSuffix": {
+  "zh": "查找时匹配后缀",
+  "en": "Match suffix when searching"
+ },
+ "matchWholeWord": {
+  "zh": "查找时全字匹配",
+  "en": "Match whole words when searching"
+ },
+ "matchWildcards": {
+  "zh": "查找时使用通配符",
+  "en": "Use wildcards when searching"
+ },
+ "merge": {
+  "zh": "合并",
+  "en": "Merges them"
+ },
+ "mergeCells": {
+  "zh": "从指定单元格开始合并单元格",
+  "en": "Merges cells starting at the given cell"
+ },
+ "mirrorIndents": {
+  "zh": "是否对称缩进",
+  "en": "Whether indents are mirrored"
+ },
+ "miterLimit": {
+  "zh": "斜接连接的斜接限制",
+  "en": "Miter limit of mitered joins"
+ },
+ "moveTo": {
+  "zh": "移动到指定位置",
+  "en": "Moves to a new position"
+ },
+ "name": {
+  "zh": "名称",
+  "en": "Name"
+ },
+ "nameLocal": {
+  "zh": "本地化名称",
+  "en": "Localized name"
+ },
+ "namespaceUri": {
+  "zh": "命名空间 URI",
+  "en": "Namespace URI"
+ },
+ "nestingLevel": {
+  "zh": "嵌套层级",
+  "en": "Nesting level"
+ },
+ "nextParagraphStyle": {
+  "zh": "下一段样式",
+  "en": "Style of the next paragraph"
+ },
+ "notes": {
+  "zh": "幻灯片的演讲者备注",
+  "en": "The slide's speaker notes"
+ },
+ "onAnnotationClicked": {
+  "zh": "单击标注时触发",
+  "en": "Occurs when an annotation is clicked"
+ },
+ "onAnnotationHovered": {
+  "zh": "鼠标悬停在标注上时触发",
+  "en": "Occurs when the pointer hovers over an annotation"
+ },
+ "onAnnotationInserted": {
+  "zh": "插入标注时触发",
+  "en": "Occurs when annotations are inserted"
+ },
+ "onAnnotationPopupAction": {
+  "zh": "在标注弹出菜单里执行操作时触发",
+  "en": "Occurs when an action is taken in an annotation pop-up"
+ },
+ "onAnnotationRemoved": {
+  "zh": "删除标注时触发",
+  "en": "Occurs when annotations are removed"
+ },
+ "onContentControlAdded": {
+  "zh": "添加内容控件时触发",
+  "en": "Occurs when a content control is added"
+ },
+ "onDataChanged": {
+  "zh": "内容控件数据变化时触发",
+  "en": "Occurs when the content control's data changes"
+ },
+ "onDeleted": {
+  "zh": "删除时触发",
+  "en": "Occurs when it is deleted"
+ },
+ "onEntered": {
+  "zh": "进入内容控件时触发",
+  "en": "Occurs when the content control is entered"
+ },
+ "onExited": {
+  "zh": "离开内容控件时触发",
+  "en": "Occurs when the content control is exited"
+ },
+ "onParagraphAdded": {
+  "zh": "添加段落时触发",
+  "en": "Occurs when paragraphs are added"
+ },
+ "onParagraphChanged": {
+  "zh": "段落变化时触发",
+  "en": "Occurs when paragraphs change"
+ },
+ "onParagraphDeleted": {
+  "zh": "删除段落时触发",
+  "en": "Occurs when paragraphs are deleted"
+ },
+ "onSelectionChanged": {
+  "zh": "选区变化时触发",
+  "en": "Occurs when the selection changes"
+ },
+ "onSlideSelectionChanged": {
+  "zh": "选中的幻灯片变化时触发",
+  "en": "Occurs when the slide selection changes"
+ },
+ "open": {
+  "zh": "打开",
+  "en": "Opens it"
+ },
+ "openDocument": {
+  "zh": "打开文档",
+  "en": "Opens a document"
+ },
+ "order": {
+  "zh": "优先级（0 最低）",
+  "en": "Priority, with 0 the lowest"
+ },
+ "outlineLevel": {
+  "zh": "大纲级别",
+  "en": "Outline level"
+ },
+ "pageSetup": {
+  "zh": "页面设置",
+  "en": "Page setup"
+ },
+ "paragraph": {
+  "zh": "所在段落",
+  "en": "The paragraph"
+ },
+ "paragraphFormat": {
+  "zh": "段落格式",
+  "en": "Paragraph format"
+ },
+ "paragraphs": {
+  "zh": "段落集合",
+  "en": "Paragraphs"
+ },
+ "parentBody": {
+  "zh": "所在正文",
+  "en": "The body it belongs to"
+ },
+ "parentBodyOrNullObject": {
+  "zh": "所在正文；没有时返回空对象",
+  "en": "The body it belongs to, or a null object"
+ },
+ "parentComment": {
+  "zh": "所属批注",
+  "en": "The comment it belongs to"
+ },
+ "parentContentControl": {
+  "zh": "所在内容控件",
+  "en": "The content control it is in"
+ },
+ "parentContentControlOrNullObject": {
+  "zh": "所在内容控件；没有时返回空对象",
+  "en": "The content control it is in, or a null object"
+ },
+ "parentGroup": {
+  "zh": "所在组合",
+  "en": "The group it belongs to"
+ },
+ "parentRow": {
+  "zh": "所在行",
+  "en": "The row it belongs to"
+ },
+ "parentSection": {
+  "zh": "所在节",
+  "en": "The section it belongs to"
+ },
+ "parentSectionOrNullObject": {
+  "zh": "所在节；没有时返回空对象",
+  "en": "The section it belongs to, or a null object"
+ },
+ "parentTable": {
+  "zh": "所在表格",
+  "en": "The table it is in"
+ },
+ "parentTableCell": {
+  "zh": "所在单元格",
+  "en": "The table cell it is in"
+ },
+ "parentTableCellOrNullObject": {
+  "zh": "所在单元格；没有时返回空对象",
+  "en": "The table cell it is in, or a null object"
+ },
+ "parentTableOrNullObject": {
+  "zh": "所在表格；没有时返回空对象",
+  "en": "The table it is in, or a null object"
+ },
+ "pattern": {
+  "zh": "图案",
+  "en": "Pattern"
+ },
+ "placeholderFormat": {
+  "zh": "占位符属性",
+  "en": "Placeholder properties"
+ },
+ "placeholderText": {
+  "zh": "占位文字",
+  "en": "Placeholder text"
+ },
+ "preferredHeight": {
+  "zh": "首选高度",
+  "en": "Preferred height"
+ },
+ "presentation": {
+  "zh": "幻灯片文件",
+  "en": "The presentation"
+ },
+ "priority": {
+  "zh": "优先级",
+  "en": "Priority"
+ },
+ "properties": {
+  "zh": "文档属性",
+  "en": "Document properties"
+ },
+ "protectionType": {
+  "zh": "该标签提供的保护类型",
+  "en": "Protection type of the label"
+ },
+ "query": {
+  "zh": "按 XPath 查询 XML 节点",
+  "en": "Queries XML nodes with XPath"
+ },
+ "quickStyle": {
+  "zh": "快速样式",
+  "en": "Quick style"
+ },
+ "range": {
+  "zh": "区域",
+  "en": "Range"
+ },
+ "redo": {
+  "zh": "Redoes one step; same rules as undo.",
+  "en": "Redoes one step; same rules as undo."
+ },
+ "reference": {
+  "zh": "引用",
+  "en": "Reference"
+ },
+ "reject": {
+  "zh": "拒绝这条修订或建议",
+  "en": "Rejects the tracked change or suggestion"
+ },
+ "rejectAll": {
+  "zh": "拒绝集合中的全部修订",
+  "en": "Rejects all tracked changes in the collection"
+ },
+ "removeHighlight": {
+  "zh": "取消高亮",
+  "en": "Removes the highlight"
+ },
+ "removeWhenEdited": {
+  "zh": "编辑后是否删除内容控件",
+  "en": "Whether the content control is removed when edited"
+ },
+ "rename": {
+  "zh": "重命名工作表",
+  "en": "Renames the worksheet"
+ },
+ "replies": {
+  "zh": "回复集合",
+  "en": "Replies"
+ },
+ "reply": {
+  "zh": "回复批注",
+  "en": "Replies to the comment"
+ },
+ "reset": {
+  "zh": "重置填充",
+  "en": "Resets the fill"
+ },
+ "resize": {
+  "zh": "调整合并跨越的行列数",
+  "en": "Changes how many rows and columns the cell spans"
+ },
+ "resolved": {
+  "zh": "是否已解决",
+  "en": "Whether it is resolved"
+ },
+ "result": {
+  "zh": "域结果",
+  "en": "Field result"
+ },
+ "retrieveStylesFromBase64": {
+  "zh": "从 Base64 文档读取样式",
+  "en": "Reads styles from a Base64 document"
+ },
+ "revisionNumber": {
+  "zh": "修订号",
+  "en": "Revision number"
+ },
+ "right": {
+  "zh": "右边框",
+  "en": "Right border"
+ },
+ "rightCellMargin": {
+  "zh": "单元格右边距",
+  "en": "Right cell margin"
+ },
+ "rightIndent": {
+  "zh": "右缩进",
+  "en": "Right indent"
+ },
+ "rightMargin": {
+  "zh": "右边距",
+  "en": "Right margin"
+ },
+ "rightToLeft": {
+  "zh": "段落是否从右到左排列",
+  "en": "Whether the paragraph runs right to left"
+ },
+ "rotation": {
+  "zh": "旋转角度",
+  "en": "Rotation"
+ },
+ "row": {
+  "zh": "行号（从 0 开始）",
+  "en": "Row index (zero-based)"
+ },
+ "rowCount": {
+  "zh": "行数",
+  "en": "Number of rows"
+ },
+ "rowIndex": {
+  "zh": "行序号（从 0 开始）",
+  "en": "Row index (zero-based)"
+ },
+ "rows": {
+  "zh": "行集合",
+  "en": "Rows"
+ },
+ "save": {
+  "zh": "保存",
+  "en": "Saves it"
+ },
+ "saved": {
+  "zh": "是否已保存",
+  "en": "Whether it has been saved"
+ },
+ "screenTip": {
+  "zh": "屏幕提示",
+  "en": "Screen tip"
+ },
+ "search": {
+  "zh": "查找",
+  "en": "Searches"
+ },
+ "sections": {
+  "zh": "节集合",
+  "en": "Sections"
+ },
+ "security": {
+  "zh": "安全设置",
+  "en": "Security"
+ },
+ "select": {
+  "zh": "选中",
+  "en": "Selects it"
+ },
+ "selections": {
+  "zh": "当前选区；没有时为 null",
+  "en": "The selections, or null"
+ },
+ "sensitivityLabel": {
+  "zh": "幻灯片文件的敏感度标签",
+  "en": "The presentation's sensitivity label"
+ },
+ "set": {
+  "zh": "设置指定位置的值",
+  "en": "Sets the value at the given index"
+ },
+ "setActiveCell": {
+  "zh": "设置活动单元格",
+  "en": "Sets the active cell"
+ },
+ "setActiveWorksheet": {
+  "zh": "切换活动工作表",
+  "en": "Sets the active worksheet"
+ },
+ "setCellFormula": {
+  "zh": "写入公式（`=SUM(A1:A3)`）；null 清空",
+  "en": "Writes a formula (`=SUM(A1:A3)`); null clears it"
+ },
+ "setCellPadding": {
+  "zh": "设置单元格内边距",
+  "en": "Sets the cell padding"
+ },
+ "setColumnsWidth": {
+  "zh": "设置列宽",
+  "en": "Sets column widths"
+ },
+ "setCoordinateSystem": {
+  "zh": "设置组合内子形状的坐标原点与尺寸",
+  "en": "Sets the origin and size of the group's child coordinates"
+ },
+ "setData": {
+  "zh": "逐格写入值、公式或样式",
+  "en": "Writes values, formulas or styles cell by cell"
+ },
+ "setEffects": {
+  "zh": "设置形状效果",
+  "en": "Sets shape effects"
+ },
+ "setFocus": {
+  "zh": "让表格获得或失去焦点",
+  "en": "Focuses or blurs the sheet"
+ },
+ "setFrozenRowCount": {
+  "zh": "设置冻结行数",
+  "en": "Sets the number of frozen rows"
+ },
+ "setGradient": {
+  "zh": "设置渐变填充",
+  "en": "Fills with a gradient"
+ },
+ "setGradientFill": {
+  "zh": "设置渐变填充",
+  "en": "Sets a gradient fill"
+ },
+ "setHiddenEffects": {
+  "zh": "保存形状效果但不显示，供之后编辑",
+  "en": "Keeps shape effects for later editing without rendering them"
+ },
+ "setHyperlink": {
+  "zh": "为文字区域设置超链接",
+  "en": "Sets a hyperlink on the text range"
+ },
+ "setImage": {
+  "zh": "用图片填充",
+  "en": "Fills with a picture"
+ },
+ "setLevelAlignment": {
+  "zh": "设置列表某一级的对齐",
+  "en": "Sets the alignment of a list level"
+ },
+ "setLevelBullet": {
+  "zh": "设置列表某一级的项目符号",
+  "en": "Sets the bullet of a list level"
+ },
+ "setLevelIndents": {
+  "zh": "设置列表某一级的缩进",
+  "en": "Sets the indents of a list level"
+ },
+ "setLevelNumbering": {
+  "zh": "设置列表某一级的编号",
+  "en": "Sets the numbering of a list level"
+ },
+ "setLevelStartingNumber": {
+  "zh": "设置列表某一级的起始编号",
+  "en": "Sets the starting number of a list level"
+ },
+ "setPatternFill": {
+  "zh": "设置图案填充",
+  "en": "Sets a pattern fill"
+ },
+ "setPictureOrTextureFill": {
+  "zh": "设置图片或纹理填充",
+  "en": "Sets a picture or texture fill"
+ },
+ "setRange": {
+  "zh": "设置选区；null 清除",
+  "en": "Sets the selection; null clears it"
+ },
+ "setSelected": {
+  "zh": "在视图中选中该文字区域",
+  "en": "Selects the text range in the view"
+ },
+ "setSelectedShapes": {
+  "zh": "选中指定形状",
+  "en": "Selects the given shapes"
+ },
+ "setSelectedSlides": {
+  "zh": "选中指定幻灯片",
+  "en": "Selects the given slides"
+ },
+ "setSolidColor": {
+  "zh": "设置纯色填充",
+  "en": "Fills with a solid color"
+ },
+ "setSolidFill": {
+  "zh": "设置纯色填充",
+  "en": "Sets a solid fill"
+ },
+ "setThemeColor": {
+  "zh": "设置主题色的颜色值",
+  "en": "Sets the color value of a theme color"
+ },
+ "settings": {
+  "zh": "插件设置集合",
+  "en": "Add-in settings"
+ },
+ "setValue": {
+  "zh": "从区域左上角按行写值；null 清空单元格",
+  "en": "Writes values row by row from the top left; null clears a cell"
+ },
+ "setXml": {
+  "zh": "设置 XML 内容",
+  "en": "Sets the XML content"
+ },
+ "setZOrder": {
+  "zh": "调整形状的叠放次序",
+  "en": "Moves the shape in the z-order"
+ },
+ "shading": {
+  "zh": "底纹",
+  "en": "Shading"
+ },
+ "shadingColor": {
+  "zh": "底纹颜色",
+  "en": "Shading color"
+ },
+ "shadow": {
+  "zh": "形状的外阴影",
+  "en": "The shape's outer shadow"
+ },
+ "shape": {
+  "zh": "所在形状",
+  "en": "The shape"
+ },
+ "shapeLocks": {
+  "zh": "形状锁定项（禁止移动、缩放等）",
+  "en": "Shape locks, such as no move or no resize"
+ },
+ "shapes": {
+  "zh": "形状集合",
+  "en": "Shapes"
+ },
+ "sheet.text": {
+  "zh": "文字格式子接口",
+  "en": "Text formatting sub-API"
+ },
+ "sheetId": {
+  "zh": "所在工作表的 ID",
+  "en": "ID of the worksheet"
+ },
+ "siblingIndex": {
+  "zh": "在同级中的序号",
+  "en": "Index among siblings"
+ },
+ "siteId": {
+  "zh": "标签所属租户的 ID",
+  "en": "ID of the tenant the label belongs to"
+ },
+ "size": {
+  "zh": "字号或大小",
+  "en": "Size"
+ },
+ "slideHeight": {
+  "zh": "幻灯片高度",
+  "en": "Slide height"
+ },
+ "slideMaster": {
+  "zh": "幻灯片所用母版",
+  "en": "The slide's master"
+ },
+ "slideMasters": {
+  "zh": "母版集合",
+  "en": "Slide masters"
+ },
+ "slides": {
+  "zh": "幻灯片集合",
+  "en": "Slides"
+ },
+ "slideWidth": {
+  "zh": "幻灯片宽度",
+  "en": "Slide width"
+ },
+ "smallCaps": {
+  "zh": "是否小型大写",
+  "en": "Whether small caps are used"
+ },
+ "spaceAfter": {
+  "zh": "段后间距",
+  "en": "Space after"
+ },
+ "spaceAfterMultiple": {
+  "zh": "按行数设置的段后间距",
+  "en": "Space after the paragraph, in lines"
+ },
+ "spaceAfterPoints": {
+  "zh": "按磅设置的段后间距",
+  "en": "Space after the paragraph, in points"
+ },
+ "spaceBefore": {
+  "zh": "段前间距",
+  "en": "Space before"
+ },
+ "spaceBeforeMultiple": {
+  "zh": "按行数设置的段前间距",
+  "en": "Space before the paragraph, in lines"
+ },
+ "spaceBeforePoints": {
+  "zh": "按磅设置的段前间距",
+  "en": "Space before the paragraph, in points"
+ },
+ "spacing": {
+  "zh": "字符间距（磅）",
+  "en": "Character spacing, in points"
+ },
+ "split": {
+  "zh": "拆分",
+  "en": "Splits it"
+ },
+ "start": {
+  "zh": "起始位置",
+  "en": "Start"
+ },
+ "startConnectionIndex": {
+  "zh": "连接线起点所连的连接点序号",
+  "en": "Connection site index at the connector start"
+ },
+ "startNewList": {
+  "zh": "从该段落开始新列表",
+  "en": "Starts a new list at the paragraph"
+ },
+ "startTargetRef": {
+  "zh": "连接线起点所连的形状",
+  "en": "Shape the connector start is attached to"
+ },
+ "state": {
+  "zh": "状态",
+  "en": "State"
+ },
+ "strikethrough": {
+  "zh": "是否删除线",
+  "en": "Whether text has a strikethrough"
+ },
+ "strikeThrough": {
+  "zh": "是否删除线",
+  "en": "Whether text has a strikethrough"
+ },
+ "style": {
+  "zh": "样式名",
+  "en": "Style name"
+ },
+ "styleBandedColumns": {
+  "zh": "是否套用镶边列样式",
+  "en": "Whether banded columns style is applied"
+ },
+ "styleBandedRows": {
+  "zh": "是否套用镶边行样式",
+  "en": "Whether banded rows style is applied"
+ },
+ "styleBuiltIn": {
+  "zh": "内置样式",
+  "en": "Built-in style"
+ },
+ "styleFirstColumn": {
+  "zh": "是否套用首列样式",
+  "en": "Whether first column style is applied"
+ },
+ "styleLastColumn": {
+  "zh": "是否套用末列样式",
+  "en": "Whether last column style is applied"
+ },
+ "styleSettings": {
+  "zh": "表格样式设置",
+  "en": "Table style settings"
+ },
+ "styleTotalRow": {
+  "zh": "是否套用汇总行样式",
+  "en": "Whether total row style is applied"
+ },
+ "subject": {
+  "zh": "主题",
+  "en": "Subject"
+ },
+ "subscript": {
+  "zh": "是否下标",
+  "en": "Whether text is subscript"
+ },
+ "subtype": {
+  "zh": "子类型",
+  "en": "Subtype"
+ },
+ "superscript": {
+  "zh": "是否上标",
+  "en": "Whether text is superscript"
+ },
+ "tableNestingLevel": {
+  "zh": "表格嵌套层级",
+  "en": "Table nesting level"
+ },
+ "TableRow.values": {
+  "zh": "该行各单元格的值",
+  "en": "Values of the cells in the row"
+ },
+ "tables": {
+  "zh": "表格集合",
+  "en": "Tables"
+ },
+ "tableStyle": {
+  "zh": "表格样式",
+  "en": "Table style"
+ },
+ "tabs": {
+  "zh": "制表位",
+  "en": "Tab stops"
+ },
+ "tag": {
+  "zh": "标记",
+  "en": "Tag"
+ },
+ "tags": {
+  "zh": "标签集合",
+  "en": "Tags"
+ },
+ "template": {
+  "zh": "模板",
+  "en": "Template"
+ },
+ "text": {
+  "zh": "文字",
+  "en": "Text"
+ },
+ "text.get": {
+  "zh": "读取区域的文字格式（加粗、颜色、字号等）",
+  "en": "Gets the text formatting of a range (bold, color, size…)"
+ },
+ "text3D": {
+  "zh": "文字三维效果",
+  "en": "3-D text settings"
+ },
+ "textDirection": {
+  "zh": "文字方向",
+  "en": "Text direction"
+ },
+ "textFrame": {
+  "zh": "形状的文本框",
+  "en": "The shape's text frame"
+ },
+ "textRange": {
+  "zh": "文本框中的文字区域",
+  "en": "The text range of the text frame"
+ },
+ "textRuns": {
+  "zh": "格式相同的文字片段",
+  "en": "Runs of text with the same formatting"
+ },
+ "themeColorScheme": {
+  "zh": "主题配色",
+  "en": "Theme color scheme"
+ },
+ "title": {
+  "zh": "标题",
+  "en": "Title"
+ },
+ "tooltip": {
+  "zh": "标签说明",
+  "en": "Label description"
+ },
+ "top": {
+  "zh": "上侧位置或上边框",
+  "en": "Top position or top border"
+ },
+ "topCellMargin": {
+  "zh": "单元格上边距",
+  "en": "Top cell margin"
+ },
+ "topMargin": {
+  "zh": "上边距",
+  "en": "Top margin"
+ },
+ "transition": {
+  "zh": "幻灯片的切换效果",
+  "en": "The slide's transition"
+ },
+ "transparency": {
+  "zh": "透明度",
+  "en": "Transparency"
+ },
+ "trigger": {
+  "zh": "触发方式",
+  "en": "Trigger"
+ },
+ "tryToUpdate": {
+  "zh": "尝试更新幻灯片文件的敏感度标签",
+  "en": "Tries to update the presentation's sensitivity label"
+ },
+ "type": {
+  "zh": "类型",
+  "en": "Type"
+ },
+ "underline": {
+  "zh": "下划线",
+  "en": "Underline"
+ },
+ "underlineColor": {
+  "zh": "下划线颜色",
+  "en": "Underline color"
+ },
+ "undo": {
+  "zh": "Undoes one step like the toolbar button; does nothing while undo is unavailable.",
+  "en": "Undoes one step like the toolbar button; does nothing while undo is unavailable."
+ },
+ "ungroup": {
+  "zh": "取消组合",
+  "en": "Ungroups the shapes"
+ },
+ "unhideWhenUsed": {
+  "zh": "使用时是否取消隐藏",
+  "en": "Whether the style is unhidden when used"
+ },
+ "uniqueLocalId": {
+  "zh": "段落唯一 ID",
+  "en": "Unique local ID of the paragraph"
+ },
+ "updateAttribute": {
+  "zh": "更新 XML 属性",
+  "en": "Updates an XML attribute"
+ },
+ "updateElement": {
+  "zh": "更新 XML 元素",
+  "en": "Updates an XML element"
+ },
+ "updateResult": {
+  "zh": "更新域结果",
+  "en": "Updates the field result"
+ },
+ "value": {
+  "zh": "值",
+  "en": "Value"
+ },
+ "values": {
+  "zh": "表格中的全部值",
+  "en": "All values in the table"
+ },
+ "verticalAlignment": {
+  "zh": "垂直对齐",
+  "en": "Vertical alignment"
+ },
+ "verticalOverflow": {
+  "zh": "文字垂直溢出方式",
+  "en": "How text overflows vertically"
+ },
+ "verticalText": {
+  "zh": "文字方向（横排、竖排等）",
+  "en": "Text direction, such as horizontal or vertical"
+ },
+ "visibility": {
+  "zh": "可见性",
+  "en": "Visibility"
+ },
+ "visible": {
+  "zh": "是否可见",
+  "en": "Whether it is visible"
+ },
+ "weight": {
+  "zh": "粗细",
+  "en": "Weight"
+ },
+ "widowControl": {
+  "zh": "是否孤行控制",
+  "en": "Whether widow and orphan control is on"
+ },
+ "width": {
+  "zh": "宽度",
+  "en": "Width"
+ },
+ "wordWrap": {
+  "zh": "是否自动换行",
+  "en": "Whether text wraps"
+ },
+ "workbook": {
+  "zh": "工作簿",
+  "en": "The workbook"
+ },
+ "worksheet.rename": {
+  "zh": "重命名工作表",
+  "en": "Renames the worksheet"
+ },
+ "zOrderPosition": {
+  "zh": "叠放次序（0 为最底层）",
+  "en": "Z-order position, with 0 the bottom"
+ }
+}

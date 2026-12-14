@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Office SDK 三部分架构图：宿主应用里的 editor（WebView）与 runtime 进程，kit 在 runtime 包内。
+// OfficeSDK 三部分架构图：宿主应用里的 editor（WebView）与 runtime 进程，kit 在 runtime 包内。
 // 颜色只用 VitePress 主题变量（见下方 style），站点切换亮/暗时跟着变。
 import { computed, useId } from 'vue';
 
@@ -7,7 +7,7 @@ const props = withDefaults(defineProps<{ lang?: 'zh' | 'en'; compact?: boolean }
 
 const TEXT = {
   zh: {
-    title: 'Office SDK 架构：editor、runtime、kit',
+    title: 'OfficeSDK 架构：editor、runtime、kit',
     desc: '宿主应用里，WebView 中的 editor 产生编辑变化，由宿主转发给本地 runtime 进程；runtime 用 kit 文档引擎读写用户文件。AI 或业务代码通过 editor 的 JS API 修改文档。',
     host: '宿主应用（Host）',
     hostKinds: 'Electron · Wails · 原生应用 · 鸿蒙 ArkTS …',
@@ -34,7 +34,7 @@ const TEXT = {
     compactRelay: '经 Host 转发',
   },
   en: {
-    title: 'Office SDK architecture: editor, runtime and kit',
+    title: 'OfficeSDK architecture: editor, runtime and kit',
     desc: 'Inside the host app, the editor in a WebView produces edits that the host forwards to the local runtime process; the runtime reads and writes the user file with the kit document engine. AI or app code changes the document through the editor JS API.',
     host: 'Host app',
     hostKinds: 'Electron · Wails · native app · HarmonyOS ArkTS …',
@@ -95,7 +95,7 @@ const uid = `osdk-arch-${useId().replace(/[^A-Za-z0-9_-]/g, '-')}`;
       <text x="58" y="203" class="label title brand">editor</text>
       <text x="58" y="223" class="label tiny mono muted">@officesdk/officesdk-core-editor</text>
       <rect x="58" y="236" width="118" height="28" rx="6" class="chip" /><text x="117" y="255" class="label small center">Writer</text>
-      <rect x="190" y="236" width="118" height="28" rx="6" class="chip" /><text x="249" y="255" class="label small center">Presentation</text>
+      <rect x="190" y="236" width="118" height="28" rx="6" class="chip" /><text x="249" y="255" class="label small center">Slide</text>
       <rect x="58" y="272" width="118" height="28" rx="6" class="chip" /><text x="117" y="291" class="label small center">Sheet</text>
       <rect x="190" y="272" width="118" height="28" rx="6" class="chip" /><text x="249" y="291" class="label small center">PDF</text>
       <rect x="58" y="308" width="250" height="26" rx="6" class="chip accent" /><text x="183" y="326" class="label small center brand">{{ t.jsApi }}</text>
@@ -148,7 +148,7 @@ const uid = `osdk-arch-${useId().replace(/[^A-Za-z0-9_-]/g, '-')}`;
       <rect x="28" y="52" width="210" height="120" rx="12" class="box" />
       <text x="46" y="84" class="label title brand">editor</text>
       <text x="46" y="108" class="label small muted">{{ t.webview }}</text>
-      <text x="46" y="132" class="label small">Writer · Presentation</text>
+      <text x="46" y="132" class="label small">Writer · Slide</text>
       <text x="46" y="152" class="label small">Sheet · PDF · {{ t.jsApi }}</text>
 
       <line x1="242" y1="112" x2="326" y2="112" class="flow" :marker-end="`url(#${uid}-arrow)`" />

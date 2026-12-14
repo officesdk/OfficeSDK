@@ -57,4 +57,4 @@ runtime 可执行文件也能直接查询版本：`offline-kit-runtime --version
 - 已有工作根可以交给新版 runtime 打开；要回退到旧版 runtime 时，目标版本不能低于降级下限。
 - 如果曾修改转换配置，升级后首次启动前把自定义内容放在工作根的 `production.json` 中，runtime 不会从旧安装位置搬运配置。
 
-各版本的变化见 [officesdk-core 的 Release 说明](https://github.com/officesdk/officesdk-core/releases)，版本与 runtime、npm 包的对照见[仓库首页的版本表](https://github.com/officesdk/officesdk-core#版本)。
+各版本的变化见 [OfficeSDK 的 Release 说明](https://github.com/officesdk/OfficeSDK/releases)，版本与 runtime、npm 包的对照见[仓库首页的版本表](https://github.com/officesdk/OfficeSDK#版本)。

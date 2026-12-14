@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { main, parseDts, renderPages, renderRelease } from './gen-api.mjs';
+import { main, outputDirs, parseDts, renderPages, renderRelease } from './gen-api.mjs';
 
 const DTS = `/** Creates an editor. */
 export declare function createThing(options: ThingOptions): Promise<Thing>;
@@ -54,12 +54,45 @@ test('版本片段：有发行信息时列出版本与编辑器版本，没有�
     editors: { writer: { version: '0.1.3' }, pdf: { version: '0.2.1' } } });
   assert.match(text, /\| 版本 \| `1\.2\.3` \|/);
   assert.match(text, /可读：1、2、3/);
-  assert.match(text, /Writer（文档） 编辑器 \| `0\.1\.3`/);
+  assert.match(text, /Writer（文稿） 编辑器 \| `0\.1\.3`/);
   assert.doesNotMatch(text, /Sheet/);
   assert.match(renderRelease(null), /本地构建/);
 });
 
-test('命令行：写出三份页面', async () => {
+test('英文页：页面框架用英文，声明与注释照原文，导出同样齐全', () => {
+  const parsed = parseDts(DTS);
+  const pages = renderPages(parsed, null, 'en');
+  assert.deepEqual([...pages.documented].sort(), [...parsed.exported.keys()].sort());
+  assert.match(pages.index, /^---\ntitle: API reference\n/);
+  assert.match(pages.types, /^---\ntitle: Types\n/);
+  assert.match(pages.index, /# API reference\n\n> Generated from `public\.d\.ts`, the type declarations of `@officesdk\/officesdk-core-editor \(local build\)`/);
+  assert.match(pages.index, /declarations and their comments are taken from that file as they are/);
+  assert.match(pages.index, /Interfaces and type aliases are in \[Types\]\(\.\/types\.md\)\./);
+  assert.match(pages.index, /### createThing\n\nCreates an editor\./);
+  assert.match(pages.index, /## Functions\n\n### createThing/);
+  assert.match(pages.index, /## Classes\n\n### ThingError/);
+  assert.match(pages.index, /## Constants\n\n### KINDS/);
+  assert.match(pages.types, /## Interfaces\n\n### ThingOptions\n\nAliases: `LegacyThingOptions`/);
+  assert.match(pages.types, /## Type aliases\n\n### Thing\b/);
+  assert.match(pages.types, /## Helper types\n\nThese types are not exported[\s\S]*### Hidden/);
+  assert.doesNotMatch(`${pages.index}\n${pages.types}`, /[一-鿿]/);
+  assert.throws(() => renderPages(parsed, null, 'fr'), /未知语言/);
+});
+
+test('英文版本片段', () => {
+  const text = renderRelease({ version: '1.2.3', channel: 'stable',
+    compat: { protocolVersion: '5', indexVersion: 3, readsIndexVersions: [1, 2, 3], downgradeFloor: '0.1.0' },
+    editors: { writer: { version: '0.1.3' }, sheet: { version: '5.1.0' } } }, 'en');
+  assert.match(text, /^\| Item \| Value \|\n\| --- \| --- \|\n\| Version \| `1\.2\.3` \|/);
+  assert.match(text, /\| Work-root index version \| `3` \(readable: 1, 2, 3\) \|/);
+  assert.match(text, /\| Downgrade floor \| `0\.1\.0` \|/);
+  assert.match(text, /\| Writer \(Word\) editor \| `0\.1\.3` \|/);
+  assert.match(text, /\| Sheet \(Excel\) editor \| `5\.1\.0` \|/);
+  assert.doesNotMatch(text, /Slide|[一-鿿]/);
+  assert.match(renderRelease(null, 'en'), /::: info Local build/);
+});
+
+test('命令行：中英各写出三份页面（--out 的目录名是 api 时英文写到同级 en/api）', async () => {
   const dir = mkdtempSync(resolve(tmpdir(), 'gen-api-'));
   try {
     writeFileSync(resolve(dir, 'public.d.ts'), DTS);
@@ -68,7 +101,31 @@ test('命令行：写出三份页面', async () => {
     assert.match(readFileSync(resolve(dir, 'api/index.md'), 'utf8'), /@officesdk\/officesdk-core-editor@1\.2\.3/);
     assert.match(readFileSync(resolve(dir, 'api/types.md'), 'utf8'), /### Thing\b/);
     assert.match(readFileSync(resolve(dir, 'api/_release.md'), 'utf8'), /1\.2\.3/);
+    assert.match(readFileSync(resolve(dir, 'en/api/index.md'), 'utf8'), /^---\ntitle: API reference\n[\s\S]*@officesdk\/officesdk-core-editor@1\.2\.3/);
+    assert.match(readFileSync(resolve(dir, 'en/api/types.md'), 'utf8'), /### Thing\b/);
+    assert.match(readFileSync(resolve(dir, 'en/api/_release.md'), 'utf8'), /\| Version \| `1\.2\.3` \|/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('命令行：--out-en 指定英文目录；--out 目录名不是 api 又没有 --out-en 时报错且不写文件', async () => {
+  const dir = mkdtempSync(resolve(tmpdir(), 'gen-api-'));
+  try {
+    writeFileSync(resolve(dir, 'public.d.ts'), DTS);
+    await main(['--dts', resolve(dir, 'public.d.ts'), '--out', resolve(dir, 'zh-out'), '--out-en', resolve(dir, 'en-out')]);
+    assert.match(readFileSync(resolve(dir, 'zh-out/index.md'), 'utf8'), /title: API 参考/);
+    assert.match(readFileSync(resolve(dir, 'en-out/index.md'), 'utf8'), /title: API reference/);
+    await assert.rejects(main(['--dts', resolve(dir, 'public.d.ts'), '--out', resolve(dir, 'other')]), /用 --out-en 指定/);
+    assert.equal(existsSync(resolve(dir, 'other')), false);
+    assert.throws(() => outputDirs(['--out', resolve(dir, 'x'), '--out-en', resolve(dir, 'x')]), /不能是同一个目录/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('不传 --out 时写到站点的 api/ 与 en/api/', () => {
+  const dirs = outputDirs([]);
+  assert.match(dirs.zh, /[\\/]website[\\/]api$/);
+  assert.match(dirs.en, /[\\/]website[\\/]en[\\/]api$/);
 });

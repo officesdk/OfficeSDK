@@ -1,6 +1,6 @@
-# Presentation（演示）
+# Slide（幻灯片）
 
-`suite: "presentation"`，打开 PowerPoint 演示文稿（`.pptx`）。公共配置项见[公共配置项](./index.md)。
+`suite: "presentation"`，打开 PowerPoint 幻灯片文件（`.pptx`）。公共配置项见[公共配置项](./index.md)。
 
 ## 模式
 
@@ -9,7 +9,7 @@
 | `readonly` | 不接受 `nextChangeSetRevision` 与 `attachment.store` |
 | `edit` | 必须传 `nextChangeSetRevision`，取 runtime `open` / `content` 响应中的同名字段 |
 
-## Presentation 专有配置项
+## Slide 专有配置项
 
 | 配置项 | 必填 | 说明 |
 | --- | --- | --- |
@@ -27,7 +27,7 @@
 
 | 成员 | 说明 |
 | --- | --- |
-| `exportSnapshot()` | 返回页面当前演示文稿的 JSON 快照，可与 runtime 合并后的内容对照 |
+| `exportSnapshot()` | 返回页面当前幻灯片文件的 JSON 快照，可与 runtime 合并后的内容对照 |
 | `getJsApi()` | 编辑器的 Office.js 风格接口，绑定当前编辑器：`PowerPoint`（含 `PowerPoint.run`）、`Office`、`OfficeExtension` 与 `isDisposed()` |
 | `editorInternals()` | 编辑器的编辑历史：`getDocument()`（`canUndo`、`canRedo`、`store.encodeBinary()`）、`undo()`、`redo()`、`on("commit" \| "state-change", 监听)` |
 

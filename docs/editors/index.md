@@ -2,8 +2,8 @@
 
 `createOfflineEditor(options)` 创建一个编辑器，返回 Promise。`suite` 选择编辑器，`mode` 选择只读或编辑。四种编辑器共用本页的配置项，各自的差异见：
 
-- [Writer（文档）](./writer.md)：`suite: "document"`
-- [Presentation（演示）](./presentation.md)：`suite: "presentation"`
+- [Writer（文稿）](./writer.md)：`suite: "document"`
+- [Slide（幻灯片）](./presentation.md)：`suite: "presentation"`
 - [Sheet（表格）](./sheet.md)：`suite: "sheet"`
 - [PDF](./pdf.md)：`suite: "pdf"`
 
@@ -33,7 +33,7 @@
 | --- | --- |
 | `baseUrl` | 资源目录的地址，以 `/` 结尾 |
 | `catalog` | `catalog.json` 的内容，先用 `parseResourceCatalog()` 校验 |
-| `runtimeScripts` | 共享运行库的相对路径，按顺序加载。Writer、Presentation、PDF 需要 `["shared/react.js", "shared/react-dom.js", "shared/react-aliases.js"]` |
+| `runtimeScripts` | 共享运行库的相对路径，按顺序加载。Writer、Slide、PDF 需要 `["shared/react.js", "shared/react-dom.js", "shared/react-aliases.js"]` |
 | `sharedLocaleScripts`、`sharedLocaleNamespaces` | 额外的共享语言脚本，一般不需要 |
 | `signal` | `AbortSignal`，取消资源加载 |
 | `timeoutMs` | 资源加载超时 |
@@ -53,7 +53,7 @@ interface OfflineFontProvider {
 
 - 字体目录在页面创建时确定；之后系统字体有变化，需要重新创建页面才能采用。
 - 单次目录查询的期限为 2 秒。
-- Writer、Presentation、PDF 还可以传 `productFontCatalog`，见各自页面。
+- Writer、Slide、PDF 还可以传 `productFontCatalog`，见各自页面。
 
 ## assets
 
@@ -79,6 +79,8 @@ assets: {
 ```ts
 interface OfflineMediaStore {
   store(input: {
+    extension: string;
+    kind?: "image" | "embedding" | "media" | "embeddings";
     bucket: "images" | "attachments";
     name: string;
     mime: string;
@@ -90,6 +92,7 @@ interface OfflineMediaStore {
 ```
 
 - `store` 先把文件字节交给 runtime，再返回 runtime 给出的资源引用。
+- `extension` 和 `kind` 由编辑器按套件决定，Host 原样用于写入，不另做格式判断；表格不带 `kind`。
 - `cancel` 取消尚未完成的插入，重复调用应成功；它不删除正文已经引用的资源。
 - 插入图片与附件需要同时提供 `store` 和 `assets`，缺一项时插入不可用。
 - 只读模式不接受 `store`。

@@ -1,0 +1,3573 @@
+{
+ "suite": "kit-powerpoint",
+ "classes": [
+  {
+   "name": "SensitivityLabelsCatalog",
+   "ext": false,
+   "members": [
+    {
+     "name": "getAttributes",
+     "kind": "method",
+     "signature": "getAttributes(): OfficeExtension.ClientResult<PowerPoint.SensitivityLabelAbacAttribute[]>",
+     "ext": false,
+     "en": "Gets the attribute-based access control (ABAC) attributes that are available to the current user."
+    },
+    {
+     "name": "getLabelingCapabilities",
+     "kind": "property",
+     "signature": "readonly getLabelingCapabilities: PowerPoint.LabelingCapability[]",
+     "ext": false,
+     "en": "Gets the host capabilities for sensitivity labels in PowerPoint."
+    },
+    {
+     "name": "getLabelingCapability",
+     "kind": "property",
+     "signature": "readonly getLabelingCapability: PowerPoint.LabelingCapability | \"NoLicense\" | \"LabelingDisabled\" | \"LabelingPolicyNotFound\" | \"LabelingEnabled\" | \"AttributeBasedAccessControlEnabled\"",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "getLabels",
+     "kind": "method",
+     "signature": "getLabels(): PowerPoint.SensitivityLabelDetailsCollection",
+     "ext": false,
+     "en": "Gets sensitivity labels that are available to the current user."
+    }
+   ]
+  },
+  {
+   "name": "Presentation",
+   "ext": false,
+   "members": [
+    {
+     "name": "bindings",
+     "kind": "method",
+     "signature": "readonly bindings: PowerPoint.BindingCollection",
+     "ext": false,
+     "en": "Returns a collection of bindings that are associated with the presentation."
+    },
+    {
+     "name": "customXmlParts",
+     "kind": "method",
+     "signature": "readonly customXmlParts: PowerPoint.CustomXmlPartCollection",
+     "ext": false,
+     "en": "Returns a collection of custom XML parts that are associated with the presentation."
+    },
+    {
+     "name": "ext",
+     "kind": "method",
+     "signature": "readonly ext: PowerPoint.Ext.PresentationExt",
+     "ext": true,
+     "en": "Extensions of the presentation (not part of Office.js)."
+    },
+    {
+     "name": "getActiveSlideOrNullObject",
+     "kind": "method",
+     "signature": "getActiveSlideOrNullObject(): PowerPoint.Slide",
+     "ext": false,
+     "en": "Returns the current active `PowerPoint.Slide` that is visible in the editing area."
+    },
+    {
+     "name": "getSelectedShapes",
+     "kind": "method",
+     "signature": "getSelectedShapes(): PowerPoint.ShapeScopedCollection",
+     "ext": false,
+     "en": "Returns the selected shapes in the current slide of the presentation."
+    },
+    {
+     "name": "getSelectedSlides",
+     "kind": "method",
+     "signature": "getSelectedSlides(): PowerPoint.SlideScopedCollection",
+     "ext": false,
+     "en": "Returns the selected slides in the current view of the presentation."
+    },
+    {
+     "name": "getSelectedTextRange",
+     "kind": "method",
+     "signature": "getSelectedTextRange(): PowerPoint.TextRange",
+     "ext": false,
+     "en": "Returns the selected `PowerPoint.TextRange` in the current view of the presentation."
+    },
+    {
+     "name": "getSelectedTextRangeOrNullObject",
+     "kind": "method",
+     "signature": "getSelectedTextRangeOrNullObject(): PowerPoint.TextRange",
+     "ext": false,
+     "en": "Returns the selected `PowerPoint.TextRange` in the current view of the presentation."
+    },
+    {
+     "name": "id",
+     "kind": "property",
+     "signature": "readonly id: string",
+     "ext": false,
+     "en": "Gets the ID of the presentation."
+    },
+    {
+     "name": "insertSlidesFromBase64",
+     "kind": "method",
+     "signature": "insertSlidesFromBase64(base64File: string, options?: PowerPoint.InsertSlideOptions): void",
+     "ext": false,
+     "en": "Inserts the specified slides from a presentation into the current presentation."
+    },
+    {
+     "name": "onSlideSelectionChanged",
+     "kind": "event",
+     "signature": "readonly onSlideSelectionChanged: OfficeExtension.EventHandlers<PowerPoint.SlideSelectionChangedEventArgs>",
+     "ext": false,
+     "en": "Occurs when the selection of slides in the presentation changes."
+    },
+    {
+     "name": "pageSetup",
+     "kind": "method",
+     "signature": "readonly pageSetup: PowerPoint.PageSetup",
+     "ext": false,
+     "en": "Returns the page setup information whose properties control slide setup attributes for the presentation."
+    },
+    {
+     "name": "properties",
+     "kind": "method",
+     "signature": "readonly properties: PowerPoint.DocumentProperties",
+     "ext": false,
+     "en": "Gets the properties of the presentation."
+    },
+    {
+     "name": "sensitivityLabel",
+     "kind": "method",
+     "signature": "readonly sensitivityLabel: PowerPoint.SensitivityLabel",
+     "ext": false,
+     "en": "Returns the sensitivity label of the presentation."
+    },
+    {
+     "name": "setSelectedSlides",
+     "kind": "method",
+     "signature": "setSelectedSlides(slideIds: string[]): void",
+     "ext": false,
+     "en": "Selects the slides in the current view of the presentation."
+    },
+    {
+     "name": "slideMasters",
+     "kind": "method",
+     "signature": "readonly slideMasters: PowerPoint.SlideMasterCollection",
+     "ext": false,
+     "en": "Returns the collection of `SlideMaster` objects that are in the presentation."
+    },
+    {
+     "name": "slides",
+     "kind": "method",
+     "signature": "readonly slides: PowerPoint.SlideCollection",
+     "ext": false,
+     "en": "Returns an ordered collection of slides in the presentation."
+    },
+    {
+     "name": "tags",
+     "kind": "method",
+     "signature": "readonly tags: PowerPoint.TagCollection",
+     "ext": false,
+     "en": "Returns a collection of tags attached to the presentation."
+    },
+    {
+     "name": "title",
+     "kind": "property",
+     "signature": "readonly title: string",
+     "ext": false,
+     "en": "Returns the title of the presentation."
+    }
+   ]
+  },
+  {
+   "name": "Adjustments",
+   "ext": false,
+   "members": [
+    {
+     "name": "count",
+     "kind": "property",
+     "signature": "readonly count: number",
+     "ext": false,
+     "en": "Specifies the number of adjustment points."
+    },
+    {
+     "name": "get",
+     "kind": "method",
+     "signature": "get(index: number): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the adjustment value at the specified zero-based index."
+    },
+    {
+     "name": "set",
+     "kind": "method",
+     "signature": "set(index: number, value: number): void",
+     "ext": false,
+     "en": "Sets the adjustment value at the specified zero-based index."
+    }
+   ]
+  },
+  {
+   "name": "CustomXmlPart",
+   "ext": false,
+   "members": [
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the custom XML part."
+    },
+    {
+     "name": "getXml",
+     "kind": "method",
+     "signature": "getXml(): OfficeExtension.ClientResult<string>",
+     "ext": false,
+     "en": "Gets the XML content of the custom XML part."
+    },
+    {
+     "name": "id",
+     "kind": "property",
+     "signature": "readonly id: string",
+     "ext": false,
+     "en": "The ID of the custom XML part."
+    },
+    {
+     "name": "namespaceUri",
+     "kind": "property",
+     "signature": "readonly namespaceUri: string",
+     "ext": false,
+     "en": "The namespace URI of the custom XML part."
+    },
+    {
+     "name": "setXml",
+     "kind": "method",
+     "signature": "setXml(xml: string): void",
+     "ext": false,
+     "en": "Sets the XML content for the custom XML part."
+    }
+   ]
+  },
+  {
+   "name": "CustomXmlPartScopedCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of custom XML parts in this collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(id: string): PowerPoint.CustomXmlPart",
+     "ext": false,
+     "en": "Gets a `CustomXmlPart` based on its ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.CustomXmlPart",
+     "ext": false,
+     "en": "Gets a `CustomXmlPart` by its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.CustomXmlPart",
+     "ext": false,
+     "en": "Gets a `CustomXmlPart` based on its ID."
+    },
+    {
+     "name": "getOnlyItem",
+     "kind": "method",
+     "signature": "getOnlyItem(): PowerPoint.CustomXmlPart",
+     "ext": false,
+     "en": "If the collection contains exactly one item, this method returns it."
+    },
+    {
+     "name": "getOnlyItemOrNullObject",
+     "kind": "method",
+     "signature": "getOnlyItemOrNullObject(): PowerPoint.CustomXmlPart",
+     "ext": false,
+     "en": "If the collection contains exactly one item, this method returns it."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.CustomXmlPart[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "CustomXmlPartCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "add",
+     "kind": "method",
+     "signature": "add(xml: string): PowerPoint.CustomXmlPart",
+     "ext": false,
+     "en": "Adds a new `CustomXmlPart` to the collection."
+    },
+    {
+     "name": "getByNamespace",
+     "kind": "method",
+     "signature": "getByNamespace(namespaceUri: string): PowerPoint.CustomXmlPartScopedCollection",
+     "ext": false,
+     "en": "Gets a new scoped collection of custom XML parts whose namespaces match the given namespace."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of custom XML parts in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(id: string): PowerPoint.CustomXmlPart",
+     "ext": false,
+     "en": "Gets a `CustomXmlPart` based on its ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.CustomXmlPart",
+     "ext": false,
+     "en": "Gets a `CustomXmlPart` by its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.CustomXmlPart",
+     "ext": false,
+     "en": "Gets a `CustomXmlPart` based on its ID."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.CustomXmlPart[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "Graphic",
+   "ext": false,
+   "members": [
+    {
+     "name": "convertToShape",
+     "kind": "method",
+     "signature": "convertToShape(): PowerPoint.ShapeScopedCollection",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "shape",
+     "kind": "method",
+     "signature": "readonly shape: PowerPoint.Shape",
+     "ext": false,
+     "en": "Returns the `Shape` object associated with the graphic."
+    }
+   ]
+  },
+  {
+   "name": "HyperlinkScopedCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of hyperlinks in the collection."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.Hyperlink",
+     "ext": false,
+     "en": "Gets a hyperlink using its zero-based index in the collection."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.Hyperlink[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "BulletFormat",
+   "ext": false,
+   "members": [
+    {
+     "name": "style",
+     "kind": "property",
+     "signature": "style",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "type",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "visible",
+     "kind": "property",
+     "signature": "visible",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "ParagraphFormat",
+   "ext": false,
+   "members": [
+    {
+     "name": "bulletFormat",
+     "kind": "method",
+     "signature": "readonly bulletFormat: PowerPoint.BulletFormat",
+     "ext": false,
+     "en": "Represents the bullet format of the paragraph."
+    },
+    {
+     "name": "ext",
+     "kind": "method",
+     "signature": "readonly ext: PowerPoint.Ext.ParagraphFormatExt",
+     "ext": true,
+     "en": "Extensions of the paragraph format (not part of Office.js): line spacing, space before and after, indents."
+    },
+    {
+     "name": "horizontalAlignment",
+     "kind": "property",
+     "signature": "horizontalAlignment",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "indentLevel",
+     "kind": "property",
+     "signature": "indentLevel",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "ShapeFont",
+   "ext": false,
+   "members": [
+    {
+     "name": "allCaps",
+     "kind": "property",
+     "signature": "allCaps",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "bold",
+     "kind": "property",
+     "signature": "bold",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "color",
+     "kind": "property",
+     "signature": "color",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "doubleStrikethrough",
+     "kind": "property",
+     "signature": "doubleStrikethrough",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "italic",
+     "kind": "property",
+     "signature": "italic",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "name",
+     "kind": "property",
+     "signature": "name",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "size",
+     "kind": "property",
+     "signature": "size",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "smallCaps",
+     "kind": "property",
+     "signature": "smallCaps",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "strikethrough",
+     "kind": "property",
+     "signature": "strikethrough",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "subscript",
+     "kind": "property",
+     "signature": "subscript",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "superscript",
+     "kind": "property",
+     "signature": "superscript",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "underline",
+     "kind": "property",
+     "signature": "underline",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "TextFrame",
+   "ext": false,
+   "members": [
+    {
+     "name": "autoSizeSetting",
+     "kind": "property",
+     "signature": "autoSizeSetting",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "bottomMargin",
+     "kind": "property",
+     "signature": "bottomMargin",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "deleteText",
+     "kind": "method",
+     "signature": "deleteText(): void",
+     "ext": false,
+     "en": "Deletes all the text in the text frame."
+    },
+    {
+     "name": "ext",
+     "kind": "method",
+     "signature": "readonly ext: PowerPoint.Ext.TextFrameExt",
+     "ext": true,
+     "en": "Extensions of the text frame (not part of Office.js): shrink-on-overflow scale, columns, text direction."
+    },
+    {
+     "name": "getParentShape",
+     "kind": "method",
+     "signature": "getParentShape(): PowerPoint.Shape",
+     "ext": false,
+     "en": "Returns the parent `PowerPoint.Shape` object that holds this `TextFrame`."
+    },
+    {
+     "name": "hasText",
+     "kind": "property",
+     "signature": "readonly hasText: boolean",
+     "ext": false,
+     "en": "Specifies if the text frame contains text."
+    },
+    {
+     "name": "leftMargin",
+     "kind": "property",
+     "signature": "leftMargin",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "rightMargin",
+     "kind": "property",
+     "signature": "rightMargin",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "textRange",
+     "kind": "method",
+     "signature": "readonly textRange: PowerPoint.TextRange",
+     "ext": false,
+     "en": "Represents the text that is attached to a shape in the text frame, and properties and methods for manipulating the text."
+    },
+    {
+     "name": "topMargin",
+     "kind": "property",
+     "signature": "topMargin",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "verticalAlignment",
+     "kind": "property",
+     "signature": "verticalAlignment",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "wordWrap",
+     "kind": "property",
+     "signature": "wordWrap",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "TextRange",
+   "ext": false,
+   "members": [
+    {
+     "name": "font",
+     "kind": "method",
+     "signature": "readonly font: PowerPoint.ShapeFont",
+     "ext": false,
+     "en": "Returns a `ShapeFont` object that represents the font attributes for the text range."
+    },
+    {
+     "name": "getParentTextFrame",
+     "kind": "method",
+     "signature": "getParentTextFrame(): PowerPoint.TextFrame",
+     "ext": false,
+     "en": "Returns the parent `PowerPoint.TextFrame` object that holds this `TextRange`."
+    },
+    {
+     "name": "getSubstring",
+     "kind": "method",
+     "signature": "getSubstring(start: number, length?: number): PowerPoint.TextRange",
+     "ext": false,
+     "en": "Returns a `TextRange` object for the substring in the given range."
+    },
+    {
+     "name": "hyperlinks",
+     "kind": "method",
+     "signature": "readonly hyperlinks: PowerPoint.HyperlinkScopedCollection",
+     "ext": false,
+     "en": "Returns a collection of hyperlinks that exist on this `TextRange`."
+    },
+    {
+     "name": "length",
+     "kind": "property",
+     "signature": "length",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "paragraphFormat",
+     "kind": "method",
+     "signature": "readonly paragraphFormat: PowerPoint.ParagraphFormat",
+     "ext": false,
+     "en": "Represents the paragraph format of the text range."
+    },
+    {
+     "name": "setHyperlink",
+     "kind": "method",
+     "signature": "setHyperlink(options?: PowerPoint.HyperlinkAddOptions): PowerPoint.Hyperlink",
+     "ext": false,
+     "en": "Sets a hyperlink on this `TextRange` with the specified options."
+    },
+    {
+     "name": "setSelected",
+     "kind": "method",
+     "signature": "setSelected(): void",
+     "ext": false,
+     "en": "Selects this `TextRange` in the current view."
+    },
+    {
+     "name": "start",
+     "kind": "property",
+     "signature": "start",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "text",
+     "kind": "property",
+     "signature": "text",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "Hyperlink",
+   "ext": false,
+   "members": [
+    {
+     "name": "address",
+     "kind": "property",
+     "signature": "address",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the hyperlink."
+    },
+    {
+     "name": "getLinkedShapeOrNullObject",
+     "kind": "method",
+     "signature": "getLinkedShapeOrNullObject(): PowerPoint.Shape",
+     "ext": false,
+     "en": "Returns the `PowerPoint.Shape` object that the hyperlink is applied to."
+    },
+    {
+     "name": "getLinkedTextRangeOrNullObject",
+     "kind": "method",
+     "signature": "getLinkedTextRangeOrNullObject(): PowerPoint.TextRange",
+     "ext": false,
+     "en": "Returns the `PowerPoint.TextRange` object that the hyperlink is applied to."
+    },
+    {
+     "name": "screenTip",
+     "kind": "property",
+     "signature": "screenTip",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "readonly type: PowerPoint.HyperlinkType | \"TextRange\" | \"Shape\"",
+     "ext": false,
+     "en": "Returns the type of object that the hyperlink is applied to."
+    }
+   ]
+  },
+  {
+   "name": "PlaceholderFormat",
+   "ext": false,
+   "members": [
+    {
+     "name": "containedType",
+     "kind": "property",
+     "signature": "readonly containedType: PowerPoint.ShapeType | \"Unsupported\" | \"Image\" | \"GeometricShape\" | \"Group\" | \"Line\" | \"Table\" | \"Callout\" | \"Chart\" | \"ContentApp\" | \"Diagram\" | \"Freeform\" | \"Graphic\" | \"Ink\" | \"Media\" | \"Model3D\" | \"Ole\" | \"Placeholder\" | \"SmartArt\" | \"TextBox\" | null",
+     "ext": false,
+     "en": "Gets the type of the shape contained within the placeholder."
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "readonly type: PowerPoint.PlaceholderType | \"Unsupported\" | \"Date\" | \"SlideNumber\" | \"Footer\" | \"Header\" | \"Title\" | \"Body\" | \"CenterTitle\" | \"Subtitle\" | \"VerticalTitle\" | \"VerticalBody\" | \"Content\" | \"Chart\" | \"Table\" | \"OnlinePicture\" | \"SmartArt\" | \"Media\" | \"VerticalContent\" | \"Picture\" | \"Cameo\"",
+     "ext": false,
+     "en": "Returns the type of this placeholder."
+    }
+   ]
+  },
+  {
+   "name": "HyperlinkCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "add",
+     "kind": "method",
+     "signature": "add(target: TextRange | Shape, options?: PowerPoint.HyperlinkAddOptions): PowerPoint.Hyperlink",
+     "ext": false,
+     "en": "Adds a hyperlink to the specified target with the given options."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of hyperlinks in the collection."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.Hyperlink",
+     "ext": false,
+     "en": "Gets a hyperlink using its zero-based index in the collection."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.Hyperlink[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "ShapeScopedCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of shapes in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(key: string): PowerPoint.Shape",
+     "ext": false,
+     "en": "Gets a shape using its unique ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.Shape",
+     "ext": false,
+     "en": "Gets a shape using its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.Shape",
+     "ext": false,
+     "en": "Gets a shape using its unique ID."
+    },
+    {
+     "name": "group",
+     "kind": "method",
+     "signature": "group(): PowerPoint.Shape",
+     "ext": false,
+     "en": "Groups all shapes in this collection into a single shape."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.Shape[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "Border",
+   "ext": false,
+   "members": [
+    {
+     "name": "color",
+     "kind": "property",
+     "signature": "color",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "dashStyle",
+     "kind": "property",
+     "signature": "dashStyle",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "transparency",
+     "kind": "property",
+     "signature": "transparency",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "weight",
+     "kind": "property",
+     "signature": "weight",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "Borders",
+   "ext": false,
+   "members": [
+    {
+     "name": "bottom",
+     "kind": "method",
+     "signature": "readonly bottom: PowerPoint.Border",
+     "ext": false,
+     "en": "Gets the bottom border."
+    },
+    {
+     "name": "diagonalDown",
+     "kind": "method",
+     "signature": "readonly diagonalDown: PowerPoint.Border",
+     "ext": false,
+     "en": "Gets the diagonal border (top-left to bottom-right)."
+    },
+    {
+     "name": "diagonalUp",
+     "kind": "method",
+     "signature": "readonly diagonalUp: PowerPoint.Border",
+     "ext": false,
+     "en": "Gets the diagonal border (bottom-left to top-right)."
+    },
+    {
+     "name": "left",
+     "kind": "method",
+     "signature": "readonly left: PowerPoint.Border",
+     "ext": false,
+     "en": "Gets the left border."
+    },
+    {
+     "name": "right",
+     "kind": "method",
+     "signature": "readonly right: PowerPoint.Border",
+     "ext": false,
+     "en": "Gets the right border."
+    },
+    {
+     "name": "top",
+     "kind": "method",
+     "signature": "readonly top: PowerPoint.Border",
+     "ext": false,
+     "en": "Gets the top border."
+    }
+   ]
+  },
+  {
+   "name": "Margins",
+   "ext": false,
+   "members": [
+    {
+     "name": "bottom",
+     "kind": "property",
+     "signature": "bottom",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "left",
+     "kind": "property",
+     "signature": "left",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "right",
+     "kind": "property",
+     "signature": "right",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "top",
+     "kind": "property",
+     "signature": "top",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "ShapeFill",
+   "ext": false,
+   "members": [
+    {
+     "name": "clear",
+     "kind": "method",
+     "signature": "clear(): void",
+     "ext": false,
+     "en": "Clears the fill formatting of this shape."
+    },
+    {
+     "name": "ext",
+     "kind": "method",
+     "signature": "readonly ext: PowerPoint.Ext.ShapeFillExt",
+     "ext": true,
+     "en": "Extensions of the shape fill (not part of Office.js): gradient fills."
+    },
+    {
+     "name": "foregroundColor",
+     "kind": "property",
+     "signature": "foregroundColor",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "setImage",
+     "kind": "method",
+     "signature": "setImage(base64EncodedImage: string): void",
+     "ext": false,
+     "en": "Sets the fill formatting of the shape to an image."
+    },
+    {
+     "name": "setSolidColor",
+     "kind": "method",
+     "signature": "setSolidColor(color: string): void",
+     "ext": false,
+     "en": "Sets the fill formatting of the shape to a uniform color."
+    },
+    {
+     "name": "transparency",
+     "kind": "property",
+     "signature": "transparency",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "readonly type: PowerPoint.ShapeFillType | \"NoFill\" | \"Solid\" | \"Gradient\" | \"Pattern\" | \"PictureAndTexture\" | \"SlideBackground\"",
+     "ext": false,
+     "en": "Returns the fill type of the shape."
+    }
+   ]
+  },
+  {
+   "name": "TableCell",
+   "ext": false,
+   "members": [
+    {
+     "name": "borders",
+     "kind": "method",
+     "signature": "readonly borders: PowerPoint.Borders",
+     "ext": false,
+     "en": "Gets the collection of borders for the table cell."
+    },
+    {
+     "name": "columnCount",
+     "kind": "property",
+     "signature": "readonly columnCount: number",
+     "ext": false,
+     "en": "Gets the number of table columns this cell spans across."
+    },
+    {
+     "name": "columnIndex",
+     "kind": "property",
+     "signature": "readonly columnIndex: number",
+     "ext": false,
+     "en": "Gets the zero-based column index of the cell within the table."
+    },
+    {
+     "name": "fill",
+     "kind": "method",
+     "signature": "readonly fill: PowerPoint.ShapeFill",
+     "ext": false,
+     "en": "Gets the fill color of the table cell."
+    },
+    {
+     "name": "font",
+     "kind": "method",
+     "signature": "readonly font: PowerPoint.ShapeFont",
+     "ext": false,
+     "en": "Gets the font of the table cell."
+    },
+    {
+     "name": "horizontalAlignment",
+     "kind": "property",
+     "signature": "horizontalAlignment",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "indentLevel",
+     "kind": "property",
+     "signature": "indentLevel",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "margins",
+     "kind": "method",
+     "signature": "readonly margins: PowerPoint.Margins",
+     "ext": false,
+     "en": "Gets the set of margins in the table cell."
+    },
+    {
+     "name": "resize",
+     "kind": "method",
+     "signature": "resize(rowCount: number, columnCount: number): void",
+     "ext": false,
+     "en": "Resizes the table cell to span across a specified number of rows and columns."
+    },
+    {
+     "name": "rowCount",
+     "kind": "property",
+     "signature": "readonly rowCount: number",
+     "ext": false,
+     "en": "Gets the number of table rows this cell spans across."
+    },
+    {
+     "name": "rowIndex",
+     "kind": "property",
+     "signature": "readonly rowIndex: number",
+     "ext": false,
+     "en": "Gets the zero-based row index of the cell within the table."
+    },
+    {
+     "name": "split",
+     "kind": "method",
+     "signature": "split(rowCount: number, columnCount: number): void",
+     "ext": false,
+     "en": "Splits the cell into the specified number of rows and columns."
+    },
+    {
+     "name": "text",
+     "kind": "property",
+     "signature": "text",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "textRuns",
+     "kind": "property",
+     "signature": "textRuns",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "verticalAlignment",
+     "kind": "property",
+     "signature": "verticalAlignment",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "TableCellCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of table cells in the collection."
+    },
+    {
+     "name": "getItemAtOrNullObject",
+     "kind": "method",
+     "signature": "getItemAtOrNullObject(row: number, column: number): PowerPoint.TableCell",
+     "ext": false,
+     "en": "Gets the table cell using its zero-based index in the collection."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.TableCell[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "TableColumn",
+   "ext": false,
+   "members": [
+    {
+     "name": "columnIndex",
+     "kind": "property",
+     "signature": "readonly columnIndex: number",
+     "ext": false,
+     "en": "Returns the index number of the column within the column collection of the table."
+    },
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the column."
+    },
+    {
+     "name": "width",
+     "kind": "property",
+     "signature": "width",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "TableColumnCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "add",
+     "kind": "method",
+     "signature": "add(index?: number | null | undefined, count?: number | undefined): void",
+     "ext": false,
+     "en": "Adds one or more columns to the table."
+    },
+    {
+     "name": "deleteColumns",
+     "kind": "method",
+     "signature": "deleteColumns(columns: PowerPoint.TableColumn[]): void",
+     "ext": false,
+     "en": "Deletes the specified columns from the collection."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of columns in the collection."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.TableColumn",
+     "ext": false,
+     "en": "Gets the column using its zero-based index in the collection."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.TableColumn[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "TableRow",
+   "ext": false,
+   "members": [
+    {
+     "name": "currentHeight",
+     "kind": "property",
+     "signature": "readonly currentHeight: number",
+     "ext": false,
+     "en": "Retrieves the current height of the row in points."
+    },
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the row."
+    },
+    {
+     "name": "height",
+     "kind": "property",
+     "signature": "height",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "rowIndex",
+     "kind": "property",
+     "signature": "readonly rowIndex: number",
+     "ext": false,
+     "en": "Returns the index number of the row within the rows collection of the table."
+    }
+   ]
+  },
+  {
+   "name": "TableRowCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "add",
+     "kind": "method",
+     "signature": "add(index?: number | null | undefined, count?: number | undefined): void",
+     "ext": false,
+     "en": "Adds one or more rows to the table."
+    },
+    {
+     "name": "deleteRows",
+     "kind": "method",
+     "signature": "deleteRows(rows: PowerPoint.TableRow[]): void",
+     "ext": false,
+     "en": "Deletes the specified rows from the collection."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of rows in the collection."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.TableRow",
+     "ext": false,
+     "en": "Gets the row using its zero-based index in the collection."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.TableRow[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "TableStyleSettings",
+   "ext": false,
+   "members": [
+    {
+     "name": "areColumnsBanded",
+     "kind": "property",
+     "signature": "areColumnsBanded",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "areRowsBanded",
+     "kind": "property",
+     "signature": "areRowsBanded",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "isFirstColumnHighlighted",
+     "kind": "property",
+     "signature": "isFirstColumnHighlighted",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "isFirstRowHighlighted",
+     "kind": "property",
+     "signature": "isFirstRowHighlighted",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "isLastColumnHighlighted",
+     "kind": "property",
+     "signature": "isLastColumnHighlighted",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "isLastRowHighlighted",
+     "kind": "property",
+     "signature": "isLastRowHighlighted",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "style",
+     "kind": "property",
+     "signature": "style",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "Table",
+   "ext": false,
+   "members": [
+    {
+     "name": "clear",
+     "kind": "method",
+     "signature": "clear(options?: PowerPoint.TableClearOptions): void",
+     "ext": false,
+     "en": "Clears table values and formatting."
+    },
+    {
+     "name": "columnCount",
+     "kind": "property",
+     "signature": "readonly columnCount: number",
+     "ext": false,
+     "en": "Gets the number of columns in the table."
+    },
+    {
+     "name": "columns",
+     "kind": "method",
+     "signature": "readonly columns: PowerPoint.TableColumnCollection",
+     "ext": false,
+     "en": "Gets the collection of columns in the table."
+    },
+    {
+     "name": "getCellOrNullObject",
+     "kind": "method",
+     "signature": "getCellOrNullObject(rowIndex: number, columnIndex: number): PowerPoint.TableCell",
+     "ext": false,
+     "en": "Gets the cell at the specified `rowIndex` and `columnIndex`."
+    },
+    {
+     "name": "getMergedAreas",
+     "kind": "method",
+     "signature": "getMergedAreas(): PowerPoint.TableCellCollection",
+     "ext": false,
+     "en": "Gets a collection of cells that represent the merged areas of the table."
+    },
+    {
+     "name": "getShape",
+     "kind": "method",
+     "signature": "getShape(): PowerPoint.Shape",
+     "ext": false,
+     "en": "Gets the shape object for the table."
+    },
+    {
+     "name": "mergeCells",
+     "kind": "method",
+     "signature": "mergeCells(rowIndex: number, columnIndex: number, rowCount: number, columnCount: number): void",
+     "ext": false,
+     "en": "Creates a merged area starting at the cell specified by rowIndex and columnIndex."
+    },
+    {
+     "name": "rowCount",
+     "kind": "property",
+     "signature": "readonly rowCount: number",
+     "ext": false,
+     "en": "Gets the number of rows in the table."
+    },
+    {
+     "name": "rows",
+     "kind": "method",
+     "signature": "readonly rows: PowerPoint.TableRowCollection",
+     "ext": false,
+     "en": "Gets the collection of rows in the table."
+    },
+    {
+     "name": "styleSettings",
+     "kind": "method",
+     "signature": "readonly styleSettings: PowerPoint.TableStyleSettings",
+     "ext": false,
+     "en": "Gets the table style settings."
+    },
+    {
+     "name": "values",
+     "kind": "property",
+     "signature": "readonly values: string[][]",
+     "ext": false,
+     "en": "Gets all of the values in the table."
+    }
+   ]
+  },
+  {
+   "name": "ShapeCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "addGeometricShape",
+     "kind": "method",
+     "signature": "addGeometricShape(geometricShapeType: PowerPoint.GeometricShapeType, options?: PowerPoint.ShapeAddOptions): PowerPoint.Shape",
+     "ext": false,
+     "en": "Adds a geometric shape to the slide."
+    },
+    {
+     "name": "addGroup",
+     "kind": "method",
+     "signature": "addGroup(values: Array<string | Shape>): PowerPoint.Shape",
+     "ext": false,
+     "en": "Create a shape group for several shapes."
+    },
+    {
+     "name": "addLine",
+     "kind": "method",
+     "signature": "addLine(connectorType?: PowerPoint.ConnectorType, options?: PowerPoint.ShapeAddOptions): PowerPoint.Shape",
+     "ext": false,
+     "en": "Adds a line to the slide."
+    },
+    {
+     "name": "addPicture",
+     "kind": "method",
+     "signature": "addPicture(base64EncodedImage: string, options?: PowerPoint.PictureAddOptions): PowerPoint.Shape",
+     "ext": false,
+     "en": "Adds a picture to the slide."
+    },
+    {
+     "name": "addTable",
+     "kind": "method",
+     "signature": "addTable(rowCount: number, columnCount: number, options?: PowerPoint.TableAddOptions): PowerPoint.Shape",
+     "ext": false,
+     "en": "Adds a table to the slide."
+    },
+    {
+     "name": "addTextBox",
+     "kind": "method",
+     "signature": "addTextBox(text: string, options?: PowerPoint.ShapeAddOptions): PowerPoint.Shape",
+     "ext": false,
+     "en": "Adds a text box to the slide with the provided text as the content."
+    },
+    {
+     "name": "ext",
+     "kind": "method",
+     "signature": "readonly ext: PowerPoint.Ext.ShapeCollectionExt",
+     "ext": true,
+     "en": "Extensions of the shape collection (not part of Office.js): charts and cropped pictures."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of shapes in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(key: string): PowerPoint.Shape",
+     "ext": false,
+     "en": "Gets a shape using its unique ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.Shape",
+     "ext": false,
+     "en": "Gets a shape using its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.Shape",
+     "ext": false,
+     "en": "Gets a shape using its unique ID."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.Shape[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "SlideBackgroundGradientFill",
+   "ext": false,
+   "members": [
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "type",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "SlideBackgroundPatternFill",
+   "ext": false,
+   "members": [
+    {
+     "name": "backgroundColor",
+     "kind": "property",
+     "signature": "backgroundColor",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "foregroundColor",
+     "kind": "property",
+     "signature": "foregroundColor",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "pattern",
+     "kind": "property",
+     "signature": "pattern",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "SlideBackgroundPictureOrTextureFill",
+   "ext": false,
+   "members": [
+    {
+     "name": "setImage",
+     "kind": "method",
+     "signature": "setImage(base64EncodedImage: string): void",
+     "ext": false,
+     "en": "Sets the image used to fill."
+    },
+    {
+     "name": "transparency",
+     "kind": "property",
+     "signature": "transparency",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "SlideBackgroundSolidFill",
+   "ext": false,
+   "members": [
+    {
+     "name": "color",
+     "kind": "property",
+     "signature": "color",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "transparency",
+     "kind": "property",
+     "signature": "transparency",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "SlideBackgroundFill",
+   "ext": false,
+   "members": [
+    {
+     "name": "getGradientFillOrNullObject",
+     "kind": "method",
+     "signature": "getGradientFillOrNullObject(): PowerPoint.SlideBackgroundGradientFill",
+     "ext": false,
+     "en": "Gets the gradient fill properties."
+    },
+    {
+     "name": "getPatternFillOrNullObject",
+     "kind": "method",
+     "signature": "getPatternFillOrNullObject(): PowerPoint.SlideBackgroundPatternFill",
+     "ext": false,
+     "en": "Gets the pattern fill properties."
+    },
+    {
+     "name": "getPictureOrTextureFillOrNullObject",
+     "kind": "method",
+     "signature": "getPictureOrTextureFillOrNullObject(): PowerPoint.SlideBackgroundPictureOrTextureFill",
+     "ext": false,
+     "en": "Gets the picture or texture fill properties."
+    },
+    {
+     "name": "getSolidFillOrNullObject",
+     "kind": "method",
+     "signature": "getSolidFillOrNullObject(): PowerPoint.SlideBackgroundSolidFill",
+     "ext": false,
+     "en": "Gets the solid fill properties."
+    },
+    {
+     "name": "setGradientFill",
+     "kind": "method",
+     "signature": "setGradientFill(options?: PowerPoint.SlideBackgroundGradientFillOptions): void",
+     "ext": false,
+     "en": "Sets the fill formatting of the slide background to a gradient fill."
+    },
+    {
+     "name": "setPatternFill",
+     "kind": "method",
+     "signature": "setPatternFill(options?: PowerPoint.SlideBackgroundPatternFillOptions): void",
+     "ext": false,
+     "en": "Sets the fill formatting of the slide background to a pattern fill."
+    },
+    {
+     "name": "setPictureOrTextureFill",
+     "kind": "method",
+     "signature": "setPictureOrTextureFill(options?: PowerPoint.SlideBackgroundPictureOrTextureFillOptions): void",
+     "ext": false,
+     "en": "Sets the fill formatting of the slide background to a picture or texture fill."
+    },
+    {
+     "name": "setSolidFill",
+     "kind": "method",
+     "signature": "setSolidFill(options?: PowerPoint.SlideBackgroundSolidFillOptions): void",
+     "ext": false,
+     "en": "Sets the fill formatting of the slide background to a solid fill."
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "readonly type: PowerPoint.SlideBackgroundFillType | \"Unsupported\" | \"Solid\" | \"Gradient\" | \"PictureOrTexture\" | \"Pattern\"",
+     "ext": false,
+     "en": "Returns the fill type of the slide background."
+    }
+   ]
+  },
+  {
+   "name": "SlideBackground",
+   "ext": false,
+   "members": [
+    {
+     "name": "areBackgroundGraphicsHidden",
+     "kind": "property",
+     "signature": "areBackgroundGraphicsHidden",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "fill",
+     "kind": "method",
+     "signature": "readonly fill: PowerPoint.SlideBackgroundFill",
+     "ext": false,
+     "en": "Returns the fill formatting of the background."
+    },
+    {
+     "name": "isMasterBackgroundFollowed",
+     "kind": "property",
+     "signature": "isMasterBackgroundFollowed",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "reset",
+     "kind": "method",
+     "signature": "reset(): void",
+     "ext": false,
+     "en": "Resets the fill formatting of the slide background."
+    }
+   ]
+  },
+  {
+   "name": "SlideLayoutBackground",
+   "ext": false,
+   "members": [
+    {
+     "name": "areBackgroundGraphicsHidden",
+     "kind": "property",
+     "signature": "areBackgroundGraphicsHidden",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "fill",
+     "kind": "method",
+     "signature": "readonly fill: PowerPoint.SlideBackgroundFill",
+     "ext": false,
+     "en": "Returns the fill formatting of the background."
+    },
+    {
+     "name": "isMasterBackgroundFollowed",
+     "kind": "property",
+     "signature": "isMasterBackgroundFollowed",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "reset",
+     "kind": "method",
+     "signature": "reset(): void",
+     "ext": false,
+     "en": "Resets the fill formatting of the slide layout background."
+    }
+   ]
+  },
+  {
+   "name": "ThemeColorScheme",
+   "ext": false,
+   "members": [
+    {
+     "name": "getThemeColor",
+     "kind": "method",
+     "signature": "getThemeColor(color: PowerPoint.ThemeColor): OfficeExtension.ClientResult<string>",
+     "ext": false,
+     "en": "Gets the color value for the specified `ThemeColor`."
+    },
+    {
+     "name": "setThemeColor",
+     "kind": "method",
+     "signature": "setThemeColor(color: PowerPoint.ThemeColor, rgbColor: string): void",
+     "ext": false,
+     "en": "Sets the color value for the specified `ThemeColor`."
+    }
+   ]
+  },
+  {
+   "name": "SlideLayout",
+   "ext": false,
+   "members": [
+    {
+     "name": "background",
+     "kind": "method",
+     "signature": "readonly background: PowerPoint.SlideLayoutBackground",
+     "ext": false,
+     "en": "Gets the background of the slide layout."
+    },
+    {
+     "name": "customXmlParts",
+     "kind": "method",
+     "signature": "readonly customXmlParts: PowerPoint.CustomXmlPartCollection",
+     "ext": false,
+     "en": "Returns a collection of custom XML parts in the slide layout."
+    },
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the slide layout from the presentation."
+    },
+    {
+     "name": "id",
+     "kind": "property",
+     "signature": "readonly id: string",
+     "ext": false,
+     "en": "Gets the unique ID of the slide layout."
+    },
+    {
+     "name": "name",
+     "kind": "property",
+     "signature": "readonly name: string",
+     "ext": false,
+     "en": "Gets the name of the slide layout."
+    },
+    {
+     "name": "shapes",
+     "kind": "method",
+     "signature": "readonly shapes: PowerPoint.ShapeCollection",
+     "ext": false,
+     "en": "Returns a collection of shapes in the slide layout."
+    },
+    {
+     "name": "themeColorScheme",
+     "kind": "method",
+     "signature": "readonly themeColorScheme: PowerPoint.ThemeColorScheme",
+     "ext": false,
+     "en": "Returns the `ThemeColorScheme` of the slide layout."
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "readonly type: PowerPoint.SlideLayoutType | \"Blank\" | \"Chart\" | \"ChartAndText\" | \"ClipArtAndText\" | \"ClipArtAndVerticalText\" | \"Comparison\" | \"ContentWithCaption\" | \"Custom\" | \"FourObjects\" | \"LargeObject\" | \"MediaClipAndText\" | \"Mixed\" | \"Object\" | \"ObjectAndText\" | \"ObjectAndTwoObjects\" | \"ObjectOverText\" | \"OrganizationChart\" | \"PictureWithCaption\" | \"SectionHeader\" | \"Table\" | \"Text\" | \"TextAndChart\" | \"TextAndClipArt\" | \"TextAndMediaClip\" | \"TextAndObject\" | \"TextAndTwoObjects\" | \"TextOverObject\" | \"Title\" | \"TitleOnly\" | \"TwoColumnText\" | \"TwoObjects\" | \"TwoObjectsAndObject\" | \"TwoObjectsAndText\" | \"TwoObjectsOverText\" | \"VerticalText\" | \"VerticalTitleAndText\" | \"VerticalTitleAndTextOverChart\"",
+     "ext": false,
+     "en": "Returns the type of the slide layout."
+    }
+   ]
+  },
+  {
+   "name": "SlideLayoutCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of layouts in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(key: string): PowerPoint.SlideLayout",
+     "ext": false,
+     "en": "Gets a layout using its unique ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.SlideLayout",
+     "ext": false,
+     "en": "Gets a layout using its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.SlideLayout",
+     "ext": false,
+     "en": "Gets a layout using its unique ID."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.SlideLayout[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "SlideMasterBackground",
+   "ext": false,
+   "members": [
+    {
+     "name": "fill",
+     "kind": "method",
+     "signature": "readonly fill: PowerPoint.SlideBackgroundFill",
+     "ext": false,
+     "en": "Returns the fill formatting of the background."
+    }
+   ]
+  },
+  {
+   "name": "SlideMaster",
+   "ext": false,
+   "members": [
+    {
+     "name": "background",
+     "kind": "method",
+     "signature": "readonly background: PowerPoint.SlideMasterBackground",
+     "ext": false,
+     "en": "Gets the background of the Slide Master."
+    },
+    {
+     "name": "customXmlParts",
+     "kind": "method",
+     "signature": "readonly customXmlParts: PowerPoint.CustomXmlPartCollection",
+     "ext": false,
+     "en": "Returns a collection of custom XML parts in the Slide Master."
+    },
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the slide master and all child layouts from the presentation."
+    },
+    {
+     "name": "id",
+     "kind": "property",
+     "signature": "readonly id: string",
+     "ext": false,
+     "en": "Gets the unique ID of the Slide Master."
+    },
+    {
+     "name": "layouts",
+     "kind": "method",
+     "signature": "readonly layouts: PowerPoint.SlideLayoutCollection",
+     "ext": false,
+     "en": "Gets the collection of layouts provided by the Slide Master for slides."
+    },
+    {
+     "name": "name",
+     "kind": "property",
+     "signature": "readonly name: string",
+     "ext": false,
+     "en": "Gets the unique name of the Slide Master."
+    },
+    {
+     "name": "shapes",
+     "kind": "method",
+     "signature": "readonly shapes: PowerPoint.ShapeCollection",
+     "ext": false,
+     "en": "Returns a collection of shapes in the Slide Master."
+    },
+    {
+     "name": "themeColorScheme",
+     "kind": "method",
+     "signature": "readonly themeColorScheme: PowerPoint.ThemeColorScheme",
+     "ext": false,
+     "en": "Returns the `ThemeColorScheme` of the Slide Master."
+    }
+   ]
+  },
+  {
+   "name": "Tag",
+   "ext": false,
+   "members": [
+    {
+     "name": "key",
+     "kind": "property",
+     "signature": "readonly key: string",
+     "ext": false,
+     "en": "Gets the unique ID of the tag."
+    },
+    {
+     "name": "value",
+     "kind": "property",
+     "signature": "value",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "TagCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "add",
+     "kind": "method",
+     "signature": "add(key: string, value: string): void",
+     "ext": false,
+     "en": "Adds a new tag at the end of the collection."
+    },
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(key: string): void",
+     "ext": false,
+     "en": "Deletes the tag with the given `key` in this collection."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of tags in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(key: string): PowerPoint.Tag",
+     "ext": false,
+     "en": "Gets a tag using its unique ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.Tag",
+     "ext": false,
+     "en": "Gets a tag using its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(key: string): PowerPoint.Tag",
+     "ext": false,
+     "en": "Gets a tag using its unique ID."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.Tag[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "Slide",
+   "ext": false,
+   "members": [
+    {
+     "name": "applyLayout",
+     "kind": "method",
+     "signature": "applyLayout(slideLayout: PowerPoint.SlideLayout): void",
+     "ext": false,
+     "en": "Applies the specified layout to the slide, changing its design and structure according to the chosen layout."
+    },
+    {
+     "name": "background",
+     "kind": "method",
+     "signature": "readonly background: PowerPoint.SlideBackground",
+     "ext": false,
+     "en": "Gets the background of the slide."
+    },
+    {
+     "name": "customXmlParts",
+     "kind": "method",
+     "signature": "readonly customXmlParts: PowerPoint.CustomXmlPartCollection",
+     "ext": false,
+     "en": "Returns a collection of custom XML parts in the slide."
+    },
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the slide from the presentation."
+    },
+    {
+     "name": "exportAsBase64",
+     "kind": "method",
+     "signature": "exportAsBase64(): OfficeExtension.ClientResult<string>",
+     "ext": false,
+     "en": "Exports the slide to its own presentation file, returned as Base64-encoded data."
+    },
+    {
+     "name": "ext",
+     "kind": "method",
+     "signature": "readonly ext: PowerPoint.Ext.SlideExt",
+     "ext": true,
+     "en": "Extensions of the slide (not part of Office.js)."
+    },
+    {
+     "name": "getImageAsBase64",
+     "kind": "method",
+     "signature": "getImageAsBase64(options?: PowerPoint.SlideGetImageOptions): OfficeExtension.ClientResult<string>",
+     "ext": false,
+     "en": "Renders an image of the slide."
+    },
+    {
+     "name": "hyperlinks",
+     "kind": "method",
+     "signature": "readonly hyperlinks: PowerPoint.HyperlinkCollection",
+     "ext": false,
+     "en": "Returns a collection of hyperlinks in the slide."
+    },
+    {
+     "name": "id",
+     "kind": "property",
+     "signature": "readonly id: string",
+     "ext": false,
+     "en": "Gets the unique ID of the slide."
+    },
+    {
+     "name": "index",
+     "kind": "property",
+     "signature": "readonly index: number",
+     "ext": false,
+     "en": "Returns the zero-based index of the slide representing its position in the presentation."
+    },
+    {
+     "name": "layout",
+     "kind": "method",
+     "signature": "readonly layout: PowerPoint.SlideLayout",
+     "ext": false,
+     "en": "Gets the layout of the slide."
+    },
+    {
+     "name": "moveTo",
+     "kind": "method",
+     "signature": "moveTo(slideIndex: number): void",
+     "ext": false,
+     "en": "Moves the slide to a new position within the presentation."
+    },
+    {
+     "name": "setSelectedShapes",
+     "kind": "method",
+     "signature": "setSelectedShapes(shapeIds: string[]): void",
+     "ext": false,
+     "en": "Selects the specified shapes."
+    },
+    {
+     "name": "shapes",
+     "kind": "method",
+     "signature": "readonly shapes: PowerPoint.ShapeCollection",
+     "ext": false,
+     "en": "Returns a collection of shapes in the slide."
+    },
+    {
+     "name": "slideMaster",
+     "kind": "method",
+     "signature": "readonly slideMaster: PowerPoint.SlideMaster",
+     "ext": false,
+     "en": "Gets the `SlideMaster` object that represents the slide's default content."
+    },
+    {
+     "name": "tags",
+     "kind": "method",
+     "signature": "readonly tags: PowerPoint.TagCollection",
+     "ext": false,
+     "en": "Returns a collection of tags in the slide."
+    },
+    {
+     "name": "themeColorScheme",
+     "kind": "method",
+     "signature": "readonly themeColorScheme: PowerPoint.ThemeColorScheme",
+     "ext": false,
+     "en": "Returns the `ThemeColorScheme` of the slide."
+    }
+   ]
+  },
+  {
+   "name": "ShapeGroup",
+   "ext": false,
+   "members": [
+    {
+     "name": "creationId",
+     "kind": "property",
+     "signature": "readonly creationId: string | null",
+     "ext": false,
+     "en": "Gets the creation ID of the shape group."
+    },
+    {
+     "name": "id",
+     "kind": "property",
+     "signature": "readonly id: string",
+     "ext": false,
+     "en": "Gets the unique ID of the shape group."
+    },
+    {
+     "name": "shape",
+     "kind": "method",
+     "signature": "readonly shape: PowerPoint.Shape",
+     "ext": false,
+     "en": "Returns the `Shape` object associated with the group."
+    },
+    {
+     "name": "shapes",
+     "kind": "method",
+     "signature": "readonly shapes: PowerPoint.ShapeScopedCollection",
+     "ext": false,
+     "en": "Returns the collection of `Shape` objects in the group."
+    },
+    {
+     "name": "ungroup",
+     "kind": "method",
+     "signature": "ungroup(): void",
+     "ext": false,
+     "en": "Ungroups any grouped shapes in the specified shape group."
+    }
+   ]
+  },
+  {
+   "name": "ShapeLineFormat",
+   "ext": false,
+   "members": [
+    {
+     "name": "color",
+     "kind": "property",
+     "signature": "color",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "dashStyle",
+     "kind": "property",
+     "signature": "dashStyle",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "ext",
+     "kind": "method",
+     "signature": "readonly ext: PowerPoint.Ext.ShapeLineFormatExt",
+     "ext": true,
+     "en": "Extensions of the line format (not part of Office.js): arrowheads, line cap and join."
+    },
+    {
+     "name": "style",
+     "kind": "property",
+     "signature": "style",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "transparency",
+     "kind": "property",
+     "signature": "transparency",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "visible",
+     "kind": "property",
+     "signature": "visible",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "weight",
+     "kind": "property",
+     "signature": "weight",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "Shape",
+   "ext": false,
+   "members": [
+    {
+     "name": "adjustments",
+     "kind": "method",
+     "signature": "readonly adjustments: PowerPoint.Adjustments",
+     "ext": false,
+     "en": "Returns an `Adjustments` object that contains adjustment values for all the adjustments in this shape."
+    },
+    {
+     "name": "altTextDescription",
+     "kind": "property",
+     "signature": "altTextDescription",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "altTextTitle",
+     "kind": "property",
+     "signature": "altTextTitle",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "creationId",
+     "kind": "property",
+     "signature": "readonly creationId: string | null",
+     "ext": false,
+     "en": "Gets the creation ID of the shape."
+    },
+    {
+     "name": "customXmlParts",
+     "kind": "method",
+     "signature": "readonly customXmlParts: PowerPoint.CustomXmlPartCollection",
+     "ext": false,
+     "en": "Returns a collection of custom XML parts in the shape."
+    },
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the shape from the shape collection."
+    },
+    {
+     "name": "ext",
+     "kind": "method",
+     "signature": "readonly ext: PowerPoint.Ext.ShapeExt",
+     "ext": true,
+     "en": "Extensions of the shape (not part of Office.js): flipping, shadow, raw XML."
+    },
+    {
+     "name": "fill",
+     "kind": "method",
+     "signature": "readonly fill: PowerPoint.ShapeFill",
+     "ext": false,
+     "en": "Returns the fill formatting of this shape."
+    },
+    {
+     "name": "getGraphicOrNullObject",
+     "kind": "method",
+     "signature": "getGraphicOrNullObject(): PowerPoint.Graphic",
+     "ext": false,
+     "en": "Returns a `PowerPoint.Graphic` object if this shape is a `PowerPoint.ShapeType`."
+    },
+    {
+     "name": "getImageAsBase64",
+     "kind": "method",
+     "signature": "getImageAsBase64(options?: PowerPoint.ShapeGetImageOptions): OfficeExtension.ClientResult<string>",
+     "ext": false,
+     "en": "Renders an image of the shape."
+    },
+    {
+     "name": "getParentSlide",
+     "kind": "method",
+     "signature": "getParentSlide(): PowerPoint.Slide",
+     "ext": false,
+     "en": "Returns the parent `PowerPoint.Slide` object that holds this `Shape`."
+    },
+    {
+     "name": "getParentSlideLayout",
+     "kind": "method",
+     "signature": "getParentSlideLayout(): PowerPoint.SlideLayout",
+     "ext": false,
+     "en": "Returns the parent `PowerPoint.SlideLayout` object that holds this `Shape`."
+    },
+    {
+     "name": "getParentSlideLayoutOrNullObject",
+     "kind": "method",
+     "signature": "getParentSlideLayoutOrNullObject(): PowerPoint.SlideLayout",
+     "ext": false,
+     "en": "Returns the parent `PowerPoint.SlideLayout` object that holds this `Shape`."
+    },
+    {
+     "name": "getParentSlideMaster",
+     "kind": "method",
+     "signature": "getParentSlideMaster(): PowerPoint.SlideMaster",
+     "ext": false,
+     "en": "Returns the parent `PowerPoint.SlideMaster` object that holds this `Shape`."
+    },
+    {
+     "name": "getParentSlideMasterOrNullObject",
+     "kind": "method",
+     "signature": "getParentSlideMasterOrNullObject(): PowerPoint.SlideMaster",
+     "ext": false,
+     "en": "Returns the parent `PowerPoint.SlideMaster` object that holds this `Shape`."
+    },
+    {
+     "name": "getParentSlideOrNullObject",
+     "kind": "method",
+     "signature": "getParentSlideOrNullObject(): PowerPoint.Slide",
+     "ext": false,
+     "en": "Returns the parent `PowerPoint.Slide` object that holds this `Shape`."
+    },
+    {
+     "name": "getTable",
+     "kind": "method",
+     "signature": "getTable(): PowerPoint.Table",
+     "ext": false,
+     "en": "Returns the `Table` object if this shape is a table."
+    },
+    {
+     "name": "getTextFrameOrNullObject",
+     "kind": "method",
+     "signature": "getTextFrameOrNullObject(): PowerPoint.TextFrame",
+     "ext": false,
+     "en": "Returns the `PowerPoint.TextFrame` object of this `Shape`."
+    },
+    {
+     "name": "group",
+     "kind": "method",
+     "signature": "readonly group: PowerPoint.ShapeGroup",
+     "ext": false,
+     "en": "Returns the `ShapeGroup` associated with the shape."
+    },
+    {
+     "name": "height",
+     "kind": "property",
+     "signature": "height",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "id",
+     "kind": "property",
+     "signature": "readonly id: string",
+     "ext": false,
+     "en": "Gets the unique ID of the shape."
+    },
+    {
+     "name": "isDecorative",
+     "kind": "property",
+     "signature": "isDecorative",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "left",
+     "kind": "property",
+     "signature": "left",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "level",
+     "kind": "property",
+     "signature": "readonly level: number",
+     "ext": false,
+     "en": "Returns the level of the specified shape."
+    },
+    {
+     "name": "lineFormat",
+     "kind": "method",
+     "signature": "readonly lineFormat: PowerPoint.ShapeLineFormat",
+     "ext": false,
+     "en": "Returns the line formatting of this shape."
+    },
+    {
+     "name": "name",
+     "kind": "property",
+     "signature": "name",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "parentGroup",
+     "kind": "method",
+     "signature": "readonly parentGroup: PowerPoint.Shape",
+     "ext": false,
+     "en": "Returns the parent group of this shape."
+    },
+    {
+     "name": "placeholderFormat",
+     "kind": "method",
+     "signature": "readonly placeholderFormat: PowerPoint.PlaceholderFormat",
+     "ext": false,
+     "en": "Returns the properties that apply specifically to this placeholder."
+    },
+    {
+     "name": "rotation",
+     "kind": "property",
+     "signature": "rotation",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "setHyperlink",
+     "kind": "method",
+     "signature": "setHyperlink(options?: PowerPoint.HyperlinkAddOptions): PowerPoint.Hyperlink",
+     "ext": false,
+     "en": "Sets a hyperlink on this `Shape` with the specified options."
+    },
+    {
+     "name": "setZOrder",
+     "kind": "method",
+     "signature": "setZOrder(position: PowerPoint.ShapeZOrder): void",
+     "ext": false,
+     "en": "Moves the specified shape up or down the collection's z-order, which shifts it in front of or behind other shapes."
+    },
+    {
+     "name": "tags",
+     "kind": "method",
+     "signature": "readonly tags: PowerPoint.TagCollection",
+     "ext": false,
+     "en": "Returns a collection of tags in the shape."
+    },
+    {
+     "name": "textFrame",
+     "kind": "method",
+     "signature": "readonly textFrame: PowerPoint.TextFrame",
+     "ext": false,
+     "en": "Returns the `PowerPoint.TextFrame` object of this `Shape`."
+    },
+    {
+     "name": "top",
+     "kind": "property",
+     "signature": "top",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "readonly type: PowerPoint.ShapeType | \"Unsupported\" | \"Image\" | \"GeometricShape\" | \"Group\" | \"Line\" | \"Table\" | \"Callout\" | \"Chart\" | \"ContentApp\" | \"Diagram\" | \"Freeform\" | \"Graphic\" | \"Ink\" | \"Media\" | \"Model3D\" | \"Ole\" | \"Placeholder\" | \"SmartArt\" | \"TextBox\"",
+     "ext": false,
+     "en": "Returns the type of this shape."
+    },
+    {
+     "name": "visible",
+     "kind": "property",
+     "signature": "visible",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "width",
+     "kind": "property",
+     "signature": "width",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "zOrderPosition",
+     "kind": "property",
+     "signature": "readonly zOrderPosition: number",
+     "ext": false,
+     "en": "Returns the z-order position of the shape, with 0 representing the bottom of the order stack."
+    }
+   ]
+  },
+  {
+   "name": "Binding",
+   "ext": false,
+   "members": [
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the binding."
+    },
+    {
+     "name": "getShape",
+     "kind": "method",
+     "signature": "getShape(): PowerPoint.Shape",
+     "ext": false,
+     "en": "Returns the shape represented by the binding."
+    },
+    {
+     "name": "id",
+     "kind": "property",
+     "signature": "readonly id: string",
+     "ext": false,
+     "en": "Represents the binding identifier."
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "readonly type: PowerPoint.BindingType | \"Shape\"",
+     "ext": false,
+     "en": "Returns the type of the binding."
+    }
+   ]
+  },
+  {
+   "name": "BindingCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "add",
+     "kind": "method",
+     "signature": "add(shape: PowerPoint.Shape, bindingType: PowerPoint.BindingType, id: string): PowerPoint.Binding",
+     "ext": false,
+     "en": "Adds a new binding to a particular Shape."
+    },
+    {
+     "name": "addFromSelection",
+     "kind": "method",
+     "signature": "addFromSelection(bindingType: PowerPoint.BindingType, id: string): PowerPoint.Binding",
+     "ext": false,
+     "en": "Adds a new binding based on the current selection."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of bindings in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(key: string): PowerPoint.Binding",
+     "ext": false,
+     "en": "Gets a binding object by ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.Binding",
+     "ext": false,
+     "en": "Gets a binding object based on its position in the items array."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.Binding",
+     "ext": false,
+     "en": "Gets a binding object by ID."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.Binding[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "CustomProperty",
+   "ext": false,
+   "members": [
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": false,
+     "en": "Deletes the custom property."
+    },
+    {
+     "name": "key",
+     "kind": "property",
+     "signature": "readonly key: string",
+     "ext": false,
+     "en": "The string that uniquely identifies the custom property."
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "readonly type: PowerPoint.DocumentPropertyType | \"Boolean\" | \"Date\" | \"Number\" | \"String\"",
+     "ext": false,
+     "en": "The type of the value used for the custom property."
+    },
+    {
+     "name": "value",
+     "kind": "property",
+     "signature": "value",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "CustomPropertyCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "add",
+     "kind": "method",
+     "signature": "add(key: string, value: boolean | Date | number | string): PowerPoint.CustomProperty",
+     "ext": false,
+     "en": "Creates a new `CustomProperty` or updates the property with the given key."
+    },
+    {
+     "name": "deleteAll",
+     "kind": "method",
+     "signature": "deleteAll(): void",
+     "ext": false,
+     "en": "Deletes all custom properties in this collection."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of custom properties in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(key: string): PowerPoint.CustomProperty",
+     "ext": false,
+     "en": "Gets a `CustomProperty` by its key."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.CustomProperty",
+     "ext": false,
+     "en": "Gets a `CustomProperty` by its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(key: string): PowerPoint.CustomProperty",
+     "ext": false,
+     "en": "Gets a `CustomProperty` by its key."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.CustomProperty[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "DocumentProperties",
+   "ext": false,
+   "members": [
+    {
+     "name": "author",
+     "kind": "property",
+     "signature": "author",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "category",
+     "kind": "property",
+     "signature": "category",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "comments",
+     "kind": "property",
+     "signature": "comments",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "company",
+     "kind": "property",
+     "signature": "company",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "creationDate",
+     "kind": "property",
+     "signature": "readonly creationDate: Date",
+     "ext": false,
+     "en": "The creation date of the presentation."
+    },
+    {
+     "name": "customProperties",
+     "kind": "method",
+     "signature": "readonly customProperties: PowerPoint.CustomPropertyCollection",
+     "ext": false,
+     "en": "The collection of custom properties of the presentation."
+    },
+    {
+     "name": "keywords",
+     "kind": "property",
+     "signature": "keywords",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "lastAuthor",
+     "kind": "property",
+     "signature": "readonly lastAuthor: string",
+     "ext": false,
+     "en": "The last author of the presentation."
+    },
+    {
+     "name": "manager",
+     "kind": "property",
+     "signature": "manager",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "revisionNumber",
+     "kind": "property",
+     "signature": "revisionNumber",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "subject",
+     "kind": "property",
+     "signature": "subject",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "title",
+     "kind": "property",
+     "signature": "title",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "PageSetup",
+   "ext": false,
+   "members": [
+    {
+     "name": "slideHeight",
+     "kind": "property",
+     "signature": "slideHeight",
+     "ext": false,
+     "en": ""
+    },
+    {
+     "name": "slideWidth",
+     "kind": "property",
+     "signature": "slideWidth",
+     "ext": false,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "SensitivityLabelDetailsCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of `PowerPoint.SensitivityLabelDetails` objects in this collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(id: string): PowerPoint.SensitivityLabelDetails",
+     "ext": false,
+     "en": "Gets the specified `SensitivityLabelDetails` object in this collection."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.SensitivityLabelDetails",
+     "ext": false,
+     "en": "Gets the `SensitivityLabelDetails` object at the specified index in this collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.SensitivityLabelDetails",
+     "ext": false,
+     "en": "Gets the specified `SensitivityLabelDetails` object in this collection."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.SensitivityLabelDetails[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "SensitivityLabelDetails",
+   "ext": false,
+   "members": [
+    {
+     "name": "abacAttributeValues",
+     "kind": "property",
+     "signature": "readonly abacAttributeValues: PowerPoint.SensitivityLabelAbacAttributeValue[]",
+     "ext": false,
+     "en": "Gets the attribute-based access control (ABAC) attribute values currently applied to this sensitivity label."
+    },
+    {
+     "name": "children",
+     "kind": "method",
+     "signature": "readonly children: PowerPoint.SensitivityLabelDetailsCollection",
+     "ext": false,
+     "en": "Gets the sublabels of the sensitivity label."
+    },
+    {
+     "name": "color",
+     "kind": "property",
+     "signature": "readonly color: string",
+     "ext": false,
+     "en": "Gets the color of the sensitivity label."
+    },
+    {
+     "name": "id",
+     "kind": "property",
+     "signature": "readonly id: string",
+     "ext": false,
+     "en": "Gets the unique ID of the sensitivity label."
+    },
+    {
+     "name": "isAbacAttributesRequired",
+     "kind": "property",
+     "signature": "readonly isAbacAttributesRequired: boolean",
+     "ext": false,
+     "en": "Gets whether ABAC attribute selections are required to apply this label."
+    },
+    {
+     "name": "isAbacEnabled",
+     "kind": "property",
+     "signature": "readonly isAbacEnabled: boolean",
+     "ext": false,
+     "en": "Gets whether this label is attribute-based access control (ABAC) enabled."
+    },
+    {
+     "name": "isEnabled",
+     "kind": "property",
+     "signature": "readonly isEnabled: boolean",
+     "ext": false,
+     "en": "Gets a value indicating whether the label is enabled."
+    },
+    {
+     "name": "name",
+     "kind": "property",
+     "signature": "readonly name: string",
+     "ext": false,
+     "en": "Gets the name of the sensitivity label."
+    },
+    {
+     "name": "order",
+     "kind": "property",
+     "signature": "readonly order: number",
+     "ext": false,
+     "en": "Gets the priority of the sensitivity label, with 0 as lowest priority."
+    },
+    {
+     "name": "protectionType",
+     "kind": "property",
+     "signature": "readonly protectionType: PowerPoint.SensitivityLabelProtectionType | \"NoProtection\" | \"AdminDefined\" | \"UserDefined\"",
+     "ext": false,
+     "en": "Gets a value indicating the protection type provided by this label."
+    },
+    {
+     "name": "siteId",
+     "kind": "property",
+     "signature": "readonly siteId: string",
+     "ext": false,
+     "en": "Gets the unique ID of the tenant which the sensitivity label is belonged."
+    },
+    {
+     "name": "tooltip",
+     "kind": "property",
+     "signature": "readonly tooltip: string",
+     "ext": false,
+     "en": "Gets the description of the sensitivity label."
+    }
+   ]
+  },
+  {
+   "name": "SensitivityLabel",
+   "ext": false,
+   "members": [
+    {
+     "name": "getCurrentOrNullObject",
+     "kind": "method",
+     "signature": "getCurrentOrNullObject(): PowerPoint.SensitivityLabelDetails",
+     "ext": false,
+     "en": "Gets the current label information that exists on the presentation for the user."
+    },
+    {
+     "name": "tryToUpdate",
+     "kind": "method",
+     "signature": "tryToUpdate(labelId: string, options?: PowerPoint.SensitivityLabelTryUpdateOptions): OfficeExtension.ClientResult<PowerPoint.SensitivityLabelUpdateResult>",
+     "ext": false,
+     "en": "Tries to update to the provided sensitivity label on the presentation for the user."
+    }
+   ]
+  },
+  {
+   "name": "SlideCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "add",
+     "kind": "method",
+     "signature": "add(options?: PowerPoint.AddSlideOptions): void",
+     "ext": false,
+     "en": "Adds a new slide to the collection."
+    },
+    {
+     "name": "exportAsBase64Presentation",
+     "kind": "method",
+     "signature": "exportAsBase64Presentation(values: Array<string | Slide>): OfficeExtension.ClientResult<string>",
+     "ext": false,
+     "en": "Exports one or more slides found in this collection to their own presentation file, returned as Base64-encoded data."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of slides in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(key: string): PowerPoint.Slide",
+     "ext": false,
+     "en": "Gets a slide using its unique ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.Slide",
+     "ext": false,
+     "en": "Gets a slide using its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.Slide",
+     "ext": false,
+     "en": "Gets a slide using its unique ID."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.Slide[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "SlideScopedCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "exportAsBase64Presentation",
+     "kind": "method",
+     "signature": "exportAsBase64Presentation(): OfficeExtension.ClientResult<string>",
+     "ext": false,
+     "en": "Exports all slides in this collection to their own presentation file, returned as Base64-encoded data."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of slides in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(key: string): PowerPoint.Slide",
+     "ext": false,
+     "en": "Gets a slide using its unique ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.Slide",
+     "ext": false,
+     "en": "Gets a slide using its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.Slide",
+     "ext": false,
+     "en": "Gets a slide using its unique ID."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.Slide[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "SlideMasterCollection",
+   "ext": false,
+   "members": [
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": false,
+     "en": "Gets the number of Slide Masters in the collection."
+    },
+    {
+     "name": "getItem",
+     "kind": "method",
+     "signature": "getItem(key: string): PowerPoint.SlideMaster",
+     "ext": false,
+     "en": "Gets a Slide Master using its unique ID."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.SlideMaster",
+     "ext": false,
+     "en": "Gets a Slide Master using its zero-based index in the collection."
+    },
+    {
+     "name": "getItemOrNullObject",
+     "kind": "method",
+     "signature": "getItemOrNullObject(id: string): PowerPoint.SlideMaster",
+     "ext": false,
+     "en": "Gets a Slide Master using its unique ID."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.SlideMaster[]",
+     "ext": false,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "AnimationCollection",
+   "ext": true,
+   "members": [
+    {
+     "name": "add",
+     "kind": "method",
+     "signature": "add(shape: PowerPoint.Shape, options: PowerPoint.Ext.AnimationAddOptions): PowerPoint.Ext.Animation",
+     "ext": true,
+     "en": "Adds an animation at the end of the sequence."
+    },
+    {
+     "name": "getCount",
+     "kind": "method",
+     "signature": "getCount(): OfficeExtension.ClientResult<number>",
+     "ext": true,
+     "en": "Gets the number of animations."
+    },
+    {
+     "name": "getItemAt",
+     "kind": "method",
+     "signature": "getItemAt(index: number): PowerPoint.Ext.Animation",
+     "ext": true,
+     "en": "Gets the animation at a position in the sequence (zero-based)."
+    },
+    {
+     "name": "items",
+     "kind": "method",
+     "signature": "readonly items: PowerPoint.Ext.Animation[]",
+     "ext": true,
+     "en": "Gets the loaded child items in this collection."
+    }
+   ]
+  },
+  {
+   "name": "Animation",
+   "ext": true,
+   "members": [
+    {
+     "name": "delay",
+     "kind": "property",
+     "signature": "delay",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "delete",
+     "kind": "method",
+     "signature": "delete(): void",
+     "ext": true,
+     "en": "Deletes the animation."
+    },
+    {
+     "name": "direction",
+     "kind": "property",
+     "signature": "readonly direction: PowerPoint.Ext.AnimationDirection | \"None\" | \"Up\" | \"Right\" | \"Down\" | \"Left\" | \"UpLeft\" | \"UpRight\" | \"DownRight\" | \"DownLeft\" | \"Horizontal\" | \"Vertical\" | \"In\" | \"Out\" | \"Clockwise\" | \"Counterclockwise\" | \"HorizontalIn\" | \"HorizontalOut\" | \"VerticalIn\" | \"VerticalOut\" | \"Slightly\" | \"Center\" | \"InSlightly\" | \"InCenter\" | \"InBottom\" | \"OutSlightly\" | \"OutCenter\" | \"OutBottom\"",
+     "ext": true,
+     "en": "The direction (`None` for effects without one)."
+    },
+    {
+     "name": "duration",
+     "kind": "property",
+     "signature": "duration",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "effect",
+     "kind": "property",
+     "signature": "readonly effect: PowerPoint.Ext.AnimationEffect | \"Appear\" | \"Fly\" | \"Blinds\" | \"Box\" | \"Checkerboard\" | \"Circle\" | \"Crawl\" | \"Diamond\" | \"Dissolve\" | \"Fade\" | \"FlashOnce\" | \"Peek\" | \"Plus\" | \"RandomBars\" | \"Spiral\" | \"Split\" | \"Stretch\" | \"Strips\" | \"Swivel\" | \"Wedge\" | \"Wheel\" | \"Wipe\" | \"Zoom\" | \"RandomEffects\" | \"Boomerang\" | \"Bounce\" | \"ColorReveal\" | \"Credits\" | \"EaseIn\" | \"Float\" | \"GrowAndTurn\" | \"LightSpeed\" | \"Pinwheel\" | \"RiseUp\" | \"Swish\" | \"ThinLine\" | \"Unfold\" | \"Whip\" | \"Ascend\" | \"CenterRevolve\" | \"FadedSwivel\" | \"Descend\" | \"Sling\" | \"Spinner\" | \"Stretchy\" | \"Zip\" | \"ArcUp\" | \"FadedZoom\" | \"Glide\" | \"Expand\" | \"Flip\" | \"Shimmer\" | \"Fold\" | \"ChangeFillColor\" | \"ChangeFont\" | \"ChangeFontColor\" | \"ChangeFontSize\" | \"ChangeFontStyle\" | \"GrowShrink\" | \"ChangeLineColor\" | \"Spin\" | \"Transparency\" | \"BoldFlash\" | \"Blast\" | \"BoldReveal\" | \"BrushOnColor\" | \"BrushOnUnderline\" | \"ColorBlend\" | \"ColorWave\" | \"ComplementaryColor\" | \"ComplementaryColor2\" | \"ContrastingColor\" | \"Darken\" | \"Desaturate\" | \"FlashBulb\" | \"Flicker\" | \"GrowWithColor\" | \"Lighten\" | \"StyleEmphasis\" | \"Teeter\" | \"VerticalGrow\" | \"Wave\" | \"PathCircle\" | \"PathRightTriangle\" | \"PathDiamond\" | \"PathHexagon\" | \"Path5PointStar\" | \"PathCrescentMoon\" | \"PathSquare\" | \"PathTrapezoid\" | \"PathHeart\" | \"PathOctagon\" | \"Path6PointStar\" | \"PathFootball\" | \"PathEqualTriangle\" | \"PathParallelogram\" | \"PathPentagon\" | \"Path4PointStar\" | \"Path8PointStar\" | \"PathTeardrop\" | \"PathPointyStar\" | \"PathCurvedSquare\" | \"PathCurvedX\" | \"PathVerticalFigure8\" | \"PathCurvyStar\" | \"PathLoopdeLoop\" | \"PathBuzzsaw\" | \"PathHorizontalFigure8\" | \"PathPeanut\" | \"PathFigure8Four\" | \"PathNeutron\" | \"PathSwoosh\" | \"PathBean\" | \"PathPlus\" | \"PathInvertedTriangle\" | \"PathInvertedSquare\" | \"PathLeft\" | \"PathTurnRight\" | \"PathArcDown\" | \"PathZigzag\" | \"PathSCurve2\" | \"PathSineWave\" | \"PathBounceLeft\" | \"PathDown\" | \"PathTurnUp\" | \"PathArcUp\" | \"PathHeartbeat\" | \"PathSpiralRight\" | \"PathWave\" | \"PathCurvyLeft\" | \"PathDiagonalDownRight\" | \"PathTurnDown\" | \"PathArcLeft\" | \"PathFunnel\" | \"PathSpring\" | \"PathBounceRight\" | \"PathSpiralLeft\" | \"PathDiagonalUpRight\" | \"PathTurnUpRight\" | \"PathArcRight\" | \"PathSCurve1\" | \"PathDecayingWave\" | \"PathCurvyRight\" | \"PathStairsDown\" | \"PathUp\" | \"PathRight\" | \"Unsupported\"",
+     "ext": true,
+     "en": "The effect."
+    },
+    {
+     "name": "shape",
+     "kind": "method",
+     "signature": "readonly shape: PowerPoint.Shape",
+     "ext": true,
+     "en": "The animated shape."
+    },
+    {
+     "name": "trigger",
+     "kind": "property",
+     "signature": "trigger",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "type",
+     "kind": "property",
+     "signature": "readonly type: PowerPoint.Ext.AnimationType | \"Entrance\" | \"Exit\" | \"Emphasis\" | \"MotionPath\" | \"Other\"",
+     "ext": true,
+     "en": "Whether it is an entrance, exit or emphasis effect or a motion path."
+    }
+   ]
+  },
+  {
+   "name": "PresentationExt",
+   "ext": true,
+   "members": [
+    {
+     "name": "inspect",
+     "kind": "method",
+     "signature": "inspect(options?: PowerPoint.Ext.InspectOptions): OfficeExtension.ClientResult<PowerPoint.Ext.InspectReport>",
+     "ext": true,
+     "en": "Checks every slide for layout problems (text overflowing its box, shapes off the slide, text overlapping or covered by other shapes, empty placeholders, missing fonts, text that is hard to read against its background or too small, shapes that are almost but not exactly aligned) based on how kit lays out and renders the slides."
+    }
+   ]
+  },
+  {
+   "name": "SlideExt",
+   "ext": true,
+   "members": [
+    {
+     "name": "animations",
+     "kind": "method",
+     "signature": "readonly animations: PowerPoint.Ext.AnimationCollection",
+     "ext": true,
+     "en": "The animations of the slide: the main sequence that plays as you click through the slide show."
+    },
+    {
+     "name": "inspect",
+     "kind": "method",
+     "signature": "inspect(options?: PowerPoint.Ext.InspectOptions): OfficeExtension.ClientResult<PowerPoint.Ext.InspectReport>",
+     "ext": true,
+     "en": "Checks this slide for layout problems."
+    },
+    {
+     "name": "notes",
+     "kind": "method",
+     "signature": "readonly notes: PowerPoint.TextFrame",
+     "ext": true,
+     "en": "The speaker notes of the slide: the text frame of the notes page's body placeholder (not part of Office.js)."
+    },
+    {
+     "name": "transition",
+     "kind": "method",
+     "signature": "readonly transition: PowerPoint.Ext.SlideTransition",
+     "ext": true,
+     "en": "The transition played when the slide appears in a slide show."
+    }
+   ]
+  },
+  {
+   "name": "ShapeExt",
+   "ext": true,
+   "members": [
+    {
+     "name": "flipHorizontal",
+     "kind": "property",
+     "signature": "flipHorizontal",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "flipVertical",
+     "kind": "property",
+     "signature": "flipVertical",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "getXml",
+     "kind": "method",
+     "signature": "getXml(): OfficeExtension.ClientResult<string>",
+     "ext": true,
+     "en": "Returns the shape's XML element (`p:sp`, `p:pic`, `p:cxnSp`, `p:grpSp` or `p:graphicFrame`) with the namespace declarations it uses."
+    },
+    {
+     "name": "setXml",
+     "kind": "method",
+     "signature": "setXml(xml: string): void",
+     "ext": true,
+     "en": "Replaces the shape with the given XML element, for formatting that has no API."
+    },
+    {
+     "name": "shadow",
+     "kind": "method",
+     "signature": "readonly shadow: PowerPoint.Ext.ShapeShadow",
+     "ext": true,
+     "en": "The outer shadow of the shape."
+    }
+   ]
+  },
+  {
+   "name": "ShapeShadow",
+   "ext": true,
+   "members": [
+    {
+     "name": "angle",
+     "kind": "property",
+     "signature": "angle",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "blur",
+     "kind": "property",
+     "signature": "blur",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "color",
+     "kind": "property",
+     "signature": "color",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "distance",
+     "kind": "property",
+     "signature": "distance",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "transparency",
+     "kind": "property",
+     "signature": "transparency",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "visible",
+     "kind": "property",
+     "signature": "visible",
+     "ext": true,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "ShapeFillExt",
+   "ext": true,
+   "members": [
+    {
+     "name": "gradient",
+     "kind": "property",
+     "signature": "readonly gradient: PowerPoint.Ext.GradientFill | null",
+     "ext": true,
+     "en": "The gradient fill, or `null` when the fill is not a gradient (see `fill.type`)."
+    },
+    {
+     "name": "setGradient",
+     "kind": "method",
+     "signature": "setGradient(options: PowerPoint.Ext.GradientFill): void",
+     "ext": true,
+     "en": "Fills the shape with a gradient."
+    }
+   ]
+  },
+  {
+   "name": "ShapeLineFormatExt",
+   "ext": true,
+   "members": [
+    {
+     "name": "beginArrowheadLength",
+     "kind": "property",
+     "signature": "beginArrowheadLength",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "beginArrowheadStyle",
+     "kind": "property",
+     "signature": "beginArrowheadStyle",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "beginArrowheadWidth",
+     "kind": "property",
+     "signature": "beginArrowheadWidth",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "capStyle",
+     "kind": "property",
+     "signature": "capStyle",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "endArrowheadLength",
+     "kind": "property",
+     "signature": "endArrowheadLength",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "endArrowheadStyle",
+     "kind": "property",
+     "signature": "endArrowheadStyle",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "endArrowheadWidth",
+     "kind": "property",
+     "signature": "endArrowheadWidth",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "joinStyle",
+     "kind": "property",
+     "signature": "joinStyle",
+     "ext": true,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "ShapeCollectionExt",
+   "ext": true,
+   "members": [
+    {
+     "name": "addChart",
+     "kind": "method",
+     "signature": "addChart(type: PowerPoint.Ext.ChartType | \"ColumnClustered\" | \"ColumnStacked\" | \"BarClustered\" | \"Line\" | \"LineMarkers\" | \"Pie\" | \"Doughnut\" | \"Area\" | \"Scatter\", data: PowerPoint.Ext.ChartData, options?: PowerPoint.Ext.AddChartOptions): PowerPoint.Shape",
+     "ext": true,
+     "en": "Adds a chart with an embedded workbook holding the data, formatted like a chart inserted in PowerPoint."
+    },
+    {
+     "name": "addPicture",
+     "kind": "method",
+     "signature": "addPicture(base64File: string, options?: PowerPoint.Ext.AddCroppedPictureOptions): PowerPoint.Shape",
+     "ext": true,
+     "en": "Adds a picture, optionally cropped."
+    }
+   ]
+  },
+  {
+   "name": "ParagraphFormatExt",
+   "ext": true,
+   "members": [
+    {
+     "name": "firstLineIndent",
+     "kind": "property",
+     "signature": "firstLineIndent",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "leftIndent",
+     "kind": "property",
+     "signature": "leftIndent",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "lineSpacing",
+     "kind": "property",
+     "signature": "lineSpacing",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "lineSpacingPoints",
+     "kind": "property",
+     "signature": "lineSpacingPoints",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "spaceAfter",
+     "kind": "property",
+     "signature": "spaceAfter",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "spaceBefore",
+     "kind": "property",
+     "signature": "spaceBefore",
+     "ext": true,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "TextFrameExt",
+   "ext": true,
+   "members": [
+    {
+     "name": "columnCount",
+     "kind": "property",
+     "signature": "columnCount",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "columnSpacing",
+     "kind": "property",
+     "signature": "columnSpacing",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "fontScale",
+     "kind": "property",
+     "signature": "fontScale",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "lineSpacingReduction",
+     "kind": "property",
+     "signature": "lineSpacingReduction",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "textDirection",
+     "kind": "property",
+     "signature": "textDirection",
+     "ext": true,
+     "en": ""
+    }
+   ]
+  },
+  {
+   "name": "SlideTransition",
+   "ext": true,
+   "members": [
+    {
+     "name": "advanceAfter",
+     "kind": "property",
+     "signature": "advanceAfter",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "advanceOnClick",
+     "kind": "property",
+     "signature": "advanceOnClick",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "duration",
+     "kind": "property",
+     "signature": "duration",
+     "ext": true,
+     "en": ""
+    },
+    {
+     "name": "effect",
+     "kind": "property",
+     "signature": "effect",
+     "ext": true,
+     "en": ""
+    }
+   ]
+  }
+ ]
+}

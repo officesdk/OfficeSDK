@@ -1,16 +1,16 @@
 # Edit documents with the JS API (AI editing)
 
-To let AI or app code change the document the user **is editing**, call the editor JS API. The change shows up in the editor at once and travels the same path as a manual edit: the editor emits a `change` event, the host app (the host below) forwards it to the runtime, and the runtime merges and saves it. Presentation can also undo through the editor's own history to take an AI edit back as a whole.
+To let AI or app code change the document the user **is editing**, call the editor JS API. The change shows up in the editor at once and travels the same path as a manual edit: the editor emits a `change` event, the host app (the host below) forwards it to the runtime, and the runtime merges and saves it. Slide can also undo through the editor's own history to take an AI edit back as a whole.
 
 Processing files in the background without an editor is a kit capability that will be released separately later; see [kit document engine](./kit.md).
 
 <SequenceDiagram flow="ai" lang="en" />
 
 1. AI or app code hands a change request to the host.
-2. The host calls the editor JS API in the page: `PowerPoint.run` for Presentation, range writes for Sheet, `Word.run` for Writer.
+2. The host calls the editor JS API in the page: `PowerPoint.run` for Slide, range writes for Sheet, `Word.run` for Writer.
 3. The change takes effect in the editor at once and the user sees it.
-4. The editor emits `change` events and the host forwards them to the runtime in order (as for manual edits; see [Open, edit and save (Chinese)](../../guide/open-edit-save.md)).
-5. To roll back, Presentation undoes through the editing history; the undo reaches the runtime through `change` events too.
+4. The editor emits `change` events and the host forwards them to the runtime in order (as for manual edits; see [Open, edit and save](./open-edit-save.md)).
+5. To roll back, Slide undoes through the editing history; the undo reaches the runtime through `change` events too.
 6. When the user or the host decides to save, the host sends `save` and the runtime writes the file.
 
 ## Before you start
@@ -24,17 +24,19 @@ Processing files in the background without an editor is a kit capability that wi
 
 | Editor | Entry | What it does |
 | --- | --- | --- |
-| Presentation | `editor.api.presentation.getJsApi()` | Office.js-style `PowerPoint.run`: read and change slides, shapes and text |
-| Presentation | `editor.api.presentation.editorInternals()` | Editing history: state, `undo()`, `redo()`, `commit` / `state-change` events |
-| Presentation | `editor.api.presentation.exportSnapshot()` | Returns a JSON snapshot (string) of the page's current presentation |
+| Slide | `editor.api.presentation.getJsApi()` | Office.js-style `PowerPoint.run`: read and change slides, shapes and text |
+| Slide | `editor.api.presentation.editorInternals()` | Editing history: state, `undo()`, `redo()`, `commit` / `state-change` events |
+| Slide | `editor.api.presentation.exportSnapshot()` | Returns a JSON snapshot (string) of the page's current presentation |
 | Sheet | `editor.api.sheet` | Read and write workbooks, worksheets, ranges and cells; insert charts |
 | Writer | `editor.api.writer.Word` | Office.js-style `Word.run`: read and change the body |
 | Writer | `editor.api.writer.bookmarks.list({ limit })`, `exportSnapshot()`, `getProfileIdentity()`, `isDisposed()` | List bookmarks, return a JSON snapshot (string) of the current document, the editor identity, whether the editor handle stopped working (after the page is destroyed, touching the API object throws `disposed`) |
 | PDF | `editor.api.pdf.exportSnapshot()` | Read the page's current PDF bytes; there is no write API |
 
-Full types are in the API reference: <a href="../../api/types#offlinepresentationapi">OfflinePresentationApi</a>, <a href="../../api/types#offlinepresentationeditorinternals">OfflinePresentationEditorInternals</a>, <a href="../../api/types#offlinesheetapi">OfflineSheetApi</a>, <a href="../../api/types#offlinesheetworksheet">OfflineSheetWorksheet</a>, <a href="../../api/types#offlinesheetrange">OfflineSheetRange</a>, <a href="../../api/types#offlinewriterapi">OfflineWriterApi</a>, <a href="../../api/types#offlinepdfapi">OfflinePdfApi</a>.
+The members, support status and examples of each object are in the [JS API reference](../reference/jsapi/index.md) ([Writer](../reference/jsapi/writer.md), [Slide](../reference/jsapi/presentation.md), [Sheet](../reference/jsapi/sheet.md)); error codes and integration rules are in [Error codes and host integration](../reference/jsapi/errors-host.md).
 
-## Presentation
+Full types are in the API reference: <a href="../api/types#offlinepresentationapi">OfflinePresentationApi</a>, <a href="../api/types#offlinepresentationeditorinternals">OfflinePresentationEditorInternals</a>, <a href="../api/types#offlinesheetapi">OfflineSheetApi</a>, <a href="../api/types#offlinesheetworksheet">OfflineSheetWorksheet</a>, <a href="../api/types#offlinesheetrange">OfflineSheetRange</a>, <a href="../api/types#offlinewriterapi">OfflineWriterApi</a>, <a href="../api/types#offlinepdfapi">OfflinePdfApi</a>.
+
+## Slide {#presentation}
 
 ### Read first, then change
 
@@ -190,7 +192,7 @@ if (editor.suite === "sheet") {
   console.log(chart?.chartId, chart?.chartType);
 
   // Add a worksheet.
-  editor.api.sheet.workbook.addWorksheet("Summary");
+  await editor.api.sheet.workbook.addWorksheet("Summary");
 }
 ```
 
@@ -207,7 +209,7 @@ if (editor.suite === "sheet") {
 
 ### Creation option `ui.versionSwitch`
 
-The Sheet toolbar has an entry for switching to the previous interface. Offline pages have no account-level interface preference to switch, so the entry is **hidden by default**; pass `{ disabled: false }` to show it (type: <a href="../../api/types#offlinesheetuioptions">OfflineSheetUiOptions</a>):
+The Sheet toolbar has an entry for switching to the previous interface. Offline pages have no account-level interface preference to switch, so the entry is **hidden by default**; pass `{ disabled: false }` to show it (type: <a href="../api/types#offlinesheetuioptions">OfflineSheetUiOptions</a>):
 
 ```ts
 import { createOfflineEditor } from "@officesdk/officesdk-core-editor";
@@ -231,7 +233,7 @@ const sheetEditor = await createOfflineEditor({
 | `versionSwitch.disabled` | Omitted or `true`: the entry is hidden; `false`: it is shown |
 | `versionSwitch.feedbackUrl` | Feedback link inside the entry; `http:` / `https:` only; no link when omitted |
 
-`ui` accepts these two fields only, in read-only and edit mode. Other fields, or `ui` on another editor, make creation fail (`invalid-request`). Sheet currently supports the `zh-CN` interface language only.
+`ui` accepts these two fields only, in read-only and edit mode. Other fields, or `ui` on another editor, make creation fail (`invalid-request`). For the Sheet interface languages see `language` in [Sheet](../editors/sheet.md).
 
 ## Writer
 
@@ -266,7 +268,7 @@ if (editor.suite === "document") {
 }
 ```
 
-For the full `Word` types, import `WriterJsApi` from the sub-entry `@officesdk/officesdk-core-editor/writer-types` (requires `@types/react`); see [Writer (Chinese)](../../editors/writer.md).
+For the full `Word` types, import `WriterJsApi` from the sub-entry `@officesdk/officesdk-core-editor/writer-types` (requires `@types/react`); see [Writer](../editors/writer.md#in-page-api-api-writer).
 
 ## PDF
 
@@ -283,7 +285,7 @@ if (editor.suite === "pdf") {
 
 | Editor | In read-only mode |
 | --- | --- |
-| Presentation | `getJsApi()` works for reading; `undo()` and `redo()` of `editorInternals()` throw `unsupported` |
+| Slide | `getJsApi()` works for reading; `undo()` and `redo()` of `editorInternals()` throw `unsupported` |
 | Sheet | Reads, `select()` and `getBounding()` work; write members throw `unsupported` |
 | Writer | `Word.run` works for reading |
 | PDF | `exportSnapshot()` works |
@@ -298,7 +300,7 @@ Errors thrown by the editor's page APIs carry a `code`. Branch on it, not on the
 | --- | --- |
 | `invalid-state` | The page is not ready yet (`start()` has not finished), is preparing, or has failed after a change delivery fault (every later access to `editor.api` and its objects fails this way) |
 | `disposed` | The page has been destroyed and the API object no longer works |
-| `unsupported` | A Sheet write or a Presentation undo or redo on a read-only page, or a capability this editor does not have |
+| `unsupported` | A Sheet write or a Slide undo or redo on a read-only page, or a capability this editor does not have |
 | `invalid-request` | Invalid arguments, for example an unknown field in `ui` |
 | `transfer-fault` | A change was produced before the `change` listener was registered (see [Before you start](#before-you-start)), or delivering an earlier change failed (for example the `change` listener threw and the page emitted `transferFault`), so later `start()`, `prepare()` and save or export intents are refused |
 
@@ -321,7 +323,7 @@ Errors inside a `PowerPoint.run` or `Word.run` batch follow the Office.js conven
 
 ## Version differences
 
-- Presentation `getJsApi()` and `editorInternals()`, the Sheet range read and write members (`getRange`, `getUsedRange`, `address`, `select`, `getBounding`, `setValue`, `setData`, `setCellFormula`, rows, columns, charts and so on) and `ui.versionSwitch` are available from 0.3.0-rc.1. Writer `Word` and PDF `exportSnapshot()` were available earlier.
+- Slide `getJsApi()` and `editorInternals()`, the Sheet range read and write members (`getRange`, `getUsedRange`, `address`, `select`, `getBounding`, `setValue`, `setData`, `setCellFormula`, rows, columns, charts and so on) and `ui.versionSwitch` are available from 0.3.0-rc.1. Writer `Word` and PDF `exportSnapshot()` were available earlier.
 - Hiding the version switch entry when `ui.versionSwitch` is omitted applies from 0.3.0-rc.3; in 0.3.0-rc.1 and 0.3.0-rc.2 the entry is shown when it is omitted.
 - Query the versions of the editors bundled in the page package at run time:
 
@@ -334,6 +336,7 @@ console.log(release.version, release.editors.presentation?.version, release.edit
 
 ## Related pages
 
-- [Open, edit and save (Chinese)](../../guide/open-edit-save.md): `change` events and saving
-- [Editor options (Chinese)](../../editors/index.md): creation options
-- <a href="../../api/">API reference</a>: every export and type
+- [JS API reference](../reference/jsapi/index.md): objects, members and support status by module
+- [Open, edit and save](./open-edit-save.md): `change` events and saving
+- [Editor options](../editors/index.md): creation options
+- <a href="../api/">API reference</a>: every export and type

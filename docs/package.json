@@ -2,11 +2,12 @@
   "name": "officesdk-core-docs",
   "private": true,
   "type": "module",
-  "description": "Office SDK documentation site.",
+  "description": "OfficeSDK documentation site.",
   "scripts": {
-    "dev": "node scripts/gen-api.mjs && vitepress dev",
+    "dev": "node scripts/gen-api.mjs && node scripts/gen-jsapi.mjs && vitepress dev",
     "gen:api": "node scripts/gen-api.mjs",
-    "build": "node scripts/gen-api.mjs && node scripts/check-examples.mjs && vitepress build",
+    "gen:jsapi": "node scripts/gen-jsapi.mjs",
+    "build": "node scripts/gen-api.mjs && node scripts/gen-jsapi.mjs && node scripts/check-examples.mjs && vitepress build",
     "preview": "vitepress preview",
     "test": "node --test scripts/*.test.mjs"
   },

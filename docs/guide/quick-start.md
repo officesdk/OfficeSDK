@@ -1,6 +1,6 @@
 # 快速开始
 
-Office SDK 由三部分组成，版本号相同，须配套使用（整体说明见[产品概览](./overview.md)）：
+OfficeSDK 由三部分组成，版本号相同，须配套使用（整体说明见[产品概览](./overview.md)）：
 
 | 组成 | 形式 | 运行位置 | 负责 |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ const editor = await createOfflineEditor({
   resources: {
     baseUrl,
     catalog,
-    // Writer、Presentation、PDF 共用的运行库，按此顺序加载
+    // Writer、Slide、PDF 共用的运行库，按此顺序加载
     runtimeScripts: ["shared/react.js", "shared/react-dom.js", "shared/react-aliases.js"],
   },
   fontProvider,                 // Host 提供的系统字体目录与字体读取接口

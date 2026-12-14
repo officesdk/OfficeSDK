@@ -75,6 +75,24 @@ export declare function createOfflineEditor(options: OfflineEditorOptions): Prom
 
 export declare function createPageMount(input: unknown): PageMount;
 
+export declare const EDITOR_CAPABILITIES: {
+    readonly fileMetadata: true;
+    readonly writerClipboard: true;
+    readonly writerClipboardLocalImage: true;
+    readonly writerAssetCopy: true;
+    readonly writerImageFormats: true;
+    readonly writerClipboardStaging: true;
+    readonly writerViewPreferences: true;
+    /** Writer 接受 `memberDirectory`（限制编辑「指定成员」的成员目录）；宿主据此判断能否传入。 */
+    readonly writerMemberDirectory: true;
+    /** Writer 接受 `fileCreator`（文档记录的创建者，限制编辑入口只对创建者可用）；宿主据此判断能否传入。 */
+    readonly writerFileCreator: true;
+    readonly undoRedo: true;
+    readonly hostUndoRedo: true;
+    /** Presentation 编辑接受 `user`（批注作者），传了才开放「审阅 > 批注」；宿主据此判断能否传入。 */
+    readonly presentationComment: true;
+};
+
 export declare const EDITOR_PACKAGE_STATUS: {
     readonly role: "webview-integration";
     readonly sdk: "writer-sheet-presentation-edit";
@@ -185,6 +203,12 @@ declare interface EditorFontsOptions {
         onComplete?: () => void;
         onError?: (error: Error) => void;
     }) => void;
+}
+
+/** 撤销、重做当前是否可用（已叠加页面把关）。 */
+export declare interface EditorUndoRedoState {
+    readonly canUndo: boolean;
+    readonly canRedo: boolean;
 }
 
 export declare function exportChart(): never;
@@ -353,16 +377,80 @@ declare interface GetFontCatalogOptions {
 /** 返回本页面包的 release core（深度冻结；与包内 `dist/release.json` 同内容）。 */
 export declare function getReleaseInfo(): Readonly<ReleaseCore>;
 
+/**
+ * 查询 Writer 图片格式：生效集合、Writer 可插入、Kit 能写进 docx，以及未开放的格式缺在哪层。
+ * 产品写 `imageFormats` 配置前可先调用；传入配置时按同一规则校验并给出生效结果。
+ */
+export declare function getSupportedImageFormats(options: {
+    suite: "document";
+    resources: OfflineEditorResources;
+    imageFormats?: OfflineWriterImageFormatsOption;
+}): Promise<OfflineWriterImageFormatsReport>;
+
 /** 只交给 Host；返回不代表 Kit 已接纳或保存变化。 */
 export declare interface HostBridge {
     forwardChangeset(changeset: OutboundChangeset): void;
 }
 
+/**
+ * Kit 能正确写进 docx 并读回的图片格式，值为写入 Kit 媒体时用的文件后缀。
+ * 依据：docx 由转换库 word2mow 写出（kit-runtime 只按 image/<名> 存字节），图片部件的内容类型由 poi-docx
+ * 按后缀决定，只认 emf wmf pict jpeg png gif svg tiff eps bmp wdp wpg；读回时 word2mow 同一张表之外的内容类型
+ * 直接报错。2026-11-27 demo 实测：webp 保存报 convert-failed；后缀写成 jpg、tif 时保存同样 convert-failed，
+ * 写成 jpeg、tiff 正常，所以后缀必须用这里的规范值，不能沿用文件名。
+ * 离线环境下 Writer 支持、但 Kit 端到端做不对的格式不列在这里，原因见 `KIT_IMAGE_FORMAT_LIMITS`。
+ */
+export declare const KIT_DOCX_IMAGE_FORMATS: Readonly<Record<string, string>>;
+
+/**
+ * Writer 能插入、但离线 Kit 做不到的格式及原因（2026-11-27 实测）。修好一项就移到 `KIT_DOCX_IMAGE_FORMATS`。
+ * 未列出的格式按「Kit 不能把该格式写进 docx」报告。
+ */
+export declare const KIT_IMAGE_FORMAT_LIMITS: Readonly<Record<string, string>>;
+
 declare type MaybePromise<T> = T | Promise<T>;
+
+/** 套件交给附件回调的附件信息；`name` 是文档中的原始文件名，可能缺失。 */
+export declare interface OfflineAttachmentInfo {
+    name?: string;
+}
 
 export declare interface OfflineAttachmentPicker {
     open(options: OfflineFilePickerOptions): Promise<OfflinePickedFile[]>;
 }
+
+export declare interface OfflineClipboardContent {
+    text?: string;
+    html?: string;
+    rtf?: string;
+    /** Host bitmap bytes (screenshots, "Copy Image"): an image/png representation, not a file. */
+    png?: Uint8Array;
+    files?: readonly OfflineClipboardFile[];
+}
+
+export declare interface OfflineClipboardFile {
+    name: string;
+    type: string;
+    data?: Uint8Array;
+}
+
+/** 一次粘贴里一个资源引用的解析结果；`resolved` 为 null 时页面按字节或降级处理。 */
+export declare interface OfflineClipboardResolution {
+    reference: string;
+    resolved: string | null;
+}
+
+/**
+ * 宿主提供的剪贴板暂存区通道：`call` 把 op 与字段原样转给 Kit 并返回 Kit 的响应；`kitRootId` 是 Kit ready 的数据根标识。
+ * 宿主只在页面包声明 `EDITOR_CAPABILITIES.writerClipboardStaging` 且 Kit 声明 clipboardStaging 时传。暂存与解析的发起与顺序都在页面包。
+ */
+export declare interface OfflineClipboardStagingHost {
+    call(op: OfflineClipboardStagingOp, fields: Record<string, unknown>): Promise<unknown>;
+    readonly kitRootId: string;
+}
+
+/** 页面包经宿主发给 Kit 的剪贴板暂存请求（宿主原样转发）。 */
+export declare type OfflineClipboardStagingOp = "stage-clipboard" | "resolve-clipboard-resources";
 
 declare interface OfflineContentResources {
     baseUrl: string;
@@ -399,12 +487,28 @@ export declare type OfflineEditor = OfflineEditorBase & ({
 
 export declare interface OfflineEditorAttachment {
     picker?: OfflineAttachmentPicker;
-    preview?: (resourceRef: string) => void;
+    preview?: (resourceRef: string, info?: OfflineAttachmentInfo) => void;
+    /** 宿主下载附件原文件；当前只有 Writer 消费。未提供时 Writer 走页面链接下载，离线引用下不可用。 */
+    download?: (resourceRef: string, info?: OfflineAttachmentInfo) => void;
 }
 
 declare interface OfflineEditorBase {
     state(): OfflineEditorState;
+    /**
+     * 撤销一步（宿主 header 按钮用），与套件自己的撤销按钮、快捷键相同。当前不可撤销时什么也不做并正常完成；
+     * 完成只表示请求已交给套件，按钮状态以 `undoRedoStateChange` 为准。
+     */
+    undo(): Promise<void>;
+    /** 重做一步；规则同 undo。 */
+    redo(): Promise<void>;
+    /**
+     * 撤销、重做当前是否可用（Kit 缓存值）。可用 = 套件可撤销/重做 且 页面就绪、可编辑、无交付故障；
+     * 保存准备、冻结、失败、只读期间一律不可用。
+     */
+    getUndoRedoState(): EditorUndoRedoState;
     on(event: "change", listener: (change: OfflineEditorChange) => void): () => void;
+    /** 撤销、重做可用状态。注册时同步回调一次当前值，之后只在变化时回调。 */
+    on(event: "undoRedoStateChange", listener: (state: EditorUndoRedoState) => void): () => void;
     on(event: PageEventName, listener: (state: OfflineEditorState) => void): () => void;
     start(): Promise<void>;
     prepare(): Promise<void>;
@@ -422,11 +526,17 @@ declare interface OfflineEditorBaseOptions {
     resources: OfflineEditorResources;
     assets?: OfflineContentResources;
     fontProvider: OfflineFontProvider;
+    /**
+     * 撤销、重做由宿主提供（如窗口顶部的按钮，接 `editor.undo()`/`editor.redo()`）：Kit 隐藏套件工具栏
+     * （PDF 为功能区）上的撤销、重做按钮，右键菜单与快捷键照常可用。各套件怎么隐藏由 Kit 负责，宿主不需要知道
+     * 套件工具栏的配置结构。宿主在 `EDITOR_CAPABILITIES.hostUndoRedo` 为真时才传。
+     */
+    hostUndoRedo?: boolean;
 }
 
 export declare type OfflineEditorChange = Omit<OutboundChangeset, "documentHandle" | "suite">;
 
-export declare interface OfflineEditorFile {
+export declare interface OfflineEditorFile extends OfflineFileMetadata {
     id?: string;
     name?: string;
 }
@@ -507,6 +617,35 @@ export declare type OfflineEditRestrictionVerifyResult = {
     readonly retryable: boolean;
 };
 
+/**
+ * 本页面包支持的可选宿主能力。宿主按它决定是否传对应选项：旧版本页面包没有这个导出，传了未知选项会被拒绝。
+ * - writerClipboard：Writer 的 `clipboard`（`read`、`loadRemoteImage`）创建选项。
+ * - writerClipboardLocalImage：Writer 的 `clipboard.loadLocalImage`（读剪贴板 HTML 里 `file:` 本地图片，WPS mac 复制图片）。
+ *   0.3.0-rc.22 及更早的页面包只有 writerClipboard，会把 `loadLocalImage` 当未知键拒绝，宿主须按本项单独判断。
+ * - writerAssetCopy：Writer 的 `attachment.store.copy`（跨文档粘贴复制资源）。
+ * - writerImageFormats：Writer 的 `imageFormats` 创建选项与 `getSupportedImageFormats` 查询。
+ * - writerClipboardStaging：Writer 的 `clipboardStaging` 创建选项（宿主转发通道 `call` 与 Kit 的 `kitRootId`；
+ *   剪贴板暂存与解析由页面包发起）。
+ * - writerViewPreferences：Writer 的 `viewPreferences`（宿主保存的「显示书签」偏好）。
+ * - undoRedo：四个套件都有 `editor.undo()`、`editor.redo()`、`editor.getUndoRedoState()` 与
+ *   `on("undoRedoStateChange")`（经页面把关）；`editor.api.<suite>` 也透出套件自己的撤销、重做接口（同样经页面把关）。
+ * - hostUndoRedo：四个套件接受 `hostUndoRedo` 创建选项：撤销、重做由宿主提供，Kit 隐藏套件工具栏（PDF 为功能区）上的
+ *   同名按钮，右键菜单与快捷键照常可用。按套件落实由 Kit 负责，宿主不传套件工具栏配置；锁定的套件 SDK 不能把撤销、重做
+ *   交给宿主时（如 PDF 0.3.0）不隐藏它自己的按钮，宿主按钮对该套件保持不可用；当前四个套件都支持。
+ *   取代 0.3.0-rc.23～rc.25 的 `toolbarOption`（`toolbar` / `menu` 原样透传，已移除）。
+ * - presentationComment：Presentation 编辑接受 `user`（本地用户，批注作者），传了才把批注面板交给 SDK、开放「审阅 > 批注」；
+ *   旧页面包会把 `user` 当未知键拒绝。
+ */
+/**
+ * 宿主读到的文件事实：Kit 的 `open`、`import` 与 `content` 响应里的 `file`，
+ * 创建时间与更新时间为毫秒级 Unix 时间戳，大小为字节。Writer 与 Sheet 的文件信息弹窗显示这些值，缺失时显示「—」。
+ */
+export declare interface OfflineFileMetadata {
+    createdAt?: number;
+    updatedAt?: number;
+    size?: number;
+}
+
 export declare interface OfflineFilePickerOptions {
     mimeTypes?: string[];
     maxSize?: number;
@@ -527,7 +666,11 @@ declare interface OfflineLocalPickedFile {
 }
 
 declare interface OfflineMediaStore {
-    store(input: {
+    /**
+     * Writes `file` into the open document. `extension` and `kind` are decided by the page package
+     * (see media-target.ts); the Host stores the bytes under them without a format rule of its own.
+     */
+    store(input: OfflineMediaTarget & {
         bucket: "images" | "attachments";
         name: string;
         mime: string;
@@ -537,13 +680,83 @@ declare interface OfflineMediaStore {
         resourceRef: string;
     }>;
     cancel(resourceRef: string): Promise<void>;
+    copy?(source: {
+        documentId: string;
+        resourceRef: string;
+        kind: "image" | "embedding";
+    }): Promise<{
+        resourceRef: string;
+    }>;
 }
 export { OfflineMediaStore }
 export { OfflineMediaStore as OfflineWriterMediaStore }
 
+/**
+ * Where a resource the page hands to the Host is stored: the file extension and the Kit media kind.
+ * The page package decides it per suite (the document model owns which formats it keeps; Writer's target is
+ * built from its format table, see suites/writer/image-formats.ts); the Host
+ * writes the bytes under it and adds no format rule of its own. Sheet resources carry no kind.
+ */
+export declare interface OfflineMediaTarget {
+    extension: string;
+    kind?: "image" | "embedding" | "media" | "embeddings";
+}
+
+/** 宿主给出的一个成员。`id` 是云端账号的数字 ID，与限制编辑规则里的 `userIds` 同一口径。 */
+export declare interface OfflineMember {
+    readonly id: number;
+    readonly name: string;
+    readonly avatar?: string;
+    readonly email?: string;
+}
+
+/** 宿主给出的一个部门。 */
+export declare interface OfflineMemberDepartment {
+    readonly id: number;
+    readonly name: string;
+}
+
+/**
+ * 宿主成员目录：Writer 限制编辑「指定成员」的数据来源（通常由宿主按云端登录态请求）。
+ * 宿主未登录或没有成员数据时不要提供，Writer 会把「指定成员」与成员搜索置灰。
+ */
+export declare interface OfflineMemberDirectory {
+    /** 最近联系人：选人面板首屏。 */
+    recentContacts(): Promise<readonly OfflineMember[]>;
+    /** 按关键字搜索成员与部门；`page` 从 0 开始，`hasMore` 表示还有下一页。 */
+    search(query: {
+        readonly keyword: string;
+        readonly page: number;
+    }): Promise<{
+        readonly users: readonly OfflineMember[];
+        readonly departments: readonly OfflineMemberDepartment[];
+        readonly hasMore: boolean;
+    }>;
+    /** 部门下钻：`page` 从 1 开始；子部门只需在第 1 页给出，`total` 为部门成员总数。 */
+    department(query: {
+        readonly departmentId: number;
+        readonly page: number;
+        readonly pageSize: number;
+    }): Promise<{
+        readonly departments: readonly OfflineMemberDepartment[];
+        readonly users: readonly OfflineMember[];
+        readonly total: number;
+    }>;
+    /** 按 ID 取单个成员：规则卡片、选人回显用它补全名字与头像。 */
+    userInfo(userId: number): Promise<OfflineMember>;
+}
+
 export declare interface OfflinePdfApi {
     /** The page's current PDF bytes, for comparison with the snapshot Kit composed. */
     exportSnapshot(): Promise<ArrayBuffer>;
+    /** Undoes one step like the ribbon button; does nothing while undo is unavailable. Refused while the page cannot edit. */
+    undo(): Promise<void>;
+    /** Redoes one step; same rules as undo. */
+    redo(): Promise<void>;
+    /** Whether undo and redo are available in the editor (the PDF SDK's own state, without the page's checks). */
+    getUndoRedoState(): OfflinePdfUndoRedoState;
+    /** Called when undo or redo availability changes. Returns the function that removes the listener. */
+    addUndoRedoStateChangedListener(listener: (state: OfflinePdfUndoRedoState) => void): () => void;
 }
 
 declare interface OfflinePdfBaseOptions extends OfflineEditorBaseOptions {
@@ -557,6 +770,7 @@ declare interface OfflinePdfBaseOptions extends OfflineEditorBaseOptions {
     user?: never;
     link?: never;
     help?: never;
+    viewPreferences?: never;
     onSdkError?: never;
 }
 
@@ -584,6 +798,12 @@ export declare type OfflinePdfOptions = OfflinePdfBaseOptions & ({
     };
 });
 
+/** PDF SDK 的撤销、重做状态（`PdfUndoRedoState`）。 */
+export declare interface OfflinePdfUndoRedoState {
+    readonly canUndo: boolean;
+    readonly canRedo: boolean;
+}
+
 export declare type OfflinePickedFile = OfflineRawPickedFile | OfflineLocalPickedFile;
 
 export declare interface OfflinePresentationApi {
@@ -598,9 +818,9 @@ export declare interface OfflinePresentationApi {
 declare interface OfflinePresentationBaseOptions extends OfflineEditorBaseOptions {
     suite: "presentation";
     productFontCatalog?: OfflineWriterProductFontCatalog;
-    user?: never;
     link?: never;
     help?: never;
+    viewPreferences?: never;
     onSdkError?: never;
 }
 
@@ -661,12 +881,21 @@ export declare interface OfflinePresentationJsApi {
 
 declare type OfflinePresentationOptions = OfflinePresentationBaseOptions & ({
     mode: "readonly";
+    user?: never;
     nextChangeSetRevision?: never;
     attachment?: OfflineEditorAttachment & {
         store?: never;
     };
 } | {
     mode: "edit";
+    /**
+     * 本地用户身份，批注作者取它。传了才开放「审阅 > 批注」（批注面板交给 SDK）；不传时批注入口保持置灰，
+     * 避免批注作者显示为 Editor。宿主在 `EDITOR_CAPABILITIES.presentationComment` 为真时才传。
+     */
+    user?: {
+        uid: string;
+        name: string;
+    };
     /** Kit's `nextChangeSetRevision` for this content; the page's changesets continue from it. */
     nextChangeSetRevision: number;
     attachment?: OfflineEditableAttachment;
@@ -686,6 +915,15 @@ declare interface OfflineRawPickedFile {
 
 export declare interface OfflineSheetApi {
     setFocus(isFocus: boolean): Promise<void>;
+    /** Undoes one step like the toolbar button; does nothing while undo is unavailable. Refused while the page cannot edit. */
+    undo(): Promise<void>;
+    /** Redoes one step; same rules as undo. */
+    redo(): Promise<void>;
+    /** Whether undo and redo are available in the workbook (Sheet's own state, without the page's checks). */
+    getUndoRedoState(): Promise<{
+        canUndo: boolean;
+        canRedo: boolean;
+    }>;
     readonly workbook: OfflineSheetWorkbook;
     readonly activeSheet: OfflineSheetWorksheet;
     readonly selections: OfflineSheetSelection[] | null;
@@ -720,6 +958,11 @@ export declare interface OfflineSheetApi {
         addMouseMoveListener(listener: (params: unknown) => void): () => void;
         addHorizontalScrollListener(listener: () => void): () => void;
         addVerticalScrollListener(listener: () => void): () => void;
+        /** Called when undo or redo availability may have changed; read getUndoRedoState() for the value. */
+        addUndoRedoStateChangedListener(listener: (state: {
+            canUndo: boolean;
+            canRedo: boolean;
+        }) => void): () => void;
     };
 }
 
@@ -732,6 +975,7 @@ declare interface OfflineSheetBaseOptions extends OfflineEditorBaseOptions {
     font?: never;
     link?: never;
     help?: never;
+    viewPreferences?: never;
     onSdkError?: never;
 }
 
@@ -874,7 +1118,7 @@ export declare interface OfflineSheetSelection {
 export declare interface OfflineSheetUiOptions {
     /**
      * The Sheet toolbar's entry for switching to its previous interface. Offline pages have no account-level interface
-     * preference to switch, so Hosts usually pass `{ disabled: true }`; when omitted the editor shows the entry.
+     * preference to switch, so the entry is hidden unless the Host passes `{ disabled: false }`.
      * `feedbackUrl` (http or https) adds a feedback link to the entry; without it there is none.
      */
     versionSwitch?: {
@@ -995,16 +1239,58 @@ declare interface OfflineWriterBaseOptions extends OfflineEditorBaseOptions {
     user?: {
         uid: string;
         name: string;
+        /**
+         * 宿主给未登录用户分配的匿名身份（如桌面端按安装分配的机器码 uid）时传 `true`；省略或 `false` 表示已登录。
+         * Kit 原样透传给 Writer SDK，由 Writer 判定匿名用户不是文件创建者、限制编辑入口提示先登录。
+         */
+        anonymous?: boolean;
     };
     /** Edit-restriction services, e.g. `createEditRestrictionServices(host)` over a Kit Host. */
     editRestriction?: OfflineEditRestrictionServices;
+    /**
+     * 文档记录的创建者 ID：Kit（能力 documentCreator）在 Writer 文档的 open / content 响应里给出的 `creatorId`，
+     * 没有该字段时传 `null`。给出后只有 `user.uid` 与它相同的用户是文件创建者，可以管理限制编辑；其他人（含
+     * 导入的、别人创建的文档）入口禁用并提示「仅文件创建者可执行此操作」。省略时保持原行为：本地用户即创建者。
+     * 只在同时传 `editRestriction` 与 `user` 时生效。能力 `EDITOR_CAPABILITIES.writerFileCreator`。
+     */
+    fileCreator?: string | null;
+    /**
+     * 限制编辑「指定成员」的成员目录（宿主按云端登录态提供成员数据）。只在已登录（`user` 非 anonymous）时生效；
+     * 不提供时「指定成员」与成员搜索保持置灰。
+     */
+    memberDirectory?: OfflineMemberDirectory;
     link?: OfflineWriterLinkGenerator;
+    /** Host main-process clipboard reader and remote/local image fetchers, shared by toolbar and context-menu paste. */
+    clipboard?: {
+        read(): Promise<OfflineClipboardContent>;
+        loadRemoteImage?(url: string, signal?: AbortSignal): Promise<Uint8Array>;
+        /**
+         * 读剪贴板 HTML 里 `file:` 本地图片的字节（WPS mac 复制图片时剪贴板只有指向本地临时文件的 HTML）。
+         * `fileUrl` 是 `<img src>` 原文（如 `file:////tmp/b.jpg`、`file:///C:/x.png`，可能含 %XX 编码）；
+         * 宿主须只读剪贴板 HTML 中出现的图片文件，任何失败都 reject，Writer 插占位图。
+         * 宿主在 `EDITOR_CAPABILITIES.writerClipboardLocalImage` 为真时才传；旧页面包会把它当未知键拒绝。
+         */
+        loadLocalImage?(fileUrl: string, signal?: AbortSignal): Promise<Uint8Array>;
+    };
     fonts?: never;
     help?: {
         helpCenter?: () => void;
         helpConsult?: () => void;
     };
+    /** Host-persisted view preferences such as「显示书签」; see OfflineWriterViewPreferences. */
+    viewPreferences?: OfflineWriterViewPreferences;
     onSdkError?: (error: OfflineWriterError) => void;
+    /**
+     * 收窄 Writer 可插入的图片格式（只能收窄）：`{ exclude: ["svg"] }` 或 `{ only: ["png", "jpeg"] }`。
+     * 可用范围 = Writer 可插入 ∩ Kit 能写进 docx，见 `getSupportedImageFormats`；`only` 含范围外的格式或任一列表含未知格式时创建报错。
+     */
+    imageFormats?: OfflineWriterImageFormatsOption;
+    /**
+     * 剪贴板暂存区：宿主的转发通道（`call` 把 stage-clipboard / resolve-clipboard-resources 原样转给 Kit，`kitRootId`
+     * 是 Kit ready 的数据根标识）。暂存与解析由页面包发起；宿主在 `EDITOR_CAPABILITIES.writerClipboardStaging` 为真且 Kit
+     * 声明 clipboardStaging 时传。
+     */
+    clipboardStaging?: OfflineClipboardStagingHost;
 }
 
 export declare interface OfflineWriterError {
@@ -1020,6 +1306,30 @@ export declare interface OfflineWriterError {
 }
 
 export declare type OfflineWriterFilePickerOptions = OfflineFilePickerOptions;
+
+/** 产品对 Writer 图片格式的收窄：二选一。推荐 `exclude`，Writer 与 Kit 新支持的格式会自动开放。 */
+export declare type OfflineWriterImageFormatsOption = {
+    readonly exclude: readonly string[];
+    readonly only?: never;
+} | {
+    readonly only: readonly string[];
+    readonly exclude?: never;
+};
+
+export declare interface OfflineWriterImageFormatsReport {
+    /** 实际开放的格式 id，按 Writer 格式表顺序。 */
+    readonly effective: readonly string[];
+    /** Writer 可插入的格式 id。 */
+    readonly writer: readonly string[];
+    /** Kit 能写进 docx 的格式 id。 */
+    readonly kit: readonly string[];
+    /** Writer 格式表里未开放的格式，以及缺在哪一层。 */
+    readonly excluded: readonly {
+        readonly id: string;
+        readonly layer: WriterImageFormatLayer;
+        readonly reason: string;
+    }[];
+}
 
 export declare interface OfflineWriterLinkGenerator {
     generate(params: {
@@ -1055,6 +1365,17 @@ export declare type OfflineWriterProductFontFace = AdminFontFace & {
 };
 
 export declare type OfflineWriterResources = OfflineEditorResources;
+
+/**
+ * Host-persisted Writer view preferences (Writer `viewPreferences`). Writer never writes them into the document;
+ * the Host restores `showBookmarkMarks` on creation and saves it from `onShowBookmarkMarksChange`.
+ */
+export declare interface OfflineWriterViewPreferences {
+    /** Restored「显示书签」value; absent keeps Writer's default (hidden). */
+    showBookmarkMarks?: boolean;
+    /** Called after the user toggles「显示书签」so the Host can persist it. */
+    onShowBookmarkMarksChange?: (enabled: boolean) => void;
+}
 
 /** 页面产生并交给 Host 的变化，以到达顺序交付。 */
 export declare interface OutboundChangeset {
@@ -1247,5 +1568,7 @@ export declare class UnsupportedEditorOperation extends Error {
     readonly operation: string;
     constructor(operation: string);
 }
+
+export declare type WriterImageFormatLayer = "writer" | "kit" | "config";
 
 export { }

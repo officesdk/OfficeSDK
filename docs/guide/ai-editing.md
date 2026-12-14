@@ -1,16 +1,16 @@
 # 用 JS API 修改文档（AI 修改）
 
-要让 AI 或业务代码修改用户**正在编辑**的文档，调用 editor 的 JS API。修改立即显示在编辑器里，和用户手工编辑走同一条路：editor 产生 `change` 事件，宿主应用（下文称 Host）转给 runtime，由 runtime 合并并保存。Presentation 还能沿编辑器自己的历史撤销，把 AI 的修改整体退回。
+要让 AI 或业务代码修改用户**正在编辑**的文档，调用 editor 的 JS API。修改立即显示在编辑器里，和用户手工编辑走同一条路：editor 产生 `change` 事件，宿主应用（下文称 Host）转给 runtime，由 runtime 合并并保存。Slide 还能沿编辑器自己的历史撤销，把 AI 的修改整体退回。
 
 不打开界面、在后台批量处理文件属于 kit 的能力，后续独立提供，见 [kit 文档引擎](./kit.md)。
 
 <SequenceDiagram flow="ai" lang="zh" />
 
 1. AI 或业务代码把修改要求交给 Host。
-2. Host 在页面里调用 editor 的 JS API：Presentation 用 `PowerPoint.run`，Sheet 用区域写入，Writer 用 `Word.run`。
+2. Host 在页面里调用 editor 的 JS API：Slide 用 `PowerPoint.run`，Sheet 用区域写入，Writer 用 `Word.run`。
 3. 修改在编辑器里立即生效，用户实时看到。
 4. editor 发出 `change` 事件，Host 按顺序转给 runtime（与手工编辑相同，见[打开、编辑、保存](./open-edit-save.md)）。
-5. 需要回滚时，Presentation 沿编辑历史撤销，撤销同样经 `change` 交给 runtime。
+5. 需要回滚时，Slide 沿编辑历史撤销，撤销同样经 `change` 交给 runtime。
 6. 用户或 Host 决定保存时，Host 发 `save`，runtime 写回文件。
 
 ## 前提
@@ -24,17 +24,19 @@
 
 | 编辑器 | 入口 | 能做什么 |
 | --- | --- | --- |
-| Presentation | `editor.api.presentation.getJsApi()` | Office.js 风格的 `PowerPoint.run`：读取与修改幻灯片、形状、文字 |
-| Presentation | `editor.api.presentation.editorInternals()` | 编辑历史：状态、`undo()`、`redo()`、`commit` / `state-change` 事件 |
-| Presentation | `editor.api.presentation.exportSnapshot()` | 返回页面当前演示文稿的 JSON 快照（字符串） |
+| Slide | `editor.api.presentation.getJsApi()` | Office.js 风格的 `PowerPoint.run`：读取与修改幻灯片、形状、文字 |
+| Slide | `editor.api.presentation.editorInternals()` | 编辑历史：状态、`undo()`、`redo()`、`commit` / `state-change` 事件 |
+| Slide | `editor.api.presentation.exportSnapshot()` | 返回页面当前幻灯片文件的 JSON 快照（字符串） |
 | Sheet | `editor.api.sheet` | 工作簿、工作表、区域、单元格的读取与写入，插入图表 |
 | Writer | `editor.api.writer.Word` | Office.js 风格的 `Word.run`：读取与修改正文 |
 | Writer | `editor.api.writer.bookmarks.list({ limit })`、`exportSnapshot()`、`getProfileIdentity()`、`isDisposed()` | 列出书签、返回当前文档的 JSON 快照（字符串）、编辑器标识、编辑器句柄是否已失效（页面销毁后再访问接口对象会直接抛出 `disposed`） |
 | PDF | `editor.api.pdf.exportSnapshot()` | 读取页面当前的 PDF 字节；没有写入接口 |
 
+每个对象的成员、支持状态与示例见 [JS API 参考](../reference/jsapi/index.md)（[Writer](../reference/jsapi/writer.md)、[Slide](../reference/jsapi/presentation.md)、[Sheet](../reference/jsapi/sheet.md)），错误码与接入要点见[错误码与宿主接入](../reference/jsapi/errors-host.md)。
+
 完整类型见 API 参考：<a href="../api/types#offlinepresentationapi">OfflinePresentationApi</a>、<a href="../api/types#offlinepresentationeditorinternals">OfflinePresentationEditorInternals</a>、<a href="../api/types#offlinesheetapi">OfflineSheetApi</a>、<a href="../api/types#offlinesheetworksheet">OfflineSheetWorksheet</a>、<a href="../api/types#offlinesheetrange">OfflineSheetRange</a>、<a href="../api/types#offlinewriterapi">OfflineWriterApi</a>、<a href="../api/types#offlinepdfapi">OfflinePdfApi</a>。
 
-## Presentation
+## Slide {#presentation}
 
 ### 先读再改
 
@@ -190,7 +192,7 @@ if (editor.suite === "sheet") {
   console.log(chart?.chartId, chart?.chartType);
 
   // 新增一张工作表。
-  editor.api.sheet.workbook.addWorksheet("汇总");
+  await editor.api.sheet.workbook.addWorksheet("汇总");
 }
 ```
 
@@ -231,7 +233,7 @@ const sheetEditor = await createOfflineEditor({
 | `versionSwitch.disabled` | 省略或为 `true` 时隐藏入口；`false` 时显示 |
 | `versionSwitch.feedbackUrl` | 入口里的反馈链接，只接受 `http:` / `https:` 地址；省略时没有反馈链接 |
 
-`ui` 只接受这两个字段，只读与编辑模式都接受；其他字段，或给其他编辑器传 `ui`，创建会失败（`invalid-request`）。表格界面目前只支持 `zh-CN`。
+`ui` 只接受这两个字段，只读与编辑模式都接受；其他字段，或给其他编辑器传 `ui`，创建会失败（`invalid-request`）。表格界面语言见 [Sheet](../editors/sheet.md) 的 `language`。
 
 ## Writer
 
@@ -283,7 +285,7 @@ if (editor.suite === "pdf") {
 
 | 编辑器 | 只读模式下 |
 | --- | --- |
-| Presentation | `getJsApi()` 可用于读取；`editorInternals()` 的 `undo()`、`redo()` 抛出 `unsupported` |
+| Slide | `getJsApi()` 可用于读取；`editorInternals()` 的 `undo()`、`redo()` 抛出 `unsupported` |
 | Sheet | 读取、`select()`、`getBounding()` 可用；写入成员抛出 `unsupported` |
 | Writer | `Word.run` 可用于读取 |
 | PDF | `exportSnapshot()` 可用 |
@@ -298,7 +300,7 @@ editor 的页面接口抛出的错误带 `code`，按它分支，不要比较 `m
 | --- | --- |
 | `invalid-state` | 页面还没就绪（`start()` 未完成）、正在准备，或已经因为变化交付故障而失败（之后再访问 `editor.api` 与接口对象都会如此） |
 | `disposed` | 页面已销毁，接口对象已失效 |
-| `unsupported` | Sheet 只读页面写入、Presentation 只读页面撤销或重做；该编辑器没有这项能力 |
+| `unsupported` | Sheet 只读页面写入、Slide 只读页面撤销或重做；该编辑器没有这项能力 |
 | `invalid-request` | 参数不合法，例如 `ui` 带了未知字段 |
 | `transfer-fault` | 注册 `change` 监听之前就产生了变化（见[前提](#前提)）；或之前的变化交付出过错（例如 `change` 监听抛出错误，页面已发出 `transferFault` 事件），之后的 `start()`、`prepare()` 与保存、导出意图被拒绝 |
 
@@ -321,7 +323,7 @@ try {
 
 ## 版本差异
 
-- Presentation 的 `getJsApi()` 与 `editorInternals()`、Sheet 的区域读取与写入成员（`getRange`、`getUsedRange`、`address`、`select`、`getBounding`、`setValue`、`setData`、`setCellFormula`、行列与图表等）与 `ui.versionSwitch` 从 0.3.0-rc.1 起提供。Writer 的 `Word`、PDF 的 `exportSnapshot()` 在更早的版本就有。
+- Slide 的 `getJsApi()` 与 `editorInternals()`、Sheet 的区域读取与写入成员（`getRange`、`getUsedRange`、`address`、`select`、`getBounding`、`setValue`、`setData`、`setCellFormula`、行列与图表等）与 `ui.versionSwitch` 从 0.3.0-rc.1 起提供。Writer 的 `Word`、PDF 的 `exportSnapshot()` 在更早的版本就有。
 - `ui.versionSwitch` 省略时隐藏切换入口，是 0.3.0-rc.3 起的行为；0.3.0-rc.1、0.3.0-rc.2 省略时显示入口。
 - 页面整合包里各编辑器的版本可以在运行时查询：
 
@@ -334,6 +336,7 @@ console.log(release.version, release.editors.presentation?.version, release.edit
 
 ## 相关页面
 
+- [JS API 参考](../reference/jsapi/index.md)：按模块列出的对象、成员与支持状态
 - [打开、编辑、保存](./open-edit-save.md)：`change` 事件与保存流程
 - [编辑器配置](../editors/index.md)：创建参数
 - <a href="../api/">API 参考</a>：全部导出与类型

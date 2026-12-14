@@ -4,7 +4,7 @@
 //   node scripts/check-examples.mjs [--dts <public.d.ts>]
 //
 // d.ts 输入顺序同 gen-api：--dts → api-src/public.d.ts → ../packages/editor/dist/esm/public.d.ts。
-// 被检查的页面是 PAGES；每个 ```ts 代码块单独作为一个模块编译（块尾补 `export {}`，可以用顶层 await），
+// 被检查的页面是 PAGES（JS API 指南与 JS API 参考的中英文页）；每个 ```ts 代码块单独作为一个模块编译（块尾补 `export {}`，可以用顶层 await），
 // 示例里用到的宿主变量（editor、opened、resources……）由 ENV 声明，类型都取自页面整合包。
 // 代码块前一行写 <!-- example: skip --> 时跳过这一块（输出里计数）。没有找到页面、页面里没有 ts 代码块都算失败，免得检查空转。
 // typescript 先从本站依赖取；没有安装本站依赖时，从相邻的 ../packages/editor 取。
@@ -16,12 +16,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PACKAGE = '@officesdk/officesdk-core-editor';
-export const PAGES = ['guide/ai-editing.md', 'en/guide/ai-editing.md'];
+export const PAGES = ['guide/ai-editing.md', 'en/guide/ai-editing.md',
+  ...['writer', 'presentation', 'sheet', 'errors-host'].flatMap(name => [`reference/jsapi/${name}.md`, `en/reference/jsapi/${name}.md`])];
 export const SKIP_MARK = '<!-- example: skip -->';
 
 /** 示例里出现的宿主变量。只声明类型，不提供实现。 */
 export const ENV = `
-type OfficeSdk = typeof import("${PACKAGE}");
 type Editor = import("${PACKAGE}").OfflineEditor;
 declare const editor: Editor;
 declare const container: HTMLElement;

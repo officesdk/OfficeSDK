@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Office SDK 时序图：flow="save"（打开 → 编辑 → 保存）与 flow="ai"（AI 经 editor 的 JS API 修改）。
+// OfficeSDK 时序图：flow="save"（打开 → 编辑 → 保存）与 flow="ai"（AI 经 editor 的 JS API 修改）。
 // 参与者与步骤写在下面的 FLOWS 里，按 lang 取中文或英文；颜色只用 VitePress 主题变量。
 import { computed, useId } from 'vue';
 
@@ -85,7 +85,7 @@ const FLOWS: Record<'save' | 'ai', Record<Lang, Flow>> = {
         { from: 'editor', to: 'host', label: '撤销产生的 change 事件', optional: true },
         { from: 'host', to: 'runtime', label: 'save { documentId }' },
       ],
-      note: '虚线为可选步骤；编辑历史目前只在 Presentation 开放。',
+      note: '虚线为可选步骤；编辑历史目前只在 Slide 开放。',
     },
     en: {
       title: 'AI editing through the editor JS API',
@@ -108,7 +108,7 @@ const FLOWS: Record<'save' | 'ai', Record<Lang, Flow>> = {
         { from: 'editor', to: 'host', label: 'change events for the undo', optional: true },
         { from: 'host', to: 'runtime', label: 'save { documentId }' },
       ],
-      note: 'Dashed steps are optional; the editing history is open for Presentation only.',
+      note: 'Dashed steps are optional; the editing history is open for Slide only.',
     },
   },
 };

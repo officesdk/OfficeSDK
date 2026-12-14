@@ -1,0 +1,822 @@
+{
+ "suite": "sheet",
+ "modules": [
+  {
+   "id": "entry",
+   "title": {
+    "zh": "入口",
+    "en": "Entry point"
+   },
+   "objects": [
+    {
+     "name": "editor.api.sheet",
+     "iface": "OfflineSheetApi",
+     "members": [
+      {
+       "name": "setFocus",
+       "kind": "method",
+       "type": "(isFocus: boolean) => Promise<void>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "undo",
+       "kind": "method",
+       "type": "() => Promise<void>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Undoes one step like the toolbar button; does nothing while undo is unavailable."
+      },
+      {
+       "name": "redo",
+       "kind": "method",
+       "type": "() => Promise<void>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Redoes one step; same rules as undo."
+      },
+      {
+       "name": "getUndoRedoState",
+       "kind": "method",
+       "type": "() => Promise<{ canUndo: boolean; canRedo: boolean; }>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Whether undo and redo are available in the workbook (Sheet's own state, without the page's checks)."
+      },
+      {
+       "name": "workbook",
+       "kind": "property",
+       "type": "OfflineSheetWorkbook",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "activeSheet",
+       "kind": "property",
+       "type": "OfflineSheetWorksheet",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "selections",
+       "kind": "property",
+       "type": "OfflineSheetSelection[] | null",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "activeCell",
+       "kind": "property",
+       "type": "OfflineSheetCell | null",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "content",
+       "kind": "property",
+       "type": "{ getContent(): Promise<unknown>; addChangeListener(listener: (change: unknown) => void): () => void; }",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "text",
+       "kind": "property",
+       "type": "{ get(range?: OfflineSheetRangeValue): Partial<{ bold: boolean; italic: boolean; underline: boolean; strike: boolean; color: string; highlight: string; size: number | string; family: string; }>; }",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "eventSubscription",
+       "kind": "property",
+       "type": "{ addViewportSizeChangedListener(listener: (size: { width: number; height: number; }) => void): () => void; addSaveStatusChangedListener(listener: (status: string) => void): () => void; addErrorListener(listener: (error: { code: number | string; message?: string; }) => void): () => void; addUrlChangedListener(listener: (params: unknown) => void): () => void; addMouseMoveListener(listener: (params: unknown) => void): () => void; addHorizontalScrollListener(listener: () => void): () => void; addVerticalScrollListener(listener: () => void): () => void; /** Called when undo or redo availability may have changed; read getUndoRedoState() for the value. */ addUndoRedoStateChangedListener(listener: (state: { canUndo: boolean; canRedo: boolean; }) => void): () => void; }",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workbook",
+   "title": {
+    "zh": "工作簿",
+    "en": "Workbook"
+   },
+   "objects": [
+    {
+     "name": "workbook",
+     "iface": "OfflineSheetWorkbook",
+     "members": [
+      {
+       "name": "getWorksheets",
+       "kind": "method",
+       "type": "() => OfflineSheetWorksheet[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getWorksheetById",
+       "kind": "method",
+       "type": "(sheetId: string) => OfflineSheetWorksheet | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getActiveWorksheet",
+       "kind": "method",
+       "type": "() => OfflineSheetWorksheet",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setActiveWorksheet",
+       "kind": "method",
+       "type": "(sheetId: string) => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addWorksheet",
+       "kind": "method",
+       "type": "(name?: string, index?: number) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Adds a worksheet named `name` at `index` (the end without one)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worksheet",
+   "title": {
+    "zh": "工作表",
+    "en": "Worksheets"
+   },
+   "objects": [
+    {
+     "name": "worksheet",
+     "iface": "OfflineSheetWorksheet",
+     "members": [
+      {
+       "name": "id",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "name",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "isActive",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "visible",
+       "kind": "property",
+       "type": "boolean",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rowCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "columnCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getSelections",
+       "kind": "method",
+       "type": "() => OfflineSheetSelection[] | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCell",
+       "kind": "method",
+       "type": "(row: number, column: number) => OfflineSheetCell | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getActiveCell",
+       "kind": "method",
+       "type": "() => OfflineSheetCell | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getPhysicalPosition",
+       "kind": "method",
+       "type": "(range: OfflineSheetRangeValue) => { left: number; top: number; width: number; height: number; } | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addRangeListener",
+       "kind": "method",
+       "type": "(listener: (range: { sheet: string; ranges: OfflineSheetRangeValue[] | null; }) => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setActiveCell",
+       "kind": "method",
+       "type": "(cell: { row: number; column: number; }) => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "locateCell",
+       "kind": "method",
+       "type": "(row: number, column: number) => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "search",
+       "kind": "method",
+       "type": "(text: string, range?: OfflineSheetRangeValue | OfflineSheetRangeValue[]) => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "cancelSearch",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getViewportSize",
+       "kind": "method",
+       "type": "() => { width: number; height: number; }",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "(range: OfflineSheetRangeValue) => OfflineSheetRange | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "The range described by `range`, or null when the worksheet has no such range."
+      },
+      {
+       "name": "getUsedRange",
+       "kind": "method",
+       "type": "() => OfflineSheetRange | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "The range from A1 to the last cell with content, or null for an empty worksheet."
+      },
+      {
+       "name": "rename",
+       "kind": "method",
+       "type": "(name: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "The write operations below are refused on a read-only page."
+      },
+      {
+       "name": "addRows",
+       "kind": "method",
+       "type": "(index: number, count: number, direction?: \"up\" | \"down\") => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addColumns",
+       "kind": "method",
+       "type": "(index: number, count: number, direction?: \"left\" | \"right\") => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteRows",
+       "kind": "method",
+       "type": "(index: number, count: number) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteColumns",
+       "kind": "method",
+       "type": "(index: number, count: number) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setColumnsWidth",
+       "kind": "method",
+       "type": "(columns: { column: number; width: number; }[]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setFrozenRowCount",
+       "kind": "method",
+       "type": "(count: number) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "charts",
+       "kind": "property",
+       "type": "OfflineSheetCharts",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "range",
+   "title": {
+    "zh": "选区与区域",
+    "en": "Selections and ranges"
+   },
+   "objects": [
+    {
+     "name": "selection",
+     "iface": "OfflineSheetSelection",
+     "members": [
+      {
+       "name": "getRange",
+       "kind": "method",
+       "type": "(value?: OfflineSheetRangeValue) => OfflineSheetRange | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setRange",
+       "kind": "method",
+       "type": "(value: OfflineSheetRangeValue | null) => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "range",
+     "iface": "OfflineSheetRange",
+     "members": [
+      {
+       "name": "type",
+       "kind": "property",
+       "type": "\"cells\" | \"rows\" | \"columns\" | \"sheet\"",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "row",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "column",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "rowCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "columnCount",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getText",
+       "kind": "method",
+       "type": "() => string",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getHtml",
+       "kind": "method",
+       "type": "() => string",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getValue",
+       "kind": "method",
+       "type": "() => (OfflineSheetCellValue | null)[][]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getData",
+       "kind": "method",
+       "type": "() => OfflineSheetCellData[][]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "address",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": "A1-style address, for example `Sheet1!A1:C3`."
+      },
+      {
+       "name": "setValue",
+       "kind": "method",
+       "type": "(values: (OfflineSheetWritableCellValue | null)[][]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Writes values row by row from the top left of the range; `null` clears a cell."
+      },
+      {
+       "name": "setData",
+       "kind": "method",
+       "type": "(data: OfflineSheetWritableCellData[][]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Writes values, formulas or styles cell by cell."
+      },
+      {
+       "name": "select",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Makes this range the worksheet's selection."
+      },
+      {
+       "name": "getBounding",
+       "kind": "method",
+       "type": "() => { left: number; top: number; width: number; height: number; } | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Where the range is drawn, relative to the browser window; null when it is outside the visible area."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cell",
+   "title": {
+    "zh": "单元格与文字格式",
+    "en": "Cells and text formatting"
+   },
+   "objects": [
+    {
+     "name": "cell",
+     "iface": "OfflineSheetCell",
+     "members": [
+      {
+       "name": "row",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "column",
+       "kind": "property",
+       "type": "number",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "sheetId",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCellText",
+       "kind": "method",
+       "type": "() => string",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCellValue",
+       "kind": "method",
+       "type": "() => OfflineSheetCellValue | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCellData",
+       "kind": "method",
+       "type": "() => OfflineSheetCellData",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setCellFormula",
+       "kind": "method",
+       "type": "(formula: string | null, useR1C1?: boolean) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Writes a formula (`=SUM(A1:A3)`) into the cell; `null` clears it."
+      }
+     ]
+    },
+    {
+     "name": "editor.api.sheet.text",
+     "iface": null,
+     "members": [
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(range?: OfflineSheetRangeValue) => Partial<{ bold: boolean; italic: boolean; underline: boolean; strike: boolean; color: string; highlight: string; size: number | string; family: string; }>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "charts",
+   "title": {
+    "zh": "图表",
+    "en": "Charts"
+   },
+   "objects": [
+    {
+     "name": "worksheet.charts",
+     "iface": "OfflineSheetCharts",
+     "members": [
+      {
+       "name": "addFromSelection",
+       "kind": "method",
+       "type": "(params?: OfflineSheetChartFromSelection) => Promise<{ chartId: string; chartType: string; } | undefined>",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Inserts a chart of the selected (or given) range; resolves with its id and type, or undefined when none was made."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "events",
+   "title": {
+    "zh": "内容与事件",
+    "en": "Content and events"
+   },
+   "objects": [
+    {
+     "name": "editor.api.sheet.content",
+     "iface": null,
+     "members": [
+      {
+       "name": "getContent",
+       "kind": "method",
+       "type": "() => Promise<unknown>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addChangeListener",
+       "kind": "method",
+       "type": "(listener: (change: unknown) => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "editor.api.sheet.eventSubscription",
+     "iface": null,
+     "members": [
+      {
+       "name": "addViewportSizeChangedListener",
+       "kind": "method",
+       "type": "(listener: (size: { width: number; height: number; }) => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addSaveStatusChangedListener",
+       "kind": "method",
+       "type": "(listener: (status: string) => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addErrorListener",
+       "kind": "method",
+       "type": "(listener: (error: { code: number | string; message?: string; }) => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addUrlChangedListener",
+       "kind": "method",
+       "type": "(listener: (params: unknown) => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addMouseMoveListener",
+       "kind": "method",
+       "type": "(listener: (params: unknown) => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addHorizontalScrollListener",
+       "kind": "method",
+       "type": "(listener: () => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addVerticalScrollListener",
+       "kind": "method",
+       "type": "(listener: () => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "addUndoRedoStateChangedListener",
+       "kind": "method",
+       "type": "(listener: (state: { canUndo: boolean; canRedo: boolean; }) => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Called when undo or redo availability may have changed; read getUndoRedoState() for the value."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "excel": []
+}

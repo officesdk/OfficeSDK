@@ -2,9 +2,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 
-// 文档站是门面仓库 officesdk/officesdk-core 的项目页 https://officesdk.github.io/officesdk-core/（源在该仓库的 docs/）：
-// base 必须与仓库名一致。仓库改名时同步改这里的默认值，配自定义域名时把 DOCS_BASE 设成 "/"（可在 deploy.yml 的 build 步骤加 env）。
-const base = process.env.DOCS_BASE || '/officesdk-core/';
+// 文档站是门面仓库 officesdk/OfficeSDK 的项目页 https://officesdk.github.io/OfficeSDK/（源在该仓库的 docs/）：
+// base 必须与仓库名一致（区分大小写），也要与 scripts/release/lib.mjs 的 DOCS_URL 路径一致（scripts/release/test/lib.test.mjs 检查）。
+// 仓库改名时同步改这里的默认值，配自定义域名时把 DOCS_BASE 设成 "/"（可在 deploy.yml 的 build 步骤加 env）。
+const base = process.env.DOCS_BASE || '/OfficeSDK/';
 const releaseFile = fileURLToPath(new URL('../api-src/release-public.json', import.meta.url));
 const version: string | undefined = existsSync(releaseFile)
   ? JSON.parse(readFileSync(releaseFile, 'utf8')).version
@@ -12,10 +13,11 @@ const version: string | undefined = existsSync(releaseFile)
 
 const zhSidebar = [
   {
-    text: '了解 Office SDK',
+    text: '了解 OfficeSDK',
     items: [
       { text: '产品概览', link: '/guide/overview' },
       { text: 'kit 文档引擎', link: '/guide/kit' },
+      { text: 'kit Office.js 参考（预览）', link: '/guide/kit-officejs' },
     ],
   },
   {
@@ -31,10 +33,20 @@ const zhSidebar = [
     text: '编辑器配置',
     items: [
       { text: '公共配置项', link: '/editors/' },
-      { text: 'Writer（文档）', link: '/editors/writer' },
-      { text: 'Presentation（演示）', link: '/editors/presentation' },
+      { text: 'Writer（文稿）', link: '/editors/writer' },
+      { text: 'Slide（幻灯片）', link: '/editors/presentation' },
       { text: 'Sheet（表格）', link: '/editors/sheet' },
       { text: 'PDF', link: '/editors/pdf' },
+    ],
+  },
+  {
+    text: 'JS API 参考',
+    items: [
+      { text: '总览', link: '/reference/jsapi/' },
+      { text: 'Writer（文稿）', link: '/reference/jsapi/writer' },
+      { text: 'Slide（幻灯片）', link: '/reference/jsapi/presentation' },
+      { text: 'Sheet（表格）', link: '/reference/jsapi/sheet' },
+      { text: '错误码与宿主接入', link: '/reference/jsapi/errors-host' },
     ],
   },
   {
@@ -43,6 +55,8 @@ const zhSidebar = [
       { text: 'API 参考', link: '/api/' },
       { text: '类型', link: '/api/types' },
       { text: 'runtime 接口', link: '/reference/runtime' },
+      { text: '错误码', link: '/reference/errors' },
+      { text: '功能与函数', link: '/reference/features' },
       { text: '版本与兼容性', link: '/reference/versioning' },
       { text: '许可', link: '/license' },
     ],
@@ -51,41 +65,59 @@ const zhSidebar = [
 
 const enSidebar = [
   {
-    text: 'Office SDK',
+    text: 'About OfficeSDK',
     items: [
       { text: 'Overview', link: '/en/guide/overview' },
       { text: 'kit document engine', link: '/en/guide/kit' },
+      { text: 'kit Office.js reference (preview)', link: '/en/guide/kit-officejs' },
     ],
   },
   {
-    text: 'Guides',
+    text: 'Getting started',
     items: [
+      { text: 'Quick start', link: '/en/guide/quick-start' },
+      { text: 'Install and start the runtime', link: '/en/guide/install-kit' },
+      { text: 'Open, edit and save', link: '/en/guide/open-edit-save' },
       { text: 'Edit documents with the JS API', link: '/en/guide/ai-editing' },
+    ],
+  },
+  {
+    text: 'Editor options',
+    items: [
+      { text: 'Common options', link: '/en/editors/' },
+      { text: 'Writer (Word)', link: '/en/editors/writer' },
+      { text: 'Slide (PowerPoint)', link: '/en/editors/presentation' },
+      { text: 'Sheet (Excel)', link: '/en/editors/sheet' },
+      { text: 'PDF', link: '/en/editors/pdf' },
+    ],
+  },
+  {
+    text: 'JS API reference',
+    items: [
+      { text: 'Overview', link: '/en/reference/jsapi/' },
+      { text: 'Writer (Word)', link: '/en/reference/jsapi/writer' },
+      { text: 'Slide (PowerPoint)', link: '/en/reference/jsapi/presentation' },
+      { text: 'Sheet (Excel)', link: '/en/reference/jsapi/sheet' },
+      { text: 'Error codes and host integration', link: '/en/reference/jsapi/errors-host' },
     ],
   },
   {
     text: 'Reference',
     items: [
+      { text: 'API reference', link: '/en/api/' },
+      { text: 'Types', link: '/en/api/types' },
       { text: 'Runtime reference', link: '/en/reference/runtime' },
-      { text: 'API reference', link: '/api/' },
-      { text: 'Types', link: '/api/types' },
-    ],
-  },
-  {
-    text: 'In Chinese for now',
-    items: [
-      { text: 'Quick start', link: '/guide/quick-start' },
-      { text: 'Install and start the runtime', link: '/guide/install-kit' },
-      { text: 'Open, edit and save', link: '/guide/open-edit-save' },
-      { text: 'Editor options', link: '/editors/' },
-      { text: 'Versioning', link: '/reference/versioning' },
+      { text: 'Error codes', link: '/en/reference/errors' },
+      { text: 'Features and functions', link: '/en/reference/features' },
+      { text: 'Versioning and compatibility', link: '/en/reference/versioning' },
+      { text: 'License', link: '/en/license' },
     ],
   },
 ];
 
 export default defineConfig({
   base,
-  title: 'Office SDK',
+  title: 'OfficeSDK',
   cleanUrls: true,
   lastUpdated: false,
   srcExclude: ['**/_*.md', 'README.md'],
@@ -94,12 +126,13 @@ export default defineConfig({
     root: {
       label: '简体中文',
       lang: 'zh-CN',
-      description: 'Office SDK 离线编辑套件文档：editor、runtime 与 kit',
+      description: 'OfficeSDK 离线编辑套件文档：editor、runtime 与 kit',
       themeConfig: {
         nav: [
           { text: '概览', link: '/guide/overview' },
           { text: '指南', link: '/guide/quick-start' },
           { text: '编辑器配置', link: '/editors/' },
+          { text: 'JS API', link: '/reference/jsapi/' },
           { text: 'API', link: '/api/' },
           { text: 'runtime', link: '/reference/runtime' },
           { text: '版本', link: '/reference/versioning' },
@@ -118,24 +151,32 @@ export default defineConfig({
     en: {
       label: 'English',
       lang: 'en-US',
-      description: 'Office SDK offline editing documentation: editor, runtime and kit',
+      description: 'OfficeSDK offline editing documentation: editor, runtime and kit',
       themeConfig: {
         nav: [
           { text: 'Overview', link: '/en/guide/overview' },
-          { text: 'JS API guide', link: '/en/guide/ai-editing' },
+          { text: 'Guide', link: '/en/guide/quick-start' },
+          { text: 'Editor options', link: '/en/editors/' },
+          { text: 'JS API', link: '/en/reference/jsapi/' },
+          { text: 'API', link: '/en/api/' },
           { text: 'Runtime', link: '/en/reference/runtime' },
-          { text: 'API', link: '/api/' },
+          { text: 'Versioning', link: '/en/reference/versioning' },
+          ...(version ? [{ text: `v${version}`, link: '/en/reference/versioning' }] : []),
         ],
         sidebar: { '/en/': enSidebar },
         outline: { level: [2, 3] },
+        footer: {
+          message: 'The OfficeSDK editor and runtime are closed-source commercial software; their use is governed by the <a href="https://officesdk.com/legal/eula">OfficeSDK EULA</a>.',
+          copyright: 'Copyright © 2026 OfficeSDK.com',
+        },
       },
     },
   },
   themeConfig: {
     search: { provider: 'local' },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/officesdk/officesdk-core' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/officesdk/OfficeSDK' }],
     footer: {
-      message: 'Office SDK Core 为闭源商用软件，使用须遵守 <a href="https://officesdk.com/legal/eula">Office SDK EULA</a>。',
+      message: 'OfficeSDK 的 editor 与 runtime 为闭源商用软件，使用须遵守 <a href="https://officesdk.com/legal/eula">OfficeSDK EULA</a>。',
       copyright: 'Copyright © 2026 OfficeSDK.com',
     },
   },
