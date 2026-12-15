@@ -158,6 +158,7 @@ if (editor.suite === "presentation") {
 - **类型放宽**：枚举类型的属性与参数在本 SDK 的类型里写作 `string`，取值仍是 Office.js 的枚举值（例如 `"Center"`、`"AutoSizeShapeToFitText"`）。
 - **签名不同**：个别方法多一个可选参数或返回类型不同，见下表。
 - `themeColorScheme`（`Slide`、`SlideMaster`、`SlideLayout`）不能 `load`，可以直接调用其方法。
+- **id 格式不同**：形状与幻灯片的 id（例如 `Shape.id`、`Slide.id`）不是 PowerPoint 的数字格式。按 PowerPoint 格式拆解 id 的代码（例如去掉 `"256#"` 前缀、`parseInt(shape.id)`）会出错；请把 id 当作不透明的字符串，只比较是否相等。
 - 修改经编辑器的 `change` 事件交给 runtime 合并保存，与界面编辑相同；编辑历史可以撤销 AI 的修改，见[回滚 AI 的修改](../../guide/ai-editing.md#回滚-ai-的修改)。
 
 <!--@include: ./_presentation-differences.md-->

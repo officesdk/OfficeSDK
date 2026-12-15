@@ -561,7 +561,7 @@ Sheet 内置 **457** 个函数，都可以在「插入函数」里搜索使用�
 | --- | --- | --- |
 | [Writer（文稿）](./jsapi/writer.md) | 543 | 533 |
 | [Slide（幻灯片）](./jsapi/presentation.md) | 354 | 308 |
-| [Sheet（表格）](./jsapi/sheet.md) | 969 | 542 |
+| [Sheet（表格）](./jsapi/sheet.md) | 969 | 635 |
 
 ::: info 版本提示
 测试结果来自最近一次全量测试时的编辑器版本，可能早于当前版本，个别成员可能有出入；以 JS API 参考页与实际行为为准。

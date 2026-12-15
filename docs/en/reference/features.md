@@ -561,7 +561,7 @@ All three editors provide a JS API: Writer and Slide use Office.js-style batched
 | --- | --- | --- |
 | [Writer (Word)](./jsapi/writer.md) | 543 | 533 |
 | [Slide (PowerPoint)](./jsapi/presentation.md) | 354 | 308 |
-| [Sheet (Excel)](./jsapi/sheet.md) | 969 | 542 |
+| [Sheet (Excel)](./jsapi/sheet.md) | 969 | 635 |
 
 ::: info Version note
 The results come from the editor versions used in the latest full test run, which may be older than the current version, so a few members may differ; the JS API reference and actual behavior prevail.

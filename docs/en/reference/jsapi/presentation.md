@@ -158,6 +158,7 @@ You write code the same way as with the Office.js PowerPoint API. The difference
 - **Types relaxed**: properties and parameters of enum types are typed as `string` in this SDK; the values are still the Office.js enum values (for example `"Center"` or `"AutoSizeShapeToFitText"`).
 - **Signatures differ**: a few methods take an extra optional parameter or return a different type; see the table below.
 - `themeColorScheme` (`Slide`, `SlideMaster`, `SlideLayout`) cannot be `load`ed; call its methods directly.
+- **Ids use a different format**: shape and slide ids (for example `Shape.id` and `Slide.id`) are not in PowerPoint's numeric format. Code that parses ids the PowerPoint way (for example stripping a `"256#"` prefix or calling `parseInt(shape.id)`) breaks; treat ids as opaque strings and only compare them for equality.
 - Changes reach the runtime through the editor's `change` event, which merges and saves them just like edits made in the editor; the editing history can undo an AI edit; see [Roll an AI edit back](../../guide/ai-editing.md#roll-an-ai-edit-back).
 
 <!--@include: ./_presentation-differences.md-->
