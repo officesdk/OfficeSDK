@@ -8,3 +8,6 @@ reference/jsapi/_*.md
 en/reference/jsapi/_*.md
 guide/_kit-*.md
 en/guide/_kit-*.md
+# 构建时由 scripts/gen-releases.mjs 生成
+reference/_releases.md
+en/reference/_releases.md

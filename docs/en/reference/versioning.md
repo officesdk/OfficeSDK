@@ -25,6 +25,8 @@ During `0.x`, an incompatible change may be released as MINOR only; the change n
 
 <!--@include: ../api/_release.md-->
 
+For every public release with its date, downloads and release notes, see [Release history](./releases.md).
+
 - **Protocol version**: the version of the command frames between the host and the runtime, i.e. `protocolVersion` in the ready frame. A host and a runtime with different protocols cannot be used together.
 - **Work-root index version**: the format version the runtime uses to record open documents in the work root; "readable" lists the older formats it can still open.
 - **Downgrade floor**: the oldest runtime version that can still open a work root written by this version.

@@ -25,6 +25,8 @@
 
 <!--@include: ../api/_release.md-->
 
+历次公开发布的版本、日期、下载与发布说明见[版本记录](./releases.md)。
+
 - **协议版本**：Host 与 runtime 之间命令帧的版本，即 ready 帧中的 `protocolVersion`。协议不同的 Host 与 runtime 不能混用。
 - **工作根关联表版本**：runtime 在工作根中记录打开文档所用的格式版本；「可读」列出它还能打开的旧格式。
 - **降级下限**：用这个版本写过的工作根，最低还能交给哪个版本的 runtime 打开。
