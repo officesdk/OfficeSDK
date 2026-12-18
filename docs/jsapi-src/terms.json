@@ -99,6 +99,10 @@
   "zh": "监听保存状态变化，返回取消监听的函数",
   "en": "Listens for save status changes; returns a function that stops listening"
  },
+ "addSelectionChangedListener": {
+  "zh": "Excel `Workbook.onSelectionChanged` (and `WorksheetCollection.onSelectionChanged`): `listener` gets each selection change on the worksheets that exist when this is called (worksheets added later are not covered).",
+  "en": "Excel `Workbook.onSelectionChanged` (and `WorksheetCollection.onSelectionChanged`): `listener` gets each selection change on the worksheets that exist when this is called (worksheets added later are not covered)."
+ },
  "addStyle": {
   "zh": "新增一个样式",
   "en": "Adds a style"
@@ -130,6 +134,10 @@
  "addWorksheet": {
   "zh": "在指定位置新增工作表（省略位置时加在末尾）",
   "en": "Adds a worksheet at the given index (at the end without one)"
+ },
+ "adjustIndent": {
+  "zh": "Excel `RangeFormat.adjustIndent`: adds `amount` (a whole number, may be negative) to each cell's indent and keeps the result within 0–250, Excel's indent range (that Excel clamps rather than fails at the edges is not recorded).",
+  "en": "Excel `RangeFormat.adjustIndent`: adds `amount` (a whole number, may be negative) to each cell's indent and keeps the result within 0–250, Excel's indent range (that Excel clamps rather than fails at the edges is not recorded)."
  },
  "adjustments": {
   "zh": "形状的调整点",
@@ -211,6 +219,10 @@
   "zh": "作者名",
   "en": "Author's name"
  },
+ "autoFitColumns": {
+  "zh": "Fits column widths to their content (Excel autofitColumns).",
+  "en": "Fits column widths to their content (Excel autofitColumns)."
+ },
  "autoFitFontScale": {
   "zh": "文字缩小以适应形状时的字号比例（0 到 1）",
   "en": "Font scale while text shrinks to fit the shape (0 to 1)"
@@ -218,6 +230,10 @@
  "autoFitLineSpaceReduction": {
   "zh": "文字缩小以适应形状时的行距缩减比例（0 到 1）",
   "en": "Line spacing reduction while text shrinks to fit the shape (0 to 1)"
+ },
+ "autoFitRows": {
+  "zh": "Fits row heights to their content (Excel autofitRows).",
+  "en": "Fits row heights to their content (Excel autofitRows)."
  },
  "autoFitWindow": {
   "zh": "按窗口宽度自动调整表格",
@@ -242,6 +258,10 @@
  "baseStyle": {
   "zh": "基于的样式",
   "en": "The style this one is based on"
+ },
+ "batchChanges": {
+  "zh": "Runs `callback` (which may call any write of this API) as one undo step, like Excel's one `context.sync()`.",
+  "en": "Runs `callback` (which may call any write of this API) as one undo step, like Excel's one `context.sync()`."
  },
  "beginArrowheadLength": {
   "zh": "起点箭头长度",
@@ -363,6 +383,14 @@
   "zh": "清除内容或格式",
   "en": "Clears the content or formatting"
  },
+ "clearAll": {
+  "zh": "Clears values, formulas and styles of the range.",
+  "en": "Clears values, formulas and styles of the range."
+ },
+ "clearStyle": {
+  "zh": "Clears the styles of the range and keeps its values.",
+  "en": "Clears the styles of the range and keeps its values."
+ },
  "close": {
   "zh": "关闭",
   "en": "Closes it"
@@ -423,6 +451,10 @@
   "zh": "是否使用兼容行距",
   "en": "Whether compatible line spacing is used"
  },
+ "conditionalFormats": {
+  "zh": "conditionalFormats",
+  "en": "conditionalFormats"
+ },
  "containedType": {
   "zh": "占位符中内容的类型",
   "en": "Type of content in the placeholder"
@@ -442,6 +474,10 @@
  "convertToShape": {
   "zh": "把文本框转换成形状",
   "en": "Converts the text box into a shape"
+ },
+ "copyFrom": {
+  "zh": "Excel `Range.copyFrom` for `copyType` `\"Values\"` only (other types are refused): the values of `source` (a range, range value or same-sheet address) go to the cells starting at this range's top-left cell.",
+  "en": "Excel `Range.copyFrom` for `copyType` `\"Values\"` only (other types are refused): the values of `source` (a range, range value or same-sheet address) go to the cells starting at this range's top-left cell."
  },
  "count": {
   "zh": "调整点个数",
@@ -486,6 +522,10 @@
  "data": {
   "zh": "数据",
   "en": "Data"
+ },
+ "dataValidations": {
+  "zh": "dataValidations",
+  "en": "dataValidations"
  },
  "date": {
   "zh": "日期",
@@ -543,6 +583,10 @@
   "zh": "删除文本框中的全部文字",
   "en": "Deletes all text in the text frame"
  },
+ "deleteWorksheet": {
+  "zh": "Deletes a worksheet.",
+  "en": "Deletes a worksheet."
+ },
  "detachFromList": {
   "zh": "把段落移出列表",
   "en": "Detaches the paragraph from its list"
@@ -586,6 +630,10 @@
  "dropDownListContentControl": {
   "zh": "下拉列表内容控件的数据",
   "en": "Drop-down list content control data"
+ },
+ "duplicates": {
+  "zh": "duplicates",
+  "en": "duplicates"
  },
  "duration": {
   "zh": "时长",
@@ -643,6 +691,10 @@
   "zh": "扩展到包含另一个区域；不能扩展时返回空对象",
   "en": "Expands to include another range, or returns a null object"
  },
+ "export": {
+  "zh": "Draws charts as images, found by `chartId`: one entry per query, undefined for a chart that is not there.",
+  "en": "Draws charts as images, found by `chartId`: one entry per query, undefined for a chart that is not there."
+ },
  "exportAsBase64": {
   "zh": "把幻灯片导出为单独的幻灯片文件（Base64）",
   "en": "Exports the slide as its own presentation (Base64)"
@@ -662,6 +714,14 @@
  "fill": {
   "zh": "填充",
   "en": "Fill"
+ },
+ "filter": {
+  "zh": "filter",
+  "en": "filter"
+ },
+ "find": {
+  "zh": "Excel `Range.find` inside this range: the first cell (row by row; the last with `searchDirection: \"Backward\"`) whose displayed text contains `text` (equals it with `completeMatch`; case-sensitive with `matchCase`), or null.",
+  "en": "Excel `Range.find` inside this range: the first cell (row by row; the last with `searchDirection: \"Backward\"`) whose displayed text contains `text` (equals it with `completeMatch`; case-sensitive with `matchCase`), or null."
  },
  "firstLastParagraphSpacing": {
   "zh": "首段段前与末段段后间距是否生效",
@@ -715,6 +775,10 @@
   "zh": "格式",
   "en": "Format"
  },
+ "formula": {
+  "zh": "formula",
+  "en": "formula"
+ },
  "fromWordArt": {
   "zh": "是否按艺术字处理文字",
   "en": "Whether text is treated as WordArt"
@@ -734,6 +798,10 @@
  "getActiveWorksheet": {
   "zh": "当前活动工作表",
   "en": "The active worksheet"
+ },
+ "getAll": {
+  "zh": "getAll",
+  "en": "getAll"
  },
  "getAncestor": {
   "zh": "取指定类型的祖先 XML 节点",
@@ -775,9 +843,17 @@
   "zh": "取指定位置的边框",
   "en": "Gets the border at the given location"
  },
+ "getBorders": {
+  "zh": "Excel `Range.format.borders` (RangeBorderCollection), inferred from `getData` because the editor keeps borders per cell only: always 8 sides in Excel's BorderIndex order (EdgeTop, EdgeBottom, EdgeLeft, EdgeRight, InsideVertical, InsideHorizontal, DiagonalDown, DiagonalUp; `sideIndex` is the side name).",
+  "en": "Excel `Range.format.borders` (RangeBorderCollection), inferred from `getData` because the editor keeps borders per cell only: always 8 sides in Excel's BorderIndex order (EdgeTop, EdgeBottom, EdgeLeft, EdgeRight, InsideVertical, InsideHorizontal, DiagonalDown, DiagonalUp; `sideIndex` is the side name)."
+ },
  "getBounding": {
   "zh": "区域在浏览器窗口中的位置；不在可视区时为 null",
   "en": "Where the range is drawn in the browser window; null when not visible"
+ },
+ "getBoundingRect": {
+  "zh": "The smallest range that covers this range and `other`.",
+  "en": "The smallest range that covers this range and `other`."
  },
  "getByChangeTrackingStates": {
   "zh": "按修订状态筛选",
@@ -839,6 +915,14 @@
   "zh": "取单元格的值（带类型）",
   "en": "Gets the cell's typed value"
  },
+ "getColumnVisible": {
+  "zh": "getColumnVisible",
+  "en": "getColumnVisible"
+ },
+ "getColumnWidth": {
+  "zh": "getColumnWidth",
+  "en": "getColumnWidth"
+ },
  "getComments": {
   "zh": "取批注",
   "en": "Gets the comments"
@@ -887,6 +971,18 @@
   "zh": "取脚注正文",
   "en": "Gets the footnote body"
  },
+ "getFormula": {
+  "zh": "Formulas row by row (`null` for a cell without one), in A1 style or R1C1 style.",
+  "en": "Formulas row by row (`null` for a cell without one), in A1 style or R1C1 style."
+ },
+ "getFrozenColumnCount": {
+  "zh": "getFrozenColumnCount",
+  "en": "getFrozenColumnCount"
+ },
+ "getFrozenRowCount": {
+  "zh": "getFrozenRowCount",
+  "en": "getFrozenRowCount"
+ },
  "getGradientFillOrNullObject": {
   "zh": "渐变填充属性；不是渐变时返回空对象",
   "en": "Gradient fill properties, or a null object"
@@ -894,6 +990,10 @@
  "getGraphicOrNullObject": {
   "zh": "形状是图形时返回图形对象，否则返回空对象",
   "en": "The graphic object, or a null object"
+ },
+ "getGridlineVisible": {
+  "zh": "getGridlineVisible",
+  "en": "getGridlineVisible"
  },
  "getHeader": {
   "zh": "取页眉",
@@ -907,9 +1007,17 @@
   "zh": "取区域内的超链接",
   "en": "Gets the hyperlink ranges"
  },
+ "getImage": {
+  "zh": "A PNG image of the range as a data URL.",
+  "en": "A PNG image of the range as a data URL."
+ },
  "getImageAsBase64": {
   "zh": "把幻灯片渲染成图片（Base64）",
   "en": "Renders the slide as an image (Base64)"
+ },
+ "getIntersection": {
+  "zh": "The cells both ranges cover, or null when they do not overlap.",
+  "en": "The cells both ranges cover, or null when they do not overlap."
  },
  "getItem": {
   "zh": "按键或 ID 取",
@@ -942,6 +1050,14 @@
  "getLast": {
   "zh": "集合中的最后一项",
   "en": "The last item in the collection"
+ },
+ "getLastCell": {
+  "zh": "The bottom-right cell; for whole rows, columns or the sheet, at the worksheet's last row or column.",
+  "en": "The bottom-right cell; for whole rows, columns or the sheet, at the worksheet's last row or column."
+ },
+ "getLastColumn": {
+  "zh": "The last column of the range (a whole column when the range is whole columns or the sheet).",
+  "en": "The last column of the range (a whole column when the range is whole columns or the sheet)."
  },
  "getLastOrNullObject": {
   "zh": "集合中的最后一项；为空时返回空对象",
@@ -1071,9 +1187,21 @@
   "zh": "取区域",
   "en": "Gets a range"
  },
+ "getRangeEdge": {
+  "zh": "Where Ctrl+arrow from `activeCell` (the top-left cell by default; must be one cell inside this range) stops, as one cell: the end of the block of values it is in, else the next cell with a value, else the worksheet's last row or column.",
+  "en": "Where Ctrl+arrow from `activeCell` (the top-left cell by default; must be one cell inside this range) stops, as one cell: the end of the block of values it is in, else the next cell with a value, else the worksheet's last row or column."
+ },
  "getReviewedText": {
   "zh": "取接受或拒绝修订后的文字",
   "en": "Gets the text with tracked changes accepted or rejected"
+ },
+ "getRowHeight": {
+  "zh": "getRowHeight",
+  "en": "getRowHeight"
+ },
+ "getRowVisible": {
+  "zh": "getRowVisible",
+  "en": "getRowVisible"
  },
  "getSelectedShapes": {
   "zh": "当前幻灯片里选中的形状",
@@ -1107,6 +1235,18 @@
   "zh": "纯色填充属性；不是纯色时返回空对象",
   "en": "Solid fill properties, or a null object"
  },
+ "getSpans": {
+  "zh": "The merged areas inside the range (cell ranges), or null when there are none.",
+  "en": "The merged areas inside the range (cell ranges), or null when there are none."
+ },
+ "getSpecialCells": {
+  "zh": "Excel `Range.getSpecialCells`: the cells of the range that are `\"Constants\"` (filtered by `valueType`, Excel's `SpecialCellValueType`), `\"Formulas\"` or `\"Blanks\"`, as ranges.",
+  "en": "Excel `Range.getSpecialCells`: the cells of the range that are `\"Constants\"` (filtered by `valueType`, Excel's `SpecialCellValueType`), `\"Formulas\"` or `\"Blanks\"`, as ranges."
+ },
+ "getStandardSize": {
+  "zh": "The worksheet's default row height and column width in pixels (Excel standardHeight / standardWidth); read only.",
+  "en": "The worksheet's default row height and column width in pixels (Excel standardHeight / standardWidth); read only."
+ },
  "getStyles": {
   "zh": "文档的样式集合",
   "en": "The document's styles"
@@ -1118,6 +1258,10 @@
  "getSubstring": {
   "zh": "取指定范围的子文字区域",
   "en": "Gets a text range for a substring"
+ },
+ "getTabColor": {
+  "zh": "getTabColor",
+  "en": "getTabColor"
  },
  "getTable": {
   "zh": "形状是表格时返回表格",
@@ -1155,6 +1299,10 @@
   "zh": "按行取值（带类型）",
   "en": "Gets typed values row by row"
  },
+ "getValuesAsJson": {
+  "zh": "Values with their types, like Excel's `Range.valuesAsJson` (String, Double, Boolean, Error, Empty; dates as Double).",
+  "en": "Values with their types, like Excel's `Range.valuesAsJson` (String, Double, Boolean, Error, Empty; dates as Double)."
+ },
  "getViewportSize": {
   "zh": "可视区域大小",
   "en": "Size of the visible area"
@@ -1178,6 +1326,10 @@
  "group": {
   "zh": "把集合中的形状组合起来",
   "en": "Groups the shapes in the collection"
+ },
+ "groups": {
+  "zh": "groups",
+  "en": "groups"
  },
  "hangingPunctuation": {
   "zh": "是否允许标点悬挂在边距外",
@@ -1659,6 +1811,10 @@
   "zh": "本地化名称",
   "en": "Localized name"
  },
+ "names": {
+  "zh": "names",
+  "en": "names"
+ },
  "namespaceUri": {
   "zh": "命名空间 URI",
   "en": "Namespace URI"
@@ -1823,6 +1979,10 @@
   "zh": "图案",
   "en": "Pattern"
  },
+ "pivotTables": {
+  "zh": "pivotTables",
+  "en": "pivotTables"
+ },
  "placeholderFormat": {
   "zh": "占位符属性",
   "en": "Placeholder properties"
@@ -1879,9 +2039,17 @@
   "zh": "拒绝集合中的全部修订",
   "en": "Rejects all tracked changes in the collection"
  },
+ "remarks": {
+  "zh": "remarks",
+  "en": "remarks"
+ },
  "removeHighlight": {
   "zh": "取消高亮",
   "en": "Removes the highlight"
+ },
+ "removeSpan": {
+  "zh": "Unmerges every merged area in the range.",
+  "en": "Unmerges every merged area in the range."
  },
  "removeWhenEdited": {
   "zh": "编辑后是否删除内容控件",
@@ -1890,6 +2058,10 @@
  "rename": {
   "zh": "重命名工作表",
   "en": "Renames the worksheet"
+ },
+ "replace": {
+  "zh": "Replaces `oldText` with `newText` in the worksheet or the given ranges; reports the cells replaced and those that failed.",
+  "en": "Replaces `oldText` with `newText` in the worksheet or the given ranges; reports the cells replaced and those that failed."
  },
  "replies": {
   "zh": "回复集合",
@@ -2019,6 +2191,14 @@
   "zh": "设置单元格内边距",
   "en": "Sets the cell padding"
  },
+ "setCheckbox": {
+  "zh": "Checks or unchecks a checkbox cell.",
+  "en": "Checks or unchecks a checkbox cell."
+ },
+ "setColumnsVisible": {
+  "zh": "setColumnsVisible",
+  "en": "setColumnsVisible"
+ },
  "setColumnsWidth": {
   "zh": "设置列宽",
   "en": "Sets column widths"
@@ -2039,6 +2219,10 @@
   "zh": "让表格获得或失去焦点",
   "en": "Focuses or blurs the sheet"
  },
+ "setFrozenColumnCount": {
+  "zh": "setFrozenColumnCount",
+  "en": "setFrozenColumnCount"
+ },
  "setFrozenRowCount": {
   "zh": "设置冻结行数",
   "en": "Sets the number of frozen rows"
@@ -2050,6 +2234,10 @@
  "setGradientFill": {
   "zh": "设置渐变填充",
   "en": "Sets a gradient fill"
+ },
+ "setGridlineVisible": {
+  "zh": "setGridlineVisible",
+  "en": "setGridlineVisible"
  },
  "setHiddenEffects": {
   "zh": "保存形状效果但不显示，供之后编辑",
@@ -2095,6 +2283,14 @@
   "zh": "设置选区；null 清除",
   "en": "Sets the selection; null clears it"
  },
+ "setRowsHeight": {
+  "zh": "Row heights and column widths are in pixels.",
+  "en": "Row heights and column widths are in pixels."
+ },
+ "setRowsVisible": {
+  "zh": "setRowsVisible",
+  "en": "setRowsVisible"
+ },
  "setSelected": {
   "zh": "在视图中选中该文字区域",
   "en": "Selects the text range in the view"
@@ -2115,6 +2311,14 @@
   "zh": "设置纯色填充",
   "en": "Sets a solid fill"
  },
+ "setSpan": {
+  "zh": "Merges the range into one cell.",
+  "en": "Merges the range into one cell."
+ },
+ "setTabColor": {
+  "zh": "Sets the sheet tab color (`#RRGGBB`).",
+  "en": "Sets the sheet tab color (`#RRGGBB`)."
+ },
  "setThemeColor": {
   "zh": "设置主题色的颜色值",
   "en": "Sets the color value of a theme color"
@@ -2126,6 +2330,10 @@
  "setValue": {
   "zh": "从区域左上角按行写值；null 清空单元格",
   "en": "Writes values row by row from the top left; null clears a cell"
+ },
+ "setVisible": {
+  "zh": "Shows or hides this worksheet (its tab); `visible` reads it back.",
+  "en": "Shows or hides this worksheet (its tab); `visible` reads it back."
  },
  "setXml": {
   "zh": "设置 XML 内容",
@@ -2179,6 +2387,10 @@
   "zh": "字号或大小",
   "en": "Size"
  },
+ "slicers": {
+  "zh": "slicers",
+  "en": "slicers"
+ },
  "slideHeight": {
   "zh": "幻灯片高度",
   "en": "Slide height"
@@ -2202,6 +2414,10 @@
  "smallCaps": {
   "zh": "是否小型大写",
   "en": "Whether small caps are used"
+ },
+ "sort": {
+  "zh": "Sorts `range` (the used range when omitted) by the conditions in order.",
+  "en": "Sorts `range` (the used range when omitted) by the conditions in order."
  },
  "spaceAfter": {
   "zh": "段后间距",
@@ -2327,6 +2543,10 @@
   "zh": "表格样式",
   "en": "Table style"
  },
+ "tableStyles": {
+  "zh": "tableStyles",
+  "en": "tableStyles"
+ },
  "tabs": {
   "zh": "制表位",
   "en": "Tab stops"
@@ -2354,6 +2574,10 @@
  "text3D": {
   "zh": "文字三维效果",
   "en": "3-D text settings"
+ },
+ "textBoxes": {
+  "zh": "textBoxes",
+  "en": "textBoxes"
  },
  "textDirection": {
   "zh": "文字方向",
@@ -2438,6 +2662,10 @@
  "uniqueLocalId": {
   "zh": "段落唯一 ID",
   "en": "Unique local ID of the paragraph"
+ },
+ "update": {
+  "zh": "Changes the chart type, range, position or settings; resolves with the chart as it now is.",
+  "en": "Changes the chart type, range, position or settings; resolves with the chart as it now is."
  },
  "updateAttribute": {
   "zh": "更新 XML 属性",

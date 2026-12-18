@@ -125,6 +125,7 @@ await editor.start();
 <!-- officesdk-core:versions:start -->
 | 版本 | GitHub Release（Kit） | npm（编辑器） | 文档 |
 |---|---|---|---|
+| 0.3.0-rc.47（预发布） | [v0.3.0-rc.47](https://github.com/officesdk/OfficeSDK/releases/tag/v0.3.0-rc.47) | [@officesdk/officesdk-core-editor@0.3.0-rc.47](https://www.npmjs.com/package/@officesdk/officesdk-core-editor/v/0.3.0-rc.47) | [文档](https://officesdk.github.io/OfficeSDK/) |
 | 0.3.0-rc.33（预发布） | [v0.3.0-rc.33](https://github.com/officesdk/OfficeSDK/releases/tag/v0.3.0-rc.33) | [@officesdk/officesdk-core-editor@0.3.0-rc.33](https://www.npmjs.com/package/@officesdk/officesdk-core-editor/v/0.3.0-rc.33) | [文档](https://officesdk.github.io/OfficeSDK/) |
 | 0.3.0-rc.1（预发布） | [v0.3.0-rc.1](https://github.com/officesdk/OfficeSDK/releases/tag/v0.3.0-rc.1) | [@officesdk/officesdk-core-editor@0.3.0-rc.1](https://www.npmjs.com/package/@officesdk/officesdk-core-editor/v/0.3.0-rc.1) | [文档](https://officesdk.github.io/OfficeSDK/) |
 <!-- officesdk-core:versions:end -->

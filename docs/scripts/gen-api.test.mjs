@@ -129,3 +129,23 @@ test('不传 --out 时写到站点的 api/ 与 en/api/', () => {
   assert.match(dirs.zh, /[\\/]website[\\/]api$/);
   assert.match(dirs.en, /[\\/]website[\\/]en[\\/]api$/);
 });
+
+test('JSDoc 正文里代码外的 < 转义（"<field> N" 曾让 VitePress 报未闭合标签）；行内代码、链接、已转义的 \\< 与声明代码块原样', () => {
+  const dts = [
+    '/**',
+    ' * Name falls back to the smallest free "<field> N"; a < b. Generic `Map<K, V>` and ``a<b`` stay.',
+    ' * See <https://example.com/x> and \\<raw>.',
+    ' * @param name a `<T>` or <U>',
+    ' */',
+    'export declare function pick(name: string): Array<string>;',
+    '',
+  ].join('\n');
+  for (const lang of ['zh', 'en']) {
+    const { index } = renderPages(parseDts(dts), null, lang);
+    assert.match(index, /smallest free "&lt;field> N"; a &lt; b\. Generic `Map<K, V>` and ``a<b`` stay\./);
+    assert.match(index, /See \[https:\/\/example\.com\/x\]\(https:\/\/example\.com\/x\) and \\<raw>\./);
+    assert.match(index, /- `@param` a `<T>` or &lt;U>/);
+    assert.match(index, /```ts\nfunction pick\(name: string\): Array<string>;\n```/, '声明代码块不转义');
+    assert.doesNotMatch(index.replace(/```ts[\s\S]*?```/g, '').replace(/(`+)[^`\n]*?\1/g, '').replace(/<!--.*?-->/g, ''), /(^|[^\\])<[A-Za-z]/, '代码外不剩 HTML 标签');
+  }
+});

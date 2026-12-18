@@ -16,6 +16,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { createRequire } from 'node:module';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { escapeMarkdown } from './md-escape.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PACKAGE = '@officesdk/officesdk-core-editor';
@@ -114,7 +115,8 @@ function docOf(node) {
       parts.push(`- \`@${tag.tagName.getText()}\`${comment ? ` ${comment.trim()}` : ''}`);
     }
   }
-  return parts.join('\n\n');
+  // 注释是 Markdown 正文：代码外的 < 要转义，否则 "<field> N" 这类占位写法会被 VitePress 当成未闭合的 HTML 标签（md-escape.mjs）。
+  return escapeMarkdown(parts.join('\n\n'));
 }
 
 function declarationText(node) {

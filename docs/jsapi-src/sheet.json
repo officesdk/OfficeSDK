@@ -49,9 +49,36 @@
        "en": "Whether undo and redo are available in the workbook (Sheet's own state, without the page's checks)."
       },
       {
+       "name": "batchChanges",
+       "kind": "method",
+       "type": "(callback: () => T | Promise<T>) => Promise<Awaited<T>>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Runs `callback` (which may call any write of this API) as one undo step, like Excel's one `context.sync()`."
+      },
+      {
        "name": "workbook",
        "kind": "property",
        "type": "OfflineSheetWorkbook",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "formula",
+       "kind": "property",
+       "type": "OfflineSheetFormula",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "names",
+       "kind": "property",
+       "type": "OfflineSheetNames",
        "access": "r",
        "write": false,
        "status": "declared",
@@ -165,11 +192,38 @@
       {
        "name": "addWorksheet",
        "kind": "method",
-       "type": "(name?: string, index?: number) => void",
+       "type": "(name?: string, index?: number) => Promise<void>",
        "access": "-",
        "write": true,
        "status": "declared",
-       "en": "Adds a worksheet named `name` at `index` (the end without one)."
+       "en": "Adds a worksheet named `name` at `index` (the end without one) and keeps the current worksheet active, as Excel's `worksheets.add` does: the previous worksheet is active again before this returns."
+      },
+      {
+       "name": "deleteWorksheet",
+       "kind": "method",
+       "type": "(sheetId: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Deletes a worksheet."
+      },
+      {
+       "name": "search",
+       "kind": "method",
+       "type": "(text: string) => Promise<Record<string, { row: number; column: number; text: string; }[]>>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Finds `text` in every worksheet without touching the view; resolves with the matching cells by worksheet id."
+      },
+      {
+       "name": "addSelectionChangedListener",
+       "kind": "method",
+       "type": "(listener: (range: { sheet: string; ranges: OfflineSheetRangeValue[] | null; }) => void) => () => void",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Workbook.onSelectionChanged` (and `WorksheetCollection.onSelectionChanged`): `listener` gets each selection change on the worksheets that exist when this is called (worksheets added later are not covered)."
       }
      ]
     }
@@ -349,6 +403,15 @@
        "en": "The range from A1 to the last cell with content, or null for an empty worksheet."
       },
       {
+       "name": "setVisible",
+       "kind": "method",
+       "type": "(visible: boolean) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Shows or hides this worksheet (its tab); `visible` reads it back."
+      },
+      {
        "name": "rename",
        "kind": "method",
        "type": "(name: string) => void",
@@ -412,9 +475,279 @@
        "en": ""
       },
       {
+       "name": "getFrozenRowCount",
+       "kind": "method",
+       "type": "() => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setFrozenColumnCount",
+       "kind": "method",
+       "type": "(count: number) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getFrozenColumnCount",
+       "kind": "method",
+       "type": "() => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setGridlineVisible",
+       "kind": "method",
+       "type": "(visible: boolean) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getGridlineVisible",
+       "kind": "method",
+       "type": "() => boolean",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setTabColor",
+       "kind": "method",
+       "type": "(color: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Sets the sheet tab color (`#RRGGBB`)."
+      },
+      {
+       "name": "getTabColor",
+       "kind": "method",
+       "type": "() => string | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "sort",
+       "kind": "method",
+       "type": "(options: { range?: OfflineSheetRangeValue; conditions: OfflineSheetFields[]; ignoreHeading?: boolean; }) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Sorts `range` (the used range when omitted) by the conditions in order."
+      },
+      {
+       "name": "fill",
+       "kind": "method",
+       "type": "(options: { source: OfflineSheetRangeValue; target: OfflineSheetRangeValue; type?: string; direction?: string; }) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Fills `target` from `source` (series, copy, or `intelligent` like flash fill)."
+      },
+      {
+       "name": "replace",
+       "kind": "method",
+       "type": "(oldText: string, newText: string, range?: OfflineSheetRangeValue | OfflineSheetRangeValue[]) => { replaced: OfflineSheetFields[]; failed: OfflineSheetFields[]; }",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Replaces `oldText` with `newText` in the worksheet or the given ranges; reports the cells replaced and those that failed."
+      },
+      {
+       "name": "setRowsHeight",
+       "kind": "method",
+       "type": "(rows: { row: number; height: number; }[]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Row heights and column widths are in pixels."
+      },
+      {
+       "name": "getRowHeight",
+       "kind": "method",
+       "type": "(row: number) => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getColumnWidth",
+       "kind": "method",
+       "type": "(column: number) => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "autoFitRows",
+       "kind": "method",
+       "type": "(rows: number[]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Fits row heights to their content (Excel autofitRows)."
+      },
+      {
+       "name": "autoFitColumns",
+       "kind": "method",
+       "type": "(columns: number[]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Fits column widths to their content (Excel autofitColumns)."
+      },
+      {
+       "name": "getStandardSize",
+       "kind": "method",
+       "type": "() => { rowHeight: number; columnWidth: number; }",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "The worksheet's default row height and column width in pixels (Excel standardHeight / standardWidth); read only."
+      },
+      {
+       "name": "setRowsVisible",
+       "kind": "method",
+       "type": "(rows: number[], visible: boolean) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getRowVisible",
+       "kind": "method",
+       "type": "(row: number) => boolean",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setColumnsVisible",
+       "kind": "method",
+       "type": "(columns: number[], visible: boolean) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getColumnVisible",
+       "kind": "method",
+       "type": "(column: number) => boolean",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
        "name": "charts",
        "kind": "property",
        "type": "OfflineSheetCharts",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "pivotTables",
+       "kind": "property",
+       "type": "OfflineSheetPivotTables",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "conditionalFormats",
+       "kind": "property",
+       "type": "OfflineSheetConditionalFormats",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "dataValidations",
+       "kind": "property",
+       "type": "OfflineSheetDataValidations",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "filter",
+       "kind": "property",
+       "type": "OfflineSheetFilter",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "slicers",
+       "kind": "property",
+       "type": "OfflineSheetSlicers",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "tableStyles",
+       "kind": "property",
+       "type": "OfflineSheetTableStyles",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "groups",
+       "kind": "property",
+       "type": "OfflineSheetGroups",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "duplicates",
+       "kind": "property",
+       "type": "OfflineSheetDuplicates",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "remarks",
+       "kind": "property",
+       "type": "OfflineSheetRemarks",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "textBoxes",
+       "kind": "property",
+       "type": "OfflineSheetTextBoxes",
        "access": "r",
        "write": false,
        "status": "declared",
@@ -505,6 +838,15 @@
        "en": ""
       },
       {
+       "name": "sheetId",
+       "kind": "property",
+       "type": "string",
+       "access": "r",
+       "write": false,
+       "status": "declared",
+       "en": "Id of the worksheet the range is on (`workbook.getWorksheetById` finds it), like Excel's `Range.worksheet`."
+      },
+      {
        "name": "getText",
        "kind": "method",
        "type": "() => string",
@@ -541,6 +883,105 @@
        "en": ""
       },
       {
+       "name": "getFormula",
+       "kind": "method",
+       "type": "(useR1C1?: boolean) => (string | null)[][]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Formulas row by row (`null` for a cell without one), in A1 style or R1C1 style."
+      },
+      {
+       "name": "getImage",
+       "kind": "method",
+       "type": "() => Promise<string>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "A PNG image of the range as a data URL."
+      },
+      {
+       "name": "getSpans",
+       "kind": "method",
+       "type": "() => Extract<OfflineSheetRangeValue, { type: \"cells\"; }>[] | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "The merged areas inside the range (cell ranges), or null when there are none."
+      },
+      {
+       "name": "setSpan",
+       "kind": "method",
+       "type": "(options?: { skipConfirm?: boolean; }) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Merges the range into one cell."
+      },
+      {
+       "name": "removeSpan",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Unmerges every merged area in the range."
+      },
+      {
+       "name": "getIntersection",
+       "kind": "method",
+       "type": "(other: OfflineSheetRangeInput) => OfflineSheetRange | null",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "The cells both ranges cover, or null when they do not overlap."
+      },
+      {
+       "name": "getBoundingRect",
+       "kind": "method",
+       "type": "(other: OfflineSheetRangeInput) => OfflineSheetRange",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "The smallest range that covers this range and `other`."
+      },
+      {
+       "name": "getLastCell",
+       "kind": "method",
+       "type": "() => OfflineSheetRange",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "The bottom-right cell; for whole rows, columns or the sheet, at the worksheet's last row or column."
+      },
+      {
+       "name": "getLastColumn",
+       "kind": "method",
+       "type": "() => OfflineSheetRange",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "The last column of the range (a whole column when the range is whole columns or the sheet)."
+      },
+      {
+       "name": "getRangeEdge",
+       "kind": "method",
+       "type": "(direction: string, activeCell?: OfflineSheetRangeInput) => OfflineSheetRange",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Where Ctrl+arrow from `activeCell` (the top-left cell by default; must be one cell inside this range) stops, as one cell: the end of the block of values it is in, else the next cell with a value, else the worksheet's last row or column."
+      },
+      {
+       "name": "getValuesAsJson",
+       "kind": "method",
+       "type": "() => OfflineSheetCellValueJson[][]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Values with their types, like Excel's `Range.valuesAsJson` (String, Double, Boolean, Error, Empty; dates as Double)."
+      },
+      {
        "name": "address",
        "kind": "property",
        "type": "string",
@@ -575,6 +1016,78 @@
        "write": false,
        "status": "declared",
        "en": "Makes this range the worksheet's selection."
+      },
+      {
+       "name": "clearAll",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Clears values, formulas and styles of the range."
+      },
+      {
+       "name": "clearStyle",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Clears the styles of the range and keeps its values."
+      },
+      {
+       "name": "adjustIndent",
+       "kind": "method",
+       "type": "(amount: number) => Promise<void>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `RangeFormat.adjustIndent`: adds `amount` (a whole number, may be negative) to each cell's indent and keeps the result within 0–250, Excel's indent range (that Excel clamps rather than fails at the edges is not recorded)."
+      },
+      {
+       "name": "getBorders",
+       "kind": "method",
+       "type": "() => { count: number; tintAndShade: number | null; items: { sideIndex: string; border: unknown[] | null; tintAndShade: number; }[]; }",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Range.format.borders` (RangeBorderCollection), inferred from `getData` because the editor keeps borders per cell only: always 8 sides in Excel's BorderIndex order (EdgeTop, EdgeBottom, EdgeLeft, EdgeRight, InsideVertical, InsideHorizontal, DiagonalDown, DiagonalUp; `sideIndex` is the side name)."
+      },
+      {
+       "name": "copyFrom",
+       "kind": "method",
+       "type": "(source: OfflineSheetRangeInput, copyType?: string) => Promise<void>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Range.copyFrom` for `copyType` `\"Values\"` only (other types are refused): the values of `source` (a range, range value or same-sheet address) go to the cells starting at this range's top-left cell."
+      },
+      {
+       "name": "moveTo",
+       "kind": "method",
+       "type": "(destination: OfflineSheetRangeInput) => Promise<void>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Range.moveTo`: moves values and styles to the cells starting at `destination`'s top-left cell and clears this range."
+      },
+      {
+       "name": "getSpecialCells",
+       "kind": "method",
+       "type": "(cellType: string, valueType?: string) => OfflineSheetRange[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Range.getSpecialCells`: the cells of the range that are `\"Constants\"` (filtered by `valueType`, Excel's `SpecialCellValueType`), `\"Formulas\"` or `\"Blanks\"`, as ranges."
+      },
+      {
+       "name": "find",
+       "kind": "method",
+       "type": "(text: string, options?: OfflineSheetFindOptions) => Promise<OfflineSheetRange | null>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Range.find` inside this range: the first cell (row by row; the last with `searchDirection: \"Backward\"`) whose displayed text contains `text` (equals it with `completeMatch`; case-sensitive with `matchCase`), or null."
       },
       {
        "name": "getBounding",
@@ -662,6 +1175,15 @@
        "write": true,
        "status": "declared",
        "en": "Writes a formula (`=SUM(A1:A3)`) into the cell; `null` clears it."
+      },
+      {
+       "name": "setCheckbox",
+       "kind": "method",
+       "type": "(checked: boolean) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Checks or unchecks a checkbox cell."
       }
      ]
     },
@@ -701,6 +1223,51 @@
        "write": true,
        "status": "declared",
        "en": "Inserts a chart of the selected (or given) range; resolves with its id and type, or undefined when none was made."
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(chartId: string) => Promise<OfflineSheetChart | undefined>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "The chart record as the editor keeps it."
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => Promise<OfflineSheetChart[]>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "update",
+       "kind": "method",
+       "type": "(chartId: string, changes: OfflineSheetFields) => Promise<OfflineSheetChart>",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Changes the chart type, range, position or settings; resolves with the chart as it now is."
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(chartId: string) => Promise<void>",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "export",
+       "kind": "method",
+       "type": "(charts: OfflineSheetChartImageQuery[]) => Promise<(OfflineSheetChartImage | undefined)[] | undefined>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Draws charts as images, found by `chartId`: one entry per query, undefined for a chart that is not there."
       }
      ]
     }

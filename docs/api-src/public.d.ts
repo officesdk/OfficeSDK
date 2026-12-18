@@ -50,6 +50,14 @@ export declare interface BookmarkListResult {
     total: number;
 }
 
+/** One cell of Excel's `Range.valuesAsJson`. */
+declare interface CellValueJson {
+    type: "String" | "Double" | "Boolean" | "Error" | "Empty";
+    basicType: "String" | "Double" | "Boolean" | "Error" | "Empty";
+    basicValue: string | number | boolean;
+    errorType?: string;
+}
+
 export declare type ChangesetOrigin = "edit" | "suite-prepare";
 
 export declare class ContentHandoffError extends Error {
@@ -80,6 +88,8 @@ export declare const EDITOR_CAPABILITIES: {
     readonly writerClipboard: true;
     readonly writerClipboardLocalImage: true;
     readonly writerAssetCopy: true;
+    /** Sheet 跨文档粘贴图片经 `attachment.store.copy` 复制资源；宿主据此决定是否给 Sheet 的 store 提供 `copy`。 */
+    readonly sheetAssetCopy: true;
     readonly writerImageFormats: true;
     readonly writerClipboardStaging: true;
     readonly writerViewPreferences: true;
@@ -398,6 +408,8 @@ export declare interface HostBridge {
  * 按后缀决定，只认 emf wmf pict jpeg png gif svg tiff eps bmp wdp wpg；读回时 word2mow 同一张表之外的内容类型
  * 直接报错。2026-11-27 demo 实测：webp 保存报 convert-failed；后缀写成 jpg、tif 时保存同样 convert-failed，
  * 写成 jpeg、tiff 正常，所以后缀必须用这里的规范值，不能沿用文件名。
+ * svg、emf、wmf 由 2026-12-02 定稿计划放行（emf、wmf 由 Writer 的 JS 转码器显示，svg 由 Writer 生成 PNG 后备图），
+ * 尚未导出后用 Word 实测，实测有问题再收回去。
  * 离线环境下 Writer 支持、但 Kit 端到端做不对的格式不列在这里，原因见 `KIT_IMAGE_FORMAT_LIMITS`。
  */
 export declare const KIT_DOCX_IMAGE_FORMATS: Readonly<Record<string, string>>;
@@ -459,6 +471,80 @@ declare interface OfflineContentResources {
 export { OfflineContentResources }
 export { OfflineContentResources as OfflineWriterContentResources }
 
+export declare interface OfflineDiagramApi {
+    /** The page's current document as .modiagram bytes, for comparison with the snapshot Kit composed. */
+    exportSnapshot(): Promise<ArrayBuffer>;
+    /** Undoes one step like the ribbon button; refused while the page cannot edit. */
+    undo(): Promise<void>;
+    /** Redoes one step; same rules as undo. */
+    redo(): Promise<void>;
+    /** Whether undo and redo are available in the editor (the SDK's own state, without the page's checks). */
+    getUndoRedoState(): OfflineDiagramUndoRedoState;
+    /** Called when undo or redo availability changes. Returns the function that removes the listener. */
+    addUndoRedoStateChangedListener(listener: (state: OfflineDiagramUndoRedoState) => void): () => void;
+    /**
+     * Exports the current document without changing it; also works in read-only mode.
+     * drawio and xmind cover every canvas, vsdx and bpmn the current one. bpmn needs BPMN shapes on the current canvas
+     * and xmind a mind map or org chart; otherwise it fails with code `unsupported` and a message for the user.
+     */
+    exportAs(format: OfflineDiagramExportFormat, options?: OfflineDiagramExportOptions): Promise<OfflineDiagramExportResult>;
+}
+
+declare interface OfflineDiagramBaseOptions extends OfflineEditorBaseOptions {
+    suite: "diagram";
+    /** Diagram changesets are whole snapshots; there is no revision to continue. */
+    nextChangeSetRevision?: never;
+    productFontCatalog?: never;
+    user?: never;
+    link?: never;
+    help?: never;
+    viewPreferences?: never;
+    onSdkError?: never;
+}
+
+/** 功能区「导出」能产出的格式。 */
+export declare type OfflineDiagramExportFormat = "svg" | "png" | "jpeg" | "pdf" | "drawio" | "vsdx" | "bpmn" | "xmind";
+
+/** 导出参数：只对 svg / png / jpeg / pdf 生效，drawio / vsdx / bpmn / xmind 忽略。 */
+export declare interface OfflineDiagramExportOptions {
+    /** 只导出选中的图形和连线，默认整个画布。 */
+    readonly selection?: boolean;
+    /** 位图倍率（png / jpeg），默认 2。 */
+    readonly scale?: number;
+    /** 背景色；null 为透明（jpeg 用白色）。默认画布背景色。 */
+    readonly background?: string | null;
+    /** 内容四周留白（像素），默认 20。 */
+    readonly padding?: number;
+}
+
+export declare interface OfflineDiagramExportResult {
+    readonly bytes: ArrayBuffer;
+    readonly format: OfflineDiagramExportFormat;
+    readonly mimeType: string;
+}
+
+/**
+ * 绘图。内容是 Kit 的 diagram-v1 信封：.modiagram，或导入的 draw.io / Visio / BPMN / XMind
+ * （导入的记录只能另存为 .modiagram）。编辑时每份快照写进 Kit 的 `embedding` 媒体（`attachment.store`）；
+ * 功能区「导出」经 `editor.on("export")` 交给 Host 写文件。
+ */
+export declare type OfflineDiagramOptions = OfflineDiagramBaseOptions & ({
+    mode: "readonly";
+    attachment?: OfflineEditorAttachment & {
+        store?: never;
+    };
+} | {
+    mode: "edit";
+    attachment: OfflineEditableAttachment & {
+        store: OfflineMediaStore;
+    };
+});
+
+export declare interface OfflineDiagramUndoRedoState {
+    readonly canUndo: boolean;
+    readonly canRedo: boolean;
+}
+
 export declare interface OfflineEditableAttachment extends OfflineEditorAttachment {
     store?: OfflineMediaStore;
 }
@@ -482,6 +568,16 @@ export declare type OfflineEditor = OfflineEditorBase & ({
     readonly suite: "pdf";
     readonly api: {
         readonly pdf: OfflinePdfApi;
+    };
+} | {
+    readonly suite: "markdown";
+    readonly api: {
+        readonly markdown: OfflineMarkdownApi;
+    };
+} | {
+    readonly suite: "diagram";
+    readonly api: {
+        readonly diagram: OfflineDiagramApi;
     };
 });
 
@@ -509,6 +605,11 @@ declare interface OfflineEditorBase {
     on(event: "change", listener: (change: OfflineEditorChange) => void): () => void;
     /** 撤销、重做可用状态。注册时同步回调一次当前值，之后只在变化时回调。 */
     on(event: "undoRedoStateChange", listener: (state: EditorUndoRedoState) => void): () => void;
+    /**
+     * 套件功能区「导出」的文件（当前只有绘图会触发），由 Host 写盘（如弹出另存为对话框）。只能注册一个监听；
+     * 返回的 Promise 拒绝时功能区提示导出失败。没有注册监听时导出失败，页面不会自行下载。
+     */
+    on(event: "export", listener: (file: OfflineEditorExportedFile) => void | Promise<void>): () => void;
     on(event: PageEventName, listener: (state: OfflineEditorState) => void): () => void;
     start(): Promise<void>;
     prepare(): Promise<void>;
@@ -518,7 +619,7 @@ declare interface OfflineEditorBase {
 
 declare interface OfflineEditorBaseOptions {
     container: HTMLElement;
-    suite: "document" | "sheet" | "presentation" | "pdf";
+    suite: "document" | "sheet" | "presentation" | "pdf" | "markdown" | "diagram";
     content: unknown;
     file?: OfflineEditorFile;
     language: string;
@@ -536,12 +637,21 @@ declare interface OfflineEditorBaseOptions {
 
 export declare type OfflineEditorChange = Omit<OutboundChangeset, "documentHandle" | "suite">;
 
+/** What the page hands the host for the public `export` event. */
+export declare interface OfflineEditorExportedFile {
+    readonly bytes: ArrayBuffer;
+    /** Suggested file name with extension (the current canvas name). */
+    readonly name: string;
+    readonly format: OfflineDiagramExportFormat;
+    readonly mimeType: string;
+}
+
 export declare interface OfflineEditorFile extends OfflineFileMetadata {
     id?: string;
     name?: string;
 }
 
-export declare type OfflineEditorOptions = OfflineWriterOptions | OfflineSheetOptions | OfflinePresentationOptions | OfflinePdfOptions;
+export declare type OfflineEditorOptions = OfflineWriterOptions | OfflineSheetOptions | OfflinePresentationOptions | OfflinePdfOptions | OfflineMarkdownOptions | OfflineDiagramOptions;
 
 export declare type OfflineEditorRequest = Omit<PageRequest, "viewId" | "documentHandle" | "instanceId">;
 
@@ -623,6 +733,7 @@ export declare type OfflineEditRestrictionVerifyResult = {
  * - writerClipboardLocalImage：Writer 的 `clipboard.loadLocalImage`（读剪贴板 HTML 里 `file:` 本地图片，WPS mac 复制图片）。
  *   0.3.0-rc.22 及更早的页面包只有 writerClipboard，会把 `loadLocalImage` 当未知键拒绝，宿主须按本项单独判断。
  * - writerAssetCopy：Writer 的 `attachment.store.copy`（跨文档粘贴复制资源）。
+ * - sheetAssetCopy：Sheet 的 `attachment.store.copy`（跨文档粘贴浮动图片时复制资源；旧页面包收下 `copy` 但不调用）。
  * - writerImageFormats：Writer 的 `imageFormats` 创建选项与 `getSupportedImageFormats` 查询。
  * - writerClipboardStaging：Writer 的 `clipboardStaging` 创建选项（宿主转发通道 `call` 与 Kit 的 `kitRootId`；
  *   剪贴板暂存与解析由页面包发起）。
@@ -663,6 +774,88 @@ export declare interface OfflineFontProvider {
 declare interface OfflineLocalPickedFile {
     name: string;
     url: string;
+}
+
+export declare interface OfflineMarkdownApi {
+    /** The page's current text (LF), for comparison with the text Kit composed. */
+    exportSnapshot(): Promise<string>;
+    /** Undoes one step like the ribbon button; refused while the page cannot edit. */
+    undo(): Promise<void>;
+    /** Redoes one step; same rules as undo. */
+    redo(): Promise<void>;
+    /** Whether undo and redo are available in the editor (the SDK's own state, without the page's checks). */
+    getUndoRedoState(): OfflineMarkdownUndoRedoState;
+    /** Called when undo or redo availability changes. Returns the function that removes the listener. */
+    addUndoRedoStateChangedListener(listener: (state: OfflineMarkdownUndoRedoState) => void): () => void;
+    /**
+     * Exports the current document without changing it; also works in read-only mode.
+     * `md` is one self-contained file (UTF-8, LF, no BOM): every Kit image is inlined as a `data:` URL. It fails
+     * with `invalid-state` if an image cannot be read. To write the file back in its original encoding with the
+     * images in `<name>.assets/`, use Kit's export instead.
+     * `png` / `jpeg` render the whole document; a document too long for one image fails with code `unsupported`.
+     */
+    exportAs(format: OfflineMarkdownExportFormat, options?: OfflineMarkdownExportOptions): Promise<OfflineMarkdownExportResult>;
+}
+
+declare interface OfflineMarkdownBaseOptions extends OfflineEditorBaseOptions {
+    suite: "markdown";
+    /** Markdown changesets are whole texts; there is no revision to continue. */
+    nextChangeSetRevision?: never;
+    productFontCatalog?: never;
+    user?: never;
+    link?: never;
+    help?: never;
+    viewPreferences?: never;
+    onSdkError?: never;
+}
+
+/** What `exportAs` can produce. PDF is not offered: hosts print the page themselves. */
+export declare type OfflineMarkdownExportFormat = "md" | "png" | "jpeg";
+
+/** Image export options: used by png / jpeg, ignored by md. */
+export declare interface OfflineMarkdownExportOptions {
+    /** Pixel ratio; defaults to the screen's (at least 2) and is lowered for very long documents (see `downscaled`). */
+    readonly scale?: number;
+    /** Image width in CSS pixels, padding included; default 840. */
+    readonly width?: number;
+    /** Margin around the content in CSS pixels; default 40. */
+    readonly padding?: number;
+    /** JPEG quality 0–1; default 0.92. */
+    readonly quality?: number;
+}
+
+export declare interface OfflineMarkdownExportResult {
+    readonly bytes: ArrayBuffer;
+    readonly format: OfflineMarkdownExportFormat;
+    readonly mimeType: string;
+    /** png / jpeg only: pixel size, the scale used, and whether it is below the one requested. */
+    readonly image?: {
+        readonly width: number;
+        readonly height: number;
+        readonly scale: number;
+        readonly downscaled: boolean;
+    };
+}
+
+/**
+ * Markdown。图片统一由 Kit 管：编辑时插图写进 Kit 的 `image` 媒体（`attachment.store`），显示经
+ * `assets` 的受控读取；远程图片与 Kit 没能收进来的相对路径显示占位图，页面不联网也不读本地文件。
+ */
+export declare type OfflineMarkdownOptions = OfflineMarkdownBaseOptions & ({
+    mode: "readonly";
+    attachment?: OfflineEditorAttachment & {
+        store?: never;
+    };
+} | {
+    mode: "edit";
+    attachment: OfflineEditableAttachment & {
+        store: OfflineMediaStore;
+    };
+});
+
+export declare interface OfflineMarkdownUndoRedoState {
+    readonly canUndo: boolean;
+    readonly canRedo: boolean;
 }
 
 declare interface OfflineMediaStore {
@@ -924,7 +1117,18 @@ export declare interface OfflineSheetApi {
         canUndo: boolean;
         canRedo: boolean;
     }>;
+    /**
+     * Runs `callback` (which may call any write of this API) as one undo step, like Excel's one `context.sync()`. If it throws and
+     * something was already written, that step is undone before the error is passed on (it can then be redone). Any write
+     * started while it runs — from the callback or not, including another `batchChanges` or a composed write such as `moveTo`
+     * that is not awaited by it — joins the same step and is undone with it; such a joined call does not roll back on its own.
+     * Whether something was written is told by the editor's change notification, waited for up to one second after an error: an
+     * earlier write whose notification arrives late can be taken as this one's. Refused on a read-only page.
+     */
+    batchChanges<T>(callback: () => T | Promise<T>): Promise<Awaited<T>>;
     readonly workbook: OfflineSheetWorkbook;
+    readonly formula: OfflineSheetFormula;
+    readonly names: OfflineSheetNames;
     readonly activeSheet: OfflineSheetWorksheet;
     readonly selections: OfflineSheetSelection[] | null;
     readonly activeCell: OfflineSheetCell | null;
@@ -968,7 +1172,8 @@ export declare interface OfflineSheetApi {
 
 declare interface OfflineSheetBaseOptions extends OfflineEditorBaseOptions {
     suite: "sheet";
-    language: "zh-CN";
+    /** One of `SHEET_LANGUAGES`. */
+    language: OfflineSheetLanguage;
     /** Sheet interface settings; see OfflineSheetUiOptions. Accepted in read-only and edit mode. */
     ui?: OfflineSheetUiOptions;
     productFontCatalog?: never;
@@ -977,6 +1182,13 @@ declare interface OfflineSheetBaseOptions extends OfflineEditorBaseOptions {
     help?: never;
     viewPreferences?: never;
     onSdkError?: never;
+}
+
+export declare interface OfflineSheetCalculationOptions {
+    mode: string;
+    iterativeCalculation: boolean;
+    maxIterations: number;
+    maxChange: number;
 }
 
 export declare interface OfflineSheetCell {
@@ -988,6 +1200,8 @@ export declare interface OfflineSheetCell {
     getCellData(): OfflineSheetCellData;
     /** Writes a formula (`=SUM(A1:A3)`) into the cell; `null` clears it. Refused on a read-only page. */
     setCellFormula(formula: string | null, useR1C1?: boolean): void;
+    /** Checks or unchecks a checkbox cell. Refused on a read-only page. */
+    setCheckbox(checked: boolean): void;
 }
 
 export declare interface OfflineSheetCellData {
@@ -1008,6 +1222,19 @@ export declare type OfflineSheetCellValue = {
     };
 };
 
+/** One cell of `getValuesAsJson()`, shaped like Excel's `Range.valuesAsJson` entry. */
+export declare type OfflineSheetCellValueJson = CellValueJson;
+
+/** A chart: its type, data range, position (pixels) and settings (title, legend, axes, data labels…). */
+export declare interface OfflineSheetChart extends OfflineSheetFields {
+    chartId: string;
+    sheetId: string;
+    chartType: string;
+    range?: OfflineSheetRangeValue;
+    position: OfflineSheetChartPosition;
+    settings: OfflineSheetFields;
+}
+
 export declare interface OfflineSheetChartFromSelection {
     /** The data range; the current selection when omitted. */
     range?: OfflineSheetRangeValue;
@@ -1017,6 +1244,20 @@ export declare interface OfflineSheetChartFromSelection {
         position?: Partial<OfflineSheetChartPosition>;
     };
     [option: string]: unknown;
+}
+
+/** A chart drawn as an image: the query it answers plus the PNG as plain base64 (no `data:image/png;base64,` prefix). */
+export declare interface OfflineSheetChartImage extends OfflineSheetChartImageQuery {
+    image: string;
+}
+
+/** Which chart to draw as an image, and at what size in pixels. */
+export declare interface OfflineSheetChartImageQuery {
+    chartId: string;
+    width: number;
+    height: number;
+    /** Device pixel ratio of the image; the editor's default when left out. */
+    pixelRatio?: number;
 }
 
 /** Where `charts.addFromSelection()` puts the chart, in cells and pixel offsets. */
@@ -1030,23 +1271,232 @@ export declare interface OfflineSheetChartPosition {
     alignToCell?: boolean;
 }
 
-/** The charts of one worksheet. */
+/** The charts of one worksheet. `addFromSelection`, `update` and `delete` are refused on a read-only page. */
 export declare interface OfflineSheetCharts {
     /** Inserts a chart of the selected (or given) range; resolves with its id and type, or undefined when none was made. */
     addFromSelection(params?: OfflineSheetChartFromSelection): Promise<{
         chartId: string;
         chartType: string;
     } | undefined>;
+    /**
+     * The chart record as the editor keeps it. Newer Sheet editors also read back
+     * `settings.series[i]` name / axisGroup / values / valuesSource / categoriesSource and dataLabels, and `titleVisible` on the
+     * chart and its axes; `update` accepts `settings.series[i].dataLabels`. On the Sheet editor locked in this release these keys,
+     * and the ones below, are absent.
+     * Newer Sheet editors also take Excel-named axis keys on `primaryCategoryAxis` / `primaryValueAxis` / `secondaryValueAxis`, written by
+     * `update` and read back here with Office enum strings: `type`, `left` / `top` / `width` / `height` (points, approximate),
+     * tick marks, tick label position / spacing / `textOrientation` / `alignment` / `offset` / `multiLevel`, `majorUnit` / `minorUnit`,
+     * `scaleType` / `logBase`, `linkNumberFormat`, `displayUnit` / `customDisplayUnit` / `showDisplayUnitLabel`, `visible`,
+     * `isBetweenCategories`, `position` / `positionAt`, gridline and axis line formats, `font`, `fill`, axis title orientation / fill /
+     * border, `categoryType` and time units (stored, not drawn on a time scale); `primaryCategoryAxis.categoryNamesSource` sets every
+     * series' category range (Excel `setCategoryNames`) and `settings.series[i].categories` reads the category values.
+     * They also take Excel-named series format keys on `settings.series[i]`, written by `update` and read back here:
+     * `fill`, `lineFormat`, `showShadow`, `invertIfNegative` / `invertColor`, `gapWidth` / `overlap` / `varyByCategories`,
+     * `explosion` / `firstSliceAngle` / `showLeaderLines` / `doughnutHoleSize`, `markerStyle` / `markerSize` / marker colors,
+     * `bubbleScale` / `bubbleSizesSource` (Excel `setBubbleSizes`), `showConnectorLines`, `pointFills`, `xErrorBars` / `yErrorBars`
+     * and `binOptions` (Office enum strings). The editor stores them in `settings.seriesOptions` / `settings.seriesFormats`.
+     * They also add four chart types: `chartType` `boxwhisker`, `treemap`, `pieOfPie` and `regionMap` (also accepted by
+     * `addFromSelection`'s `recommendation.chartType` and by `update`). The editor keeps the type in `settings.extendedChartType`
+     * and stores a base type older editors draw instead (columnClustered, sunburst, pie, columnClustered). Their series keys:
+     * `boxwhiskerOptions`, `parentLabelStrategy`, `secondPlotSize`, `splitType` / `splitValue`, the ten `gradient*` keys and
+     * `mapOptions` (`labelStrategy`, `level`, `projectionType`), with Office enum strings.
+     */
+    get(chartId: string): Promise<OfflineSheetChart | undefined>;
+    getAll(query?: OfflineSheetFields): Promise<OfflineSheetChart[]>;
+    /** Changes the chart type, range, position or settings; resolves with the chart as it now is. */
+    update(chartId: string, changes: OfflineSheetFields): Promise<OfflineSheetChart>;
+    delete(chartId: string): Promise<void>;
+    /**
+     * Draws charts as images, found by `chartId`: one entry per query, undefined for a chart that is not there.
+     * `image` is the PNG as plain base64 without a `data:` prefix, as Excel's `Chart.getImage` returns it.
+     * The Sheet editor this package locks resolves with undefined on the offline page (its export goes
+     * through a chart export component the page does not mount), so check for an array before reading it.
+     */
+    export(charts: OfflineSheetChartImageQuery[]): Promise<(OfflineSheetChartImage | undefined)[] | undefined>;
 }
 
-export declare type OfflineSheetFontFace = SheetFontFace;
+/**
+ * Conditional formats of one worksheet. Writes are refused on a read-only page. Newer Sheet editors read and write `formulaR1C1` on
+ * custom formula rules (relative to the top-left of all the rule's ranges, as the engine evaluates it); the Sheet editor locked in
+ * this release ignores it.
+ */
+export declare interface OfflineSheetConditionalFormats {
+    add(rule: OfflineSheetRuleInput): OfflineSheetRule;
+    get(ruleId: string): OfflineSheetRule | undefined;
+    getAll(query?: OfflineSheetFields): OfflineSheetRule[];
+    update(ruleId: string, changes: OfflineSheetFields): OfflineSheetRule;
+    /**
+     * Replaces a rule with `rule` (any type; `ranges`, `stopIfTrue` and `name` default to the old rule's) at the old rule's place
+     * in the priority order: Excel's `changeRuleTo*`, or clearing its style (`update` cannot change the type or drop style keys).
+     * The new rule has a new id. One undo step; refused on a read-only page.
+     */
+    replace(ruleId: string, rule: OfflineSheetRuleInput): Promise<OfflineSheetRule>;
+    delete(ruleId: string): void;
+    deleteByRange(range: OfflineSheetRangeValue | OfflineSheetRangeValue[]): void;
+    clear(): void;
+    count(query?: OfflineSheetFields): number;
+}
 
-export declare type OfflineSheetFontMeta = SheetFontMeta;
+/** Data validations of one worksheet. Writes are refused on a read-only page. */
+export declare interface OfflineSheetDataValidations {
+    add(rule: OfflineSheetRuleInput): OfflineSheetRule;
+    get(ruleId: string): OfflineSheetRule | undefined;
+    getAll(query?: OfflineSheetFields): OfflineSheetRule[];
+    update(ruleId: string, changes: OfflineSheetFields): OfflineSheetRule;
+    delete(ruleId: string): void;
+    deleteByRange(range: OfflineSheetRangeValue | OfflineSheetRangeValue[]): void;
+    clear(): void;
+    count(query?: OfflineSheetFields): number;
+    getForCell(cell: {
+        row: number;
+        column: number;
+    }): OfflineSheetRule | undefined;
+    /** Whether `value` would pass the rule of the cell. */
+    validate(cell: {
+        row: number;
+        column: number;
+    }, value: string | number | boolean | Date | null): boolean;
+}
 
-export declare interface OfflineSheetFonts extends SheetFontsOptions {
+export declare interface OfflineSheetDefinedName extends OfflineSheetFields {
+    name: string;
+    scope: string;
+    formula: string;
+}
+
+/** Duplicate values in one worksheet. `remove` is refused on a read-only page. */
+export declare interface OfflineSheetDuplicates {
+    /** Removes rows whose values repeat in the given columns (all columns of the range when omitted). */
+    remove(options?: {
+        range?: OfflineSheetRangeValue | OfflineSheetRangeValue[];
+        ignoreHeading?: boolean;
+        expandRange?: boolean;
+        columns?: number[];
+    }): void;
+    /** Each value that occurs more than once, with how often. */
+    count(range?: OfflineSheetRangeValue | OfflineSheetRangeValue[]): {
+        value: OfflineSheetCellValue;
+        count: number;
+    }[];
+}
+
+/**
+ * Fields of a record the editor returns or accepts (a rule, pivot table, slicer…). The named fields identify it; the
+ * others follow the locked Sheet editor and pass through unchanged.
+ */
+export declare interface OfflineSheetFields {
+    [field: string]: unknown;
+}
+
+/** The filter of one worksheet. Everything except `get` is refused on a read-only page. */
+export declare interface OfflineSheetFilter {
+    create(options?: OfflineSheetFields): void;
+    delete(): void;
+    reset(): void;
+    get(): OfflineSheetFilterInfo | undefined;
+    apply(options: OfflineSheetFields): void;
+    clear(column?: number): void;
+    reapply(): void;
+    sort(options: OfflineSheetFields): void;
+}
+
+export declare interface OfflineSheetFilterInfo extends OfflineSheetFields {
+    range: OfflineSheetRangeValue;
+    filteredOutRows: number[];
+}
+
+/** Options of `range.find`, as Excel's `SearchCriteria` (`searchDirection`: `"Forward"` or `"Backward"`). */
+export declare interface OfflineSheetFindOptions {
+    completeMatch?: boolean;
+    matchCase?: boolean;
+    searchDirection?: string;
+}
+
+export declare interface OfflineSheetFontFace {
+    meta: OfflineSheetFontMeta;
+    url?: string;
+}
+
+export declare interface OfflineSheetFontMeta {
+    name: {
+        fontFamily?: Record<string, string>;
+        fullName?: Record<string, string>;
+        fontSubfamily?: Record<string, string>;
+        postScriptName?: Record<string, string>;
+    };
+    os2?: {
+        usWeightClass?: number;
+        italic?: boolean;
+        isSymbol?: boolean;
+    };
+}
+
+export declare interface OfflineSheetFonts extends Omit<EditorFontsOptions, "list"> {
     list: {
         getAll(): Promise<OfflineSheetFontFace[]>;
     };
+}
+
+/** Workbook calculation. `recalculate` and `setCalculationOptions` are refused on a read-only page. */
+export declare interface OfflineSheetFormula {
+    /** Recalculates every formula in the workbook. */
+    recalculate(): void;
+    setCalculationOptions(options: Partial<OfflineSheetCalculationOptions>): void;
+    getCalculationOptions(): OfflineSheetCalculationOptions;
+}
+
+export declare interface OfflineSheetGroup extends OfflineSheetFields {
+    groupId: string;
+    sheetId: string;
+    type: "rows" | "columns";
+    start: number;
+    end: number;
+    level: number;
+    isCollapsed: boolean;
+}
+
+/** Row and column groups (outline) of one worksheet. Everything except `get`, `getAll` and `count` is refused on a read-only page. */
+export declare interface OfflineSheetGroups {
+    add(group: OfflineSheetFields & {
+        range: OfflineSheetRangeValue;
+    }): OfflineSheetGroup;
+    get(groupId: string): OfflineSheetGroup | undefined;
+    getAll(query?: OfflineSheetFields): OfflineSheetGroup[];
+    delete(groupId: string): void;
+    deleteByRange(range: OfflineSheetRangeValue, options?: OfflineSheetFields): void;
+    clear(query?: OfflineSheetFields): void;
+    expand(groupId: string): void;
+    collapse(groupId: string): void;
+    expandAll(options?: {
+        type?: "rows" | "columns";
+        level?: number;
+    }): void;
+    collapseAll(options?: {
+        type?: "rows" | "columns";
+        level?: number;
+    }): void;
+    count(query?: OfflineSheetFields): number;
+}
+
+/** A language the Sheet editor can be created in; see `SHEET_LANGUAGES`. */
+export declare type OfflineSheetLanguage = typeof SHEET_LANGUAGES[number];
+
+/**
+ * Defined names of the workbook. Writes are refused on a read-only page. Newer Sheet editors also read back the evaluated name:
+ * `type` (Range / Double / String / Boolean / Error / Array), `value`, `arrayValues` and `rangeAddress` (Excel NamedItem); on the
+ * Sheet editor locked in this release these keys are absent.
+ */
+export declare interface OfflineSheetNames {
+    add(name: OfflineSheetFields & {
+        name: string;
+        formula: string;
+    }): OfflineSheetDefinedName;
+    get(name: string, target?: OfflineSheetFields): OfflineSheetDefinedName | undefined;
+    getAll(query?: OfflineSheetFields): OfflineSheetDefinedName[];
+    update(name: string, changes: OfflineSheetFields, target?: OfflineSheetFields): OfflineSheetDefinedName;
+    delete(name: string, target?: OfflineSheetFields): void;
+    clear(query?: OfflineSheetFields): void;
+    count(query?: OfflineSheetFields): number;
 }
 
 export declare type OfflineSheetOptions = OfflineSheetBaseOptions & ({
@@ -1064,16 +1514,87 @@ export declare type OfflineSheetOptions = OfflineSheetBaseOptions & ({
     attachment?: OfflineEditableAttachment;
 });
 
+export declare interface OfflineSheetPivotTable extends OfflineSheetFields {
+    pivotTableId: string;
+    sheetId: string;
+}
+
+/**
+ * Pivot tables of one worksheet. Writes are refused on a read-only page. Newer Sheet editors also read back `id` on row / column /
+ * page / data fields, `items` (Excel PivotItem: id, name, visible, isExpanded) on row / column fields, and `layout` (range,
+ * rowLabelRange, columnLabelRange, dataBodyRange, filterAxisRange from the last render); on the Sheet editor locked in this release
+ * these keys, and the ones below, are absent.
+ * Newer Sheet editors also take optional keys, read back with Excel's defaults when absent: `name` (Excel PivotTable.name; `add` gives
+ * 数据透视表N when omitted, names are unique in the workbook), the switches allowMultipleFiltersPerField / enableDataValueEditing /
+ * refreshOnOpen / useCustomSortLists and page-field `enableMultipleFilterItems` (stored only), the layout options fillEmptyCells /
+ * emptyCellText (written into empty data cells) and altTextTitle / altTextDescription / autoFormat / preserveFormatting /
+ * enableFieldList (stored only), and `filter.labelFilter` on row / column / page fields (Excel label filter, applied with
+ * excludeValues; value and date filters are refused). refresh is not needed: the editor recalculates when the source changes.
+ * Known limit: an older editor client keeps only its own list of definition keys, so one edit of the pivot table there drops
+ * the twelve top-level keys above (they read back as their defaults); field-level keys survive.
+ * Also on newer Sheet editors, with the same old-client limit for the top-level keys: `layoutType` ('Outline' | 'Tabular'; read back from
+ * subtotalTop when absent, Compact is refused), `showFieldHeaders` (false blanks the row / column field name cells) and
+ * `blankLineAfterEachItem` (Excel displayBlankLineAfterEachItem: a blank row after each outer row item); row fields read back
+ * `subtotals` (Excel Subtotals object: automatic on outer fields that show subtotals, all false on the innermost field) and take
+ * function subtotals ({ automatic: false, sum: true, … }) drawn as one row per function.
+ * Newer Sheet editors also accept `layoutType: 'Compact'` (row labels in one column, indented by level; values on rows keep one column per
+ * field) and `add` defaults a new pivot table to Compact, as Excel does.
+ * They also read back `showAllItems: true` on row / column / page fields and accept a boolean `showAllItems` in `update`
+ * without storing it: Excel (Windows and Mac) always reads it back as true and the pivot table does not change.
+ */
+export declare interface OfflineSheetPivotTables {
+    add(pivotTable: OfflineSheetFields): OfflineSheetPivotTable;
+    get(pivotTableId: string): OfflineSheetPivotTable | undefined;
+    getAll(query?: OfflineSheetFields): OfflineSheetPivotTable[];
+    update(pivotTableId: string, changes: OfflineSheetFields): OfflineSheetPivotTable;
+    delete(pivotTableId: string): void;
+    deleteByRange(range: OfflineSheetRangeValue): void;
+    count(query?: OfflineSheetFields): number;
+}
+
 export declare interface OfflineSheetRange {
     readonly type: "cells" | "rows" | "columns" | "sheet";
     readonly row: number;
     readonly column: number;
     readonly rowCount: number;
     readonly columnCount: number;
+    /** Id of the worksheet the range is on (`workbook.getWorksheetById` finds it), like Excel's `Range.worksheet`. */
+    readonly sheetId: string;
     getText(): string;
     getHtml(): string;
     getValue(): (OfflineSheetCellValue | null)[][];
     getData(): OfflineSheetCellData[][];
+    /** Formulas row by row (`null` for a cell without one), in A1 style or R1C1 style. */
+    getFormula(useR1C1?: boolean): (string | null)[][];
+    /** A PNG image of the range as a data URL. */
+    getImage(): Promise<string>;
+    /** The merged areas inside the range (cell ranges), or null when there are none. */
+    getSpans(): Extract<OfflineSheetRangeValue, {
+        type: "cells";
+    }>[] | null;
+    /** Merges the range into one cell. Refused on a read-only page. */
+    setSpan(options?: {
+        skipConfirm?: boolean;
+    }): void;
+    /** Unmerges every merged area in the range. Refused on a read-only page. */
+    removeSpan(): void;
+    /** The cells both ranges cover, or null when they do not overlap. Throws for a range on another worksheet. */
+    getIntersection(other: OfflineSheetRangeInput): OfflineSheetRange | null;
+    /** The smallest range that covers this range and `other`. */
+    getBoundingRect(other: OfflineSheetRangeInput): OfflineSheetRange;
+    /** The bottom-right cell; for whole rows, columns or the sheet, at the worksheet's last row or column. */
+    getLastCell(): OfflineSheetRange;
+    /** The last column of the range (a whole column when the range is whole columns or the sheet). */
+    getLastColumn(): OfflineSheetRange;
+    /**
+     * Where Ctrl+arrow from `activeCell` (the top-left cell by default; must be one cell inside this range) stops, as one cell:
+     * the end of the block of values it is in, else the next cell with a value, else the worksheet's last row or column.
+     * `direction` is Excel's `KeyboardDirection` (`"Up"`, `"Down"`, `"Left"`, `"Right"`, any case). Hidden rows and columns
+     * are not skipped; a cell counts as filled when `getValue()` gives a value for it.
+     */
+    getRangeEdge(direction: string, activeCell?: OfflineSheetRangeInput): OfflineSheetRange;
+    /** Values with their types, like Excel's `Range.valuesAsJson` (String, Double, Boolean, Error, Empty; dates as Double). */
+    getValuesAsJson(): OfflineSheetCellValueJson[][];
     /** A1-style address, for example `Sheet1!A1:C3`. */
     readonly address: string;
     /** Writes values row by row from the top left of the range; `null` clears a cell. Refused on a read-only page. */
@@ -1082,6 +1603,58 @@ export declare interface OfflineSheetRange {
     setData(data: OfflineSheetWritableCellData[][]): void;
     /** Makes this range the worksheet's selection. */
     select(): void;
+    /** Clears values, formulas and styles of the range. Refused on a read-only page. */
+    clearAll(): void;
+    /** Clears the styles of the range and keeps its values. Refused on a read-only page. */
+    clearStyle(): void;
+    /**
+     * Excel `RangeFormat.adjustIndent`: adds `amount` (a whole number, may be negative) to each cell's indent and keeps the
+     * result within 0–250, Excel's indent range (that Excel clamps rather than fails at the edges is not recorded). One undo
+     * step; refused on a read-only page.
+     */
+    adjustIndent(amount: number): Promise<void>;
+    /**
+     * Excel `Range.format.borders` (RangeBorderCollection), inferred from `getData` because the editor keeps borders per cell
+     * only: always 8 sides in Excel's BorderIndex order (EdgeTop, EdgeBottom, EdgeLeft, EdgeRight, InsideVertical,
+     * InsideHorizontal, DiagonalDown, DiagonalUp; `sideIndex` is the side name). An outer side counts when every cell on that
+     * edge has it, an inside side when any shared edge has it, a diagonal when any cell has it; `border` is the editor's
+     * `[color, lineStyle]` of the first such cell or null. Each side's `tintAndShade` is 0 (the editor has no tint); the
+     * collection's is 0 only when all 8 sides have a line, else null. See compose.ts `borderCollection`.
+     */
+    getBorders(): {
+        count: number;
+        tintAndShade: number | null;
+        items: {
+            sideIndex: string;
+            border: unknown[] | null;
+            tintAndShade: number;
+        }[];
+    };
+    /**
+     * Excel `Range.copyFrom` for `copyType` `"Values"` only (other types are refused): the values of `source` (a range, range
+     * value or same-sheet address) go to the cells starting at this range's top-left cell. A formula whose value is not
+     * calculated yet makes it fail rather than copy an empty cell. One undo step; refused on a read-only page.
+     */
+    copyFrom(source: OfflineSheetRangeInput, copyType?: string): Promise<void>;
+    /**
+     * Excel `Range.moveTo`: moves values and styles to the cells starting at `destination`'s top-left cell and clears this range.
+     * A range holding formulas is refused (the editor cannot make references follow the move). Unlike Excel, formulas elsewhere
+     * that point at the moved cells are not updated, and merged cells, conditional formats and data validations stay where they
+     * were. One undo step; refused on a read-only page.
+     */
+    moveTo(destination: OfflineSheetRangeInput): Promise<void>;
+    /**
+     * Excel `Range.getSpecialCells`: the cells of the range that are `"Constants"` (filtered by `valueType`, Excel's
+     * `SpecialCellValueType`), `"Formulas"` or `"Blanks"`, as ranges. Cells in a row are joined, then rows with the same columns;
+     * the address matches Excel when the cells form rectangles. Empty when no cell matches (Excel throws ItemNotFound).
+     */
+    getSpecialCells(cellType: string, valueType?: string): OfflineSheetRange[];
+    /**
+     * Excel `Range.find` inside this range: the first cell (row by row; the last with `searchDirection: "Backward"`) whose
+     * displayed text contains `text` (equals it with `completeMatch`; case-sensitive with `matchCase`), or null. Uses the
+     * workbook search, so hidden rows count; Excel's start after the top-left cell is not followed.
+     */
+    find(text: string, options?: OfflineSheetFindOptions): Promise<OfflineSheetRange | null>;
     /** Where the range is drawn, relative to the browser window; null when it is outside the visible area. */
     getBounding(): {
         left: number;
@@ -1090,6 +1663,9 @@ export declare interface OfflineSheetRange {
         height: number;
     } | null;
 }
+
+/** Another range for the range operations: a range, a range value, or an A1 address (`"C3:F8"`, `"Sheet1!B:B"`) on the same worksheet. */
+export declare type OfflineSheetRangeInput = OfflineSheetRange | OfflineSheetRangeValue | string;
 
 export declare type OfflineSheetRangeValue = {
     type: "cells";
@@ -1109,9 +1685,160 @@ export declare type OfflineSheetRangeValue = {
     type: "sheet";
 };
 
+/** A cell note (Excel's note; Sheet calls it a remark). */
+export declare interface OfflineSheetRemark extends OfflineSheetFields {
+    sheetId: string;
+    row: number;
+    column: number;
+    content: string;
+}
+
+/** Notes of one worksheet. Writes are refused on a read-only page. */
+export declare interface OfflineSheetRemarks {
+    add(remark: OfflineSheetFields & {
+        row: number;
+        column: number;
+        content: string;
+    }): void;
+    getByCell(row: number, column: number): OfflineSheetRemark | undefined;
+    getContent(row: number, column: number): string | undefined;
+    getAll(query?: OfflineSheetFields): OfflineSheetRemark[];
+    update(remark: OfflineSheetFields & {
+        row: number;
+        column: number;
+    }): void;
+    deleteByCell(row: number, column: number): void;
+    deleteByRange(range?: OfflineSheetRangeValue | OfflineSheetRangeValue[]): void;
+}
+
+/** A conditional format or data validation rule; `type` names the kind of rule. */
+export declare interface OfflineSheetRule extends OfflineSheetFields {
+    id: string;
+    type: string;
+    ranges: OfflineSheetRangeValue[];
+}
+
+/** Rule input: the rule fields without `id`, with `ranges` (or one `range`) it applies to. */
+export declare type OfflineSheetRuleInput = OfflineSheetFields & {
+    type: string;
+};
+
 export declare interface OfflineSheetSelection {
     getRange(value?: OfflineSheetRangeValue): OfflineSheetRange | null;
     setRange(value: OfflineSheetRangeValue | null): void;
+}
+
+export declare interface OfflineSheetSlicer extends OfflineSheetFields {
+    slicerId: string;
+    sheetId: string;
+}
+
+/**
+ * Slicers of one worksheet. Writes are refused on a read-only page. Newer Sheet editors also return
+ * `name` (Excel `Slicer.name`) on a slicer and on each of its items: an item without a stored name reads as its field name, or
+ * the smallest free `"<field> N"` when that is taken; names are unique in the workbook, compared without case. `update` and
+ * `updateItem` take `name` and throw when it is taken.
+ */
+export declare interface OfflineSheetSlicers {
+    add(slicer: OfflineSheetFields): OfflineSheetSlicer;
+    get(slicerId: string): OfflineSheetSlicer | undefined;
+    getAll(query?: OfflineSheetFields): OfflineSheetSlicer[];
+    update(slicerId: string, changes: OfflineSheetFields): OfflineSheetSlicer;
+    updateItem(slicerId: string, fieldIndex: number, changes: OfflineSheetFields): OfflineSheetFields;
+    setFilter(slicerId: string, fieldIndex: number, options: OfflineSheetFields): OfflineSheetFields;
+    clearFilter(slicerId: string, fieldIndex?: number): void;
+    delete(slicerId: string): void;
+    deleteItem(slicerId: string, fieldIndex: number): void;
+    count(query?: OfflineSheetFields): number;
+    /**
+     * Excel `Slicer.slicerItems` for the field at `fieldIndex` (0 by default) of a slicer on a pivot table: one item per distinct
+     * value of that source column below its header (compared without case; empty cells make no item), numbers first, then text
+     * in alphabetical order; `isSelected` is true for every item while the slicer has no filter. `key` and `name` are the value
+     * as text. A slicer on another kind of source is refused. `hasData` (Excel SlicerItem.hasData) is inferred here: true when a
+     * source row with this item survives the other pivot fields' `excludeValues` (compared as the cell value's text; a label
+     * filter on another field is not taken into account).
+     */
+    getItems(slicerId: string, fieldIndex?: number): {
+        key: string;
+        name: string;
+        isSelected: boolean;
+        hasData: boolean;
+    }[];
+}
+
+/** Excel `TableSort.apply` arguments: `key` counts columns from the table's first column. */
+export declare interface OfflineSheetTableSortOptions {
+    fields: {
+        key: number;
+        ascending?: boolean;
+    }[];
+    matchCase?: boolean;
+    method?: "PinYin" | "StrokeCount";
+}
+
+/**
+ * A table style applied to a range (Sheet's counterpart of an Excel table). Newer Sheet editors also
+ * return `sort`: Excel `TableSort` `{ fields: { key, ascending }[]; matchCase; method: "PinYin" | "StrokeCount" }`, empty
+ * fields when the table has no sort state (it is kept in `ext.sort`, which also holds each field's title as `name`).
+ */
+export declare interface OfflineSheetTableStyle extends OfflineSheetFields {
+    id: string;
+    range: OfflineSheetRangeValue;
+}
+
+/** Table styles of one worksheet. Writes are refused on a read-only page. */
+export declare interface OfflineSheetTableStyles {
+    add(style: OfflineSheetFields & {
+        range: OfflineSheetRangeValue;
+    }): OfflineSheetTableStyle;
+    get(styleId: string): OfflineSheetTableStyle | undefined;
+    getAll(query?: OfflineSheetFields): OfflineSheetTableStyle[];
+    update(styleId: string, changes: OfflineSheetFields): OfflineSheetTableStyle;
+    /**
+     * Excel `Table.showTotals`: turns the total row on by growing the table one row down (that row must be empty and inside the
+     * worksheet) and setting `style.totalRow`, or off by shrinking it one row, clearing that row and `style.totalRow`. Nothing
+     * happens when it is already so.
+     * One undo step; refused on a read-only page.
+     */
+    setTotalRow(styleId: string, show: boolean): Promise<void>;
+    /**
+     * Excel `TableSort.apply`: sorts the rows below the title row (and above the total row) and keeps the sort state. Needs a newer
+     * Sheet editor; `undefined` on the Sheet editor locked in this release.
+     * One undo step; refused on a read-only page.
+     */
+    sort?(styleId: string, options: OfflineSheetTableSortOptions): OfflineSheetTableStyle;
+    /** Excel `TableSort.reapply`: sorts again by the kept state; nothing happens without one. Same availability as `sort`. */
+    reapplySort?(styleId: string): OfflineSheetTableStyle;
+    /** Excel `TableSort.clear`: drops the kept sort state; cells stay as they are. Same availability as `sort`. */
+    clearSort?(styleId: string): OfflineSheetTableStyle;
+    delete(styleId: string): void;
+    deleteByRange(range: OfflineSheetRangeValue | OfflineSheetRangeValue[]): void;
+    clear(): void;
+    count(query?: OfflineSheetFields): number;
+}
+
+export declare interface OfflineSheetTextBox extends OfflineSheetFields {
+    textBoxId: string;
+    sheetId: string;
+    position: OfflineSheetFields;
+}
+
+/**
+ * Text boxes of one worksheet. Writes are refused on a read-only page. Newer Sheet editors read and write `textStyle`
+ * horizontalOverflow / verticalOverflow / readingOrder / autoSize (Excel TextFrame horizontalOverflow, verticalOverflow,
+ * readingOrder, autoSizeSetting); absent keys read back Clip / Clip / LeftToRight / AutoSizeNone (how the editor draws them),
+ * and `add` writes Excel's addTextBox defaults (Overflow / Overflow / LeftToRight / AutoSizeShapeToFitText). Newer editors also make
+ * autoSize take effect (ShapeToFitText sets the box height, TextToFitShape shrinks the font) and adds the optional top-level keys
+ * `name`, `altTextTitle`, `altTextDescription`, `lockAspectRatio`, `visible`, `placement` ('TwoCell' | 'OneCell' | 'Absolute'; `add`
+ * writes TwoCell, absent reads back OneCell) and `zOrder`; reads also give `level` 0, `connectionSiteCount` 4 and `zOrderPosition`,
+ * and `update` takes `zOrder` ('BringToFront' | 'BringForward' | 'SendToBack' | 'SendBackward') or a `zOrderPosition`.
+ */
+export declare interface OfflineSheetTextBoxes {
+    add(textBox: OfflineSheetFields): OfflineSheetTextBox;
+    get(textBoxId: string): OfflineSheetTextBox | undefined;
+    getAll(): OfflineSheetTextBox[];
+    update(textBoxId: string, changes: OfflineSheetFields): OfflineSheetTextBox;
+    delete(textBoxId: string): void;
 }
 
 /** Sheet's own interface settings a Host may choose. */
@@ -1132,8 +1859,32 @@ export declare interface OfflineSheetWorkbook {
     getWorksheetById(sheetId: string): OfflineSheetWorksheet | null;
     getActiveWorksheet(): OfflineSheetWorksheet;
     setActiveWorksheet(sheetId: string): void;
-    /** Adds a worksheet named `name` at `index` (the end without one). Refused on a read-only page. */
-    addWorksheet(name?: string, index?: number): void;
+    /**
+     * Adds a worksheet named `name` at `index` (the end without one) and keeps the current worksheet active, as Excel's
+     * `worksheets.add` does: the previous worksheet is active again before this returns. The returned promise settles once its
+     * rendering finishes; it throws or rejects if switching back fails, in which case the worksheet has still been added and
+     * which worksheet is active is unspecified. Refused on a read-only page.
+     */
+    addWorksheet(name?: string, index?: number): Promise<void>;
+    /** Deletes a worksheet. Refused on a read-only page. */
+    deleteWorksheet(sheetId: string): void;
+    /**
+     * Finds `text` in every worksheet without touching the view; resolves with the matching cells by worksheet id.
+     * (`worksheet.search` only highlights matches in the interface.)
+     */
+    search(text: string): Promise<Record<string, {
+        row: number;
+        column: number;
+        text: string;
+    }[]>>;
+    /**
+     * Excel `Workbook.onSelectionChanged` (and `WorksheetCollection.onSelectionChanged`): `listener` gets each selection change on
+     * the worksheets that exist when this is called (worksheets added later are not covered). Returns the unsubscribe function.
+     */
+    addSelectionChangedListener(listener: (range: {
+        sheet: string;
+        ranges: OfflineSheetRangeValue[] | null;
+    }) => void): () => void;
 }
 
 export declare interface OfflineSheetWorksheet {
@@ -1171,6 +1922,8 @@ export declare interface OfflineSheetWorksheet {
     getRange(range: OfflineSheetRangeValue): OfflineSheetRange | null;
     /** The range from A1 to the last cell with content, or null for an empty worksheet. */
     getUsedRange(): OfflineSheetRange | null;
+    /** Shows or hides this worksheet (its tab); `visible` reads it back. Refused on a read-only page. */
+    setVisible(visible: boolean): void;
     /** The write operations below are refused on a read-only page. */
     rename(name: string): void;
     addRows(index: number, count: number, direction?: "up" | "down"): void;
@@ -1182,7 +1935,69 @@ export declare interface OfflineSheetWorksheet {
         width: number;
     }[]): void;
     setFrozenRowCount(count: number): void;
+    getFrozenRowCount(): number;
+    setFrozenColumnCount(count: number): void;
+    getFrozenColumnCount(): number;
+    setGridlineVisible(visible: boolean): void;
+    getGridlineVisible(): boolean;
+    /** Sets the sheet tab color (`#RRGGBB`). */
+    setTabColor(color: string): void;
+    getTabColor(): string | undefined;
+    /** Sorts `range` (the used range when omitted) by the conditions in order. */
+    sort(options: {
+        range?: OfflineSheetRangeValue;
+        conditions: OfflineSheetFields[];
+        ignoreHeading?: boolean;
+    }): void;
+    /** Fills `target` from `source` (series, copy, or `intelligent` like flash fill). */
+    fill(options: {
+        source: OfflineSheetRangeValue;
+        target: OfflineSheetRangeValue;
+        type?: string;
+        direction?: string;
+    }): void;
+    /** Replaces `oldText` with `newText` in the worksheet or the given ranges; reports the cells replaced and those that failed. */
+    replace(oldText: string, newText: string, range?: OfflineSheetRangeValue | OfflineSheetRangeValue[]): {
+        replaced: OfflineSheetFields[];
+        failed: OfflineSheetFields[];
+    };
+    /** Row heights and column widths are in pixels. */
+    setRowsHeight(rows: {
+        row: number;
+        height: number;
+    }[]): void;
+    getRowHeight(row: number): number;
+    getColumnWidth(column: number): number;
+    /**
+     * Fits row heights to their content (Excel autofitRows). Needs a newer Sheet editor; `undefined` on the Sheet editor locked in
+     * this release.
+     */
+    autoFitRows?(rows: number[]): void;
+    /** Fits column widths to their content (Excel autofitColumns). Same availability as `autoFitRows`. */
+    autoFitColumns?(columns: number[]): void;
+    /**
+     * The worksheet's default row height and column width in pixels (Excel standardHeight / standardWidth); read only. Same
+     * availability as `autoFitRows`.
+     */
+    getStandardSize?(): {
+        rowHeight: number;
+        columnWidth: number;
+    };
+    setRowsVisible(rows: number[], visible: boolean): void;
+    getRowVisible(row: number): boolean;
+    setColumnsVisible(columns: number[], visible: boolean): void;
+    getColumnVisible(column: number): boolean;
     readonly charts: OfflineSheetCharts;
+    readonly pivotTables: OfflineSheetPivotTables;
+    readonly conditionalFormats: OfflineSheetConditionalFormats;
+    readonly dataValidations: OfflineSheetDataValidations;
+    readonly filter: OfflineSheetFilter;
+    readonly slicers: OfflineSheetSlicers;
+    readonly tableStyles: OfflineSheetTableStyles;
+    readonly groups: OfflineSheetGroups;
+    readonly duplicates: OfflineSheetDuplicates;
+    readonly remarks: OfflineSheetRemarks;
+    readonly textBoxes: OfflineSheetTextBoxes;
 }
 
 /**
@@ -1319,11 +2134,13 @@ export declare type OfflineWriterImageFormatsOption = {
 export declare interface OfflineWriterImageFormatsReport {
     /** 实际开放的格式 id，按 Writer 格式表顺序。 */
     readonly effective: readonly string[];
-    /** Writer 可插入的格式 id。 */
+    /** Writer 可插入的格式 id（不含新插入已暂停的格式）。 */
     readonly writer: readonly string[];
-    /** Kit 能写进 docx 的格式 id。 */
+    /** Kit 能写进 docx 的格式 id，即能存的集合。 */
     readonly kit: readonly string[];
-    /** Writer 格式表里未开放的格式，以及缺在哪一层。 */
+    /** 新插入时经归一化转换后可用的格式 id（如 webp），不进 `effective`，转换结果本来就在 `effective` 里。 */
+    readonly convertible: readonly string[];
+    /** Writer 格式表里未开放的格式，以及缺在哪一层。`convertible` 里的格式不列在这里。 */
     readonly excluded: readonly {
         readonly id: string;
         readonly layer: WriterImageFormatLayer;
@@ -1507,21 +2324,13 @@ export declare class ResourceError extends Error {
     constructor(message: string, options?: ErrorOptions);
 }
 
-declare interface SheetFontFace {
-    meta: SheetFontMeta;
-    url?: string;
-}
+/**
+ * Interface languages the Sheet editor accepts. The language files ship with the Sheet resources;
+ * a language the resource catalog does not carry is rejected when resources load.
+ */
+export declare const SHEET_LANGUAGES: readonly ["zh-CN", "en-US", "ja-JP", "es-ES", "fr-FR", "de-DE", "ru-RU"];
 
-declare interface SheetFontMeta {
-    name: Pick<EditorFontMeta['name'], 'fontFamily' | 'fullName' | 'fontSubfamily' | 'postScriptName'>;
-    os2?: Pick<EditorFontMeta['os2'], 'usWeightClass' | 'italic' | 'isSymbol'>;
-}
-
-declare interface SheetFontsOptions extends Omit<EditorFontsOptions, 'list'> {
-    list?: { getAll: () => Promise<SheetFontFace[]> };
-}
-
-export declare const SUITE_KINDS: readonly ["document", "sheet", "presentation", "pdf"];
+export declare const SUITE_KINDS: readonly ["document", "sheet", "presentation", "pdf", "markdown", "diagram"];
 
 export declare interface SuiteAssets {
     root: string;
@@ -1543,7 +2352,7 @@ export declare interface SuiteAssets {
 }
 
 export declare interface SuiteChange {
-    format: "mow-v1" | "mop-v1" | "modoc-v1" | "pdf-snapshot-v1";
+    format: "mow-v1" | "mop-v1" | "modoc-v1" | "pdf-snapshot-v1" | "markdown-snapshot-v1" | "diagram-snapshot-v1";
     body: string;
     mediaIds?: readonly string[];
 }

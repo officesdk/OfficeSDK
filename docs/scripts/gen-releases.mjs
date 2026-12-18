@@ -13,6 +13,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { escapeLine, escapeMarkdown } from './md-escape.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS_CHECK = resolve(SITE, '../scripts/release/docs-check.mjs');
@@ -99,59 +100,15 @@ export function validateHistory(doc) {
   return { repo, releases };
 }
 
-/** 一行 Markdown 正文（代码外）的转义：<https://…> 改成链接，其余 < 转成 &lt;。 */
-function escapeProse(text) {
-  return text.replace(/<(https?:\/\/[^\s<>]+)>/g, '[$1]($1)').replace(/</g, '&lt;');
-}
-
-/** 一行里代码外的部分做 escapeProse；行内代码（任意长度反引号）原样保留。 */
-function escapeLine(line) {
-  let out = '';
-  let i = 0;
-  let plain = '';
-  while (i < line.length) {
-    if (line[i] !== '`') {
-      plain += line[i];
-      i += 1;
-      continue;
-    }
-    let run = 1;
-    while (line[i + run] === '`') run += 1;
-    const ticks = '`'.repeat(run);
-    const close = line.indexOf(ticks, i + run);
-    if (close < 0) {
-      plain += ticks;
-      i += run;
-      continue;
-    }
-    out += escapeProse(plain) + line.slice(i, close + run);
-    plain = '';
-    i = close + run;
-  }
-  return out + escapeProse(plain);
-}
-
 /**
- * 发布说明（Markdown）→ 可放进 VitePress 页面的文本：代码块原样，代码外转义，标题降一级（最多 h6）。
- * 围栏按 CommonMark 配对（同一种字符、长度不短于开头）；到结尾还没闭合时补一个闭合围栏，免得外面的 </div> 落进代码块。
+ * 发布说明（Markdown）→ 可放进 VitePress 页面的文本：代码块原样，代码外转义（md-escape.mjs），标题降一级（最多 h6）。
+ * 围栏到结尾还没闭合时补一个闭合围栏，免得外面的 </div> 落进代码块。
  */
 export function renderNotes(notes) {
-  let fence = null;
-  const out = String(notes ?? '').split('\n').map(line => {
-    const marker = /^\s{0,3}(`{3,}|~{3,})/.exec(line)?.[1];
-    if (fence) {
-      if (marker && marker[0] === fence[0] && marker.length >= fence.length && !line.slice(line.indexOf(marker) + marker.length).trim()) fence = null;
-      return line;
-    }
-    if (marker) {
-      fence = marker;
-      return line;
-    }
+  return escapeMarkdown(notes, line => {
     const heading = /^(#{1,5})(\s.*)$/.exec(line);
     return heading ? `#${heading[1]}${escapeLine(heading[2])}` : escapeLine(line);
   });
-  if (fence) out.push(fence);
-  return out.join('\n');
 }
 
 function section(entry, t) {
