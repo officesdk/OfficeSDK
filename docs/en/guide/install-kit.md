@@ -74,7 +74,6 @@ Keep these files in one folder. The runtime finds them next to its own executabl
 | --- | --- |
 | `offline-kit-runtime` | The document process (`.exe` on Windows) |
 | `compose-worker` | Child process for merging sheet edits (`.exe` on Windows) |
-| `modoc.js` | The script `compose-worker` loads |
 | `mow_wasm.js`, `mow_wasm.d.ts`, `mow_wasm_bg.wasm` | WebAssembly files of the document model |
 | `guide/` | The protocol and usage notes shipped with the package; `guide/host-channel.json` is the authoritative definition of every command's fields |
 | `release.json` | Release information of this package |
@@ -137,14 +136,14 @@ import kit from 'liboffline_kit.so';
 const handle = kit.start(resourceDir, workDir, onFrame, onSide, onExit);
 ```
 
-`resourceDir` is the folder that holds `modoc.js` (and `okfont/` in the Commercial edition), `workDir` matches the work root of `serve --work`, and `onFrame` receives one command frame at a time without the length prefix (the first is ready). See `guide/` in the package for details.
+`resourceDir` is the resource folder (`okfont/` in the Commercial edition), `workDir` matches the work root of `serve --work`, and `onFrame` receives one command frame at a time without the length prefix (the first is ready). See `guide/` in the package for details.
 
 Steps:
 
 1. Download: `npx offline-kit fetch --target aarch64-unknown-linux-ohos --out vendor/kit`, or download `officesdk-core-runtime-<version>-aarch64-unknown-linux-ohos.tar.gz` from the release as described above and verify it.
 2. Put `liboffline_kit.so` into `libs/arm64-v8a/` of the HAP module.
 3. Put `index.d.ts` at `src/main/cpp/types/liboffline_kit/index.d.ts`, write `"name": "liboffline_kit.so", "types": "./index.d.ts"` in the `oh-package.json5` in the same folder, and reference that folder in the module dependencies.
-4. Put `modoc.js` into rawfile, copy it to a sandbox folder before starting, and pass that folder to `start` as `resourceDir`. With the Commercial edition, put the whole `okfont/` folder into rawfile too and copy it as is into the same sandbox folder (file names contain brackets, such as `NotoSansSC[wght].ttf`; do not rename them).
+4. Prepare a folder in the app sandbox and pass it to `start` as `resourceDir`. With the Commercial edition, put the whole `okfont/` folder into rawfile and copy it as is into that folder before starting (file names contain brackets, such as `NotoSansSC[wght].ttf`; do not rename them).
 
 In `kit-manifest.json` the platform key for HarmonyOS is `openharmony-arm64`, and its entry is in the `module` field (`liboffline_kit.so`); there is no `binary` field.
 

@@ -31,7 +31,7 @@ The current release includes `zh-CN` and `en-US`; only the `ltr` direction is su
 
 | Member | Description |
 | --- | --- |
-| `Word`, `Office`, `OfficeExtension` | The scripting API of the current document (in both read-only and edit mode). In read-only mode it is only for reading and writes never reach the runtime; in edit mode, writes are subject to edit restriction just like typing in the UI |
+| `Word`, `Office`, `OfficeExtension` | The scripting API of the current document (in both read-only and edit mode). In read-only mode it is only for reading and writes never reach the runtime; in edit mode, writes are subject to edit restriction just like typing in the UI. `Word.Public.print` is exposed (same browser print as Cmd/Ctrl+P); `Word.Public.export` and `Word.History` stay hidden |
 | `bookmarks.list({ limit })` | Lists the display fields of the bookmarks |
 | `exportSnapshot()` | Returns a JSON snapshot of the page's current document, to compare with the content the runtime merged |
 | `getProfileIdentity()`, `isDisposed()` | The editor identity, and whether the editor handle has stopped working (after the page is destroyed, touching an API object throws `disposed`) |
@@ -42,7 +42,7 @@ Import the full `Word` API types from the sub-entry (requires `@types/react`):
 import type { WriterJsApi } from "@officesdk/officesdk-core-editor/writer-types";
 
 if (editor.suite === "document") {
-  const word = editor.api.writer.Word as Omit<WriterJsApi["Word"], "History" | "Public">;
+  const word = editor.api.writer.Word as Omit<WriterJsApi["Word"], "History">;
   const text = await word.run(async (context) => {
     const body = context.document.body;
     body.load("text");

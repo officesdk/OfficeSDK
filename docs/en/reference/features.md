@@ -54,8 +54,8 @@ The complete offline behavior of content with formulas (saving and reopening) is
 | `COMBINA` | This function returns the number of combinations with repetitions for a given number of items. |
 | `COS` | This function returns the cosine of a number. |
 | `COSH` | This function returns the hyperbolic cosine of a number. |
-| `COT` | This function returns the hyperbolic cosine of a number. |
-| `COTH` | This function returns the cosine of an angle. |
+| `COT` | This function returns the cotangent of an angle. |
+| `COTH` | This function returns the hyperbolic cotangent of a number. |
 | `CSC` | This function returns the cosecant of the angle. |
 | `CSCH` | This function returns the hyperbolic cosecant of an angle. |
 | `DECIMAL` | This function converts the textual representation of a number within a given radix to a decimal number. |
@@ -561,7 +561,7 @@ All three editors provide a JS API: Writer and Slide use Office.js-style batched
 | --- | --- | --- |
 | [Writer (Word)](./jsapi/writer.md) | 543 | 533 |
 | [Slide (PowerPoint)](./jsapi/presentation.md) | 354 | 308 |
-| [Sheet (Excel)](./jsapi/sheet.md) | 969 | 635 |
+| [Sheet (Excel)](./jsapi/sheet.md) | 969 | 634 |
 
 ::: info Version note
 The results come from the editor versions used in the latest full test run, which may be older than the current version, so a few members may differ; the JS API reference and actual behavior prevail.

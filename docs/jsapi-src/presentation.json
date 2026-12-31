@@ -340,7 +340,7 @@
        "type": "(key: string, value: boolean | Date | number | string) => CustomProperty",
        "access": "-",
        "status": "declared",
-       "en": ""
+       "en": "The returned object works in this batch only: PowerPoint (Windows and Mac) fails a later batch that writes its value or deletes it with InvalidObjectPath (slide/custom-props-add setValue, custom-props-collection delete)."
       },
       {
        "name": "deleteAll",
@@ -2706,7 +2706,7 @@
        "type": "(start: number, length?: number) => TextRange",
        "access": "-",
        "status": "declared",
-       "en": ""
+       "en": "PowerPoint (slide/text-substring): `start` is an integer from 0, counted from this range's start; `length` is an integer, -1 runs to the end of the text, and leaving it out gives an empty range."
       },
       {
        "name": "hyperlinks",
@@ -2722,7 +2722,7 @@
        "type": "number",
        "access": "rw",
        "status": "declared",
-       "en": ""
+       "en": "Like `start`: PowerPoint ignores the assignment."
       },
       {
        "name": "paragraphFormat",
@@ -2754,7 +2754,7 @@
        "type": "number",
        "access": "rw",
        "status": "declared",
-       "en": ""
+       "en": "PowerPoint accepts an assignment to `start` but leaves the range where it was and reports no error; so do we."
       },
       {
        "name": "text",

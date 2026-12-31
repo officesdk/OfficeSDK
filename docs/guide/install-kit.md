@@ -74,7 +74,6 @@ tar -xzf officesdk-core-runtime-<版本>-aarch64-apple-darwin.tar.gz -C vendor/k
 | --- | --- |
 | `offline-kit-runtime` | 文档进程（Windows 为 `.exe`） |
 | `compose-worker` | 表格合并子进程（Windows 为 `.exe`） |
-| `modoc.js` | `compose-worker` 加载的脚本 |
 | `mow_wasm.js`、`mow_wasm.d.ts`、`mow_wasm_bg.wasm` | 文档模型的 WebAssembly 文件 |
 | `guide/` | 随包的协议与调用说明，`guide/host-channel.json` 是各命令字段的权威定义 |
 | `release.json` | 本包的发行信息 |
@@ -137,14 +136,14 @@ import kit from 'liboffline_kit.so';
 const handle = kit.start(resourceDir, workDir, onFrame, onSide, onExit);
 ```
 
-`resourceDir` 是放 `modoc.js`（商业版还有 `okfont/`）的目录，`workDir` 对应 `serve --work` 的工作根，`onFrame` 每次收到一条去掉长度前缀的命令帧（第一条是 ready）。详见包内 `guide/`。
+`resourceDir` 是资源目录（商业版放 `okfont/`），`workDir` 对应 `serve --work` 的工作根，`onFrame` 每次收到一条去掉长度前缀的命令帧（第一条是 ready）。详见包内 `guide/`。
 
 接入步骤：
 
 1. 下载：`npx offline-kit fetch --target aarch64-unknown-linux-ohos --out vendor/kit`，或按上文从 Release 下载 `officesdk-core-runtime-<版本>-aarch64-unknown-linux-ohos.tar.gz` 并校验。
 2. 把 `liboffline_kit.so` 放进 HAP 模块的 `libs/arm64-v8a/`。
 3. 把 `index.d.ts` 放到 `src/main/cpp/types/liboffline_kit/index.d.ts`，同目录的 `oh-package.json5` 写 `"name": "liboffline_kit.so", "types": "./index.d.ts"`，模块依赖里引用这个目录。
-4. 把 `modoc.js` 放进 rawfile，启动前复制到沙箱目录，把这个目录作为 `resourceDir` 传给 `start`。商业版把整个 `okfont/` 目录也放进 rawfile，原样复制到同一个沙箱目录下（文件名含方括号，例如 `NotoSansSC[wght].ttf`，不要改名）。
+4. 在应用沙箱里准备一个目录，作为 `resourceDir` 传给 `start`。商业版把整个 `okfont/` 目录放进 rawfile，启动前原样复制到这个目录下（文件名含方括号，例如 `NotoSansSC[wght].ttf`，不要改名）。
 
 `kit-manifest.json` 里鸿蒙的平台键是 `openharmony-arm64`，入口写在 `module` 字段（`liboffline_kit.so`），没有 `binary` 字段。
 

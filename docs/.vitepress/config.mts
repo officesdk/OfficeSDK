@@ -122,6 +122,8 @@ export default defineConfig({
   title: 'OfficeSDK',
   cleanUrls: true,
   lastUpdated: false,
+  // 产物文件名的哈希用十六进制：默认的 base64 字符含 `_`，会随机拼出「字母_数字」的编号形状，被文档内容检查误判。
+  vite: { build: { rollupOptions: { output: { hashCharacters: 'hex' } } } },
   srcExclude: ['**/_*.md', 'README.md'],
   head: [['meta', { name: 'theme-color', content: '#3c6df0' }]],
   locales: {

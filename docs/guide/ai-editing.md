@@ -303,6 +303,7 @@ editor 的页面接口抛出的错误带 `code`，按它分支，不要比较 `m
 | `unsupported` | Sheet 只读页面写入、Slide 只读页面撤销或重做；该编辑器没有这项能力 |
 | `invalid-request` | 参数不合法，例如 `ui` 带了未知字段 |
 | `transfer-fault` | 注册 `change` 监听之前就产生了变化（见[前提](#前提)）；或之前的变化交付出过错（例如 `change` 监听抛出错误，页面已发出 `transferFault` 事件），之后的 `start()`、`prepare()` 与保存、导出意图被拒绝 |
+| `edit-incomplete` | 调用 `prepare()` 时 Sheet 单元格里正在输入的内容没有通过校验（例如公式写错），或刚提交的数组公式没有及时送达；页面仍可编辑，改正后（或稍后）可再次调用 |
 
 ```ts
 try {

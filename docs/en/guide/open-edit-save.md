@@ -88,6 +88,9 @@ await editor.prepare();     // finishes the cell being edited, IME composition a
 await hostQueue.drain();    // the host's own queue: wait until every queued change got ok
 ```
 
+If the formula being typed in a Sheet cell fails validation, `prepare()` rejects with an error whose `code` is `edit-incomplete`. The page has not failed
+and stays editable: stop this save, keep the document unsaved, and save again once the user has corrected the input.
+
 Then send the save:
 
 ```json
@@ -110,7 +113,7 @@ The user can keep editing while the file is being saved; later changes are left 
 {"id":"5","op":"discard","documentId":"1"}
 ```
 
-Save and export write files of the same kind as the original (sheets write `.xlsx`, Writer documents `.docx`, Slide presentations `.pptx`, PDF `.pdf`); the formats each suite can write are in the [Runtime reference](../reference/runtime.md#file-formats). OfficeSDK (Commercial) can also export documents, sheets and presentations as `.pdf` or save them as `.pdf` (see [Export to PDF](../reference/runtime.md#export-to-pdf)); the publicly released OfficeSDK (Community) does not support it and returns `unsupported-format`. Saving as `.pdf` writes a copy, and the `save` success response carries `rebound: false`: the view stays bound to the original file, so do not change its file name or title, and do not clear its unsaved mark. OfficeSDK (Commercial) can also export or save as `.ofd` (also a copy with `rebound: false`) and open `.ofd` (opened as a PDF, which cannot be saved back to the original `.ofd`; see [OFD](../reference/runtime.md#ofd)). OfficeSDK (Commercial) can also export or save a PDF as `.docx`, `.xlsx` or `.pptx` (converted, again a copy with `rebound: false`; to edit the converted file, `open` it; see [PDF to document, sheet and presentation](../reference/runtime.md#pdf-to-office)).
+Save and export write files of the same kind as the original (sheets write `.xlsx`, Writer documents `.docx`, Slide presentations `.pptx`; writing a PDF as `.pdf` needs a commercial edition license, and as of 1.0.0 OfficeSDK (Community) returns `license-required` and writes nothing when there is no license); the formats each suite can write are in the [Runtime reference](../reference/runtime.md#file-formats). OfficeSDK (Commercial) can also export documents, sheets and presentations as `.pdf` or save them as `.pdf` (see [Export to PDF](../reference/runtime.md#export-to-pdf)); the publicly released OfficeSDK (Community) does not support it and returns `unsupported-format`. Saving as `.pdf` writes a copy, and the `save` success response carries `rebound: false`: the view stays bound to the original file, so do not change its file name or title, and do not clear its unsaved mark. OfficeSDK (Commercial) can also export or save as `.ofd` (also a copy with `rebound: false`) and open `.ofd` (opened as a PDF, which cannot be saved back to the original `.ofd`; see [OFD](../reference/runtime.md#ofd)). OfficeSDK (Commercial) can also export or save a PDF as `.docx`, `.xlsx` or `.pptx` (converted, again a copy with `rebound: false`; to edit the converted file, `open` it; see [PDF to document, sheet and presentation](../reference/runtime.md#pdf-to-office)).
 
 `discard` drops the unsaved changes in the work root. Send it only when the user explicitly chooses "Don't save"; closing a window by itself does not send `discard`.
 

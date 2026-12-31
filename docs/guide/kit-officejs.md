@@ -76,7 +76,7 @@ kit 可以作为命令行工具运行，也可以作为 MCP 服务接入 AI 客�
 
 ## Office.js 标准成员 {#standard}
 
-按 Office.js 类型 1.0.737 的 PowerPoint API 列出 kit 已实现的成员。说明取自 Office.js 的成员说明。
+按 Office.js 预览版类型（`@types/office-js-preview` 1.0.737）的 PowerPoint API 列出 kit 已实现的成员。说明取自 Office.js 的成员说明。
 
 <!--@include: ./_kit-standard.md-->
 

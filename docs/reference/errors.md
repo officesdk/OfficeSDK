@@ -34,7 +34,7 @@ runtime 的失败响应是 `{"id":…,"ok":false,"code":"…","error":"…"}`。
 | `unknown-field` | 请求带了该 op 未列出的字段 | 删掉多余字段再发。顶层 `id` 在解码前取走，不是未知字段 |
 | `missing-field` | 缺少该 op 的必填字段，且该字段没有专用码 | 按 `guide/host-channel.json` 的 `required` 补齐 |
 | `forbidden-field` | 请求带了工作目录类键 | 删掉这些键。`error` 里会写出键名 |
-| `response-too-large` | 文档或响应太大：内容转义后放不进一个响应帧，或文稿、幻灯片超过解码限额，或资源超过字节上限 | 新打开、新建、导入没有建立记录；重新导入失败时原记录不变。告诉用户文件过大；带 `detail` 时可按它细分，见下文 |
+| `response-too-large` | 文档或响应太大：内容转义后放不进一个响应帧，或文稿、幻灯片超过解码限额（保存、导出合并未保存修改后超过同一组限额也是这个码），或资源超过字节上限 | 新打开、新建、导入没有建立记录；重新导入失败时原记录不变；保存、导出没有写文件，未保存的修改保留。告诉用户文件过大；带 `detail` 时可按它细分，见下文 |
 | `response-rejected` | runtime 的响应里出现工作目录键或密码键，被出口过滤拦下 | 当作这一次明确失败，不重放。保留 stderr 日志并报告 runtime 缺陷 |
 
 `response-too-large` 可以带可选的 `detail` 对象 `{resource, actual, limit}`（数字），旧 Host 忽略它。`detail` 同名不同型：只有 `response-too-large` 的 `detail` 是对象，其余码带的 `detail`（例如 `convert-failed`、`unsupported-format`）都是给人看的字符串，不要解析；先按 `code` 分支再读 `detail`。
@@ -136,7 +136,7 @@ runtime 的失败响应是 `{"id":…,"ok":false,"code":"…","error":"…"}`。
 | `restriction-password-incorrect` | 当前口令不对 | 让用户重新输入 |
 | `restriction-password-already-set` | 设置口令时文档已有口令，或规则请求带 `setPassword` 而文档已有口令 | 改用修改口令 |
 | `restriction-password-not-set` | 修改口令时文档没有口令 | 改用设置口令 |
-| `protection-unsupported` | document 的限制编辑数据不能原样写回 DOCX（例如多条规则、按用户的规则） | 告诉用户这一版离线不能保存这份限制。不要重试，不要改用其他模型打开 |
+| `protection-unsupported` | document 的限制编辑数据不能原样写回 DOCX（例如多条规则、按用户的规则）；`open` PDF 时：文件需要密码，或加密方式不认识；加密 PDF 转成 `.ofd`、`.docx`、`.xlsx`、`.pptx` | 告诉用户这一版离线不能保存这份限制；打开、转换 PDF 时告诉用户文件已加密，不支持此操作。不要重试，不要改用其他模型打开 |
 
 ## 订阅证书
 

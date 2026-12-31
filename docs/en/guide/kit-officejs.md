@@ -76,7 +76,7 @@ The command line has four subcommands: `run` (run a script on a file and write t
 
 ## Office.js standard members {#standard}
 
-The members the kit implements, per the PowerPoint API of Office.js types 1.0.737. Descriptions come from the Office.js member descriptions.
+The members the kit implements, per the PowerPoint API of the Office.js preview types (`@types/office-js-preview` 1.0.737). Descriptions come from the Office.js member descriptions.
 
 <!--@include: ./_kit-standard.md-->
 

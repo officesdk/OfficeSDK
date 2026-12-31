@@ -88,6 +88,9 @@ await editor.prepare();     // 收尾正在编辑的单元格、输入法组合�
 await hostQueue.drain();    // Host 自己的队列：等已入队的 change 都收到 ok
 ```
 
+Sheet 单元格里正在输入的公式没有通过校验时，`prepare()` 以 `code` 为 `edit-incomplete` 的错误拒绝。页面没有故障、仍可编辑：
+中止这次保存，保留未保存状态，等用户改正后再保存。
+
 然后发送保存：
 
 ```json
@@ -110,7 +113,7 @@ await hostQueue.drain();    // Host 自己的队列：等已入队的 change 都
 {"id":"5","op":"discard","documentId":"1"}
 ```
 
-保存与导出写与原文件同类的文件（表格写 `.xlsx`，文稿写 `.docx`，幻灯片写 `.pptx`，PDF 写 `.pdf`），各套件可写的格式见 [runtime 接口](../reference/runtime.md#文件格式)。OfficeSDK 商业版还可以把文稿、表格、幻灯片导出或另存为 `.pdf`（见[导出 PDF](../reference/runtime.md#导出-pdf)）；公开发布的社区版不支持，返回 `unsupported-format`。另存为 `.pdf` 只写一份副本，`save` 的成功响应带 `rebound: false`：视图仍绑定原文件，不要改文件名和标题，也不要清未保存标记。商业版还能导出或另存为 `.ofd`（同样只写副本、带 `rebound: false`），并能打开 `.ofd`（按 PDF 打开，不能直接保存回原 `.ofd`，见 [OFD](../reference/runtime.md#ofd)）。商业版还能把 PDF 导出或另存为 `.docx`、`.xlsx`、`.pptx`（转换，同样只写副本、带 `rebound: false`；要编辑转出的文件再用 `open` 打开它，见 [PDF 转文稿、表格、幻灯片](../reference/runtime.md#pdf-to-office)）。
+保存与导出写与原文件同类的文件（表格写 `.xlsx`，文稿写 `.docx`，幻灯片写 `.pptx`；PDF 写出 `.pdf` 要商业版证书，社区版 1.0.0 起无证书时返回 `license-required`，不写文件），各套件可写的格式见 [runtime 接口](../reference/runtime.md#文件格式)。OfficeSDK 商业版还可以把文稿、表格、幻灯片导出或另存为 `.pdf`（见[导出 PDF](../reference/runtime.md#导出-pdf)）；公开发布的社区版不支持，返回 `unsupported-format`。另存为 `.pdf` 只写一份副本，`save` 的成功响应带 `rebound: false`：视图仍绑定原文件，不要改文件名和标题，也不要清未保存标记。商业版还能导出或另存为 `.ofd`（同样只写副本、带 `rebound: false`），并能打开 `.ofd`（按 PDF 打开，不能直接保存回原 `.ofd`，见 [OFD](../reference/runtime.md#ofd)）。商业版还能把 PDF 导出或另存为 `.docx`、`.xlsx`、`.pptx`（转换，同样只写副本、带 `rebound: false`；要编辑转出的文件再用 `open` 打开它，见 [PDF 转文稿、表格、幻灯片](../reference/runtime.md#pdf-to-office)）。
 
 `discard` 丢弃工作根中未保存的修改，只在用户明确选择「不保存」时发送；关闭窗口本身不发 `discard`。
 

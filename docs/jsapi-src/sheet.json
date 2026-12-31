@@ -226,6 +226,108 @@
        "en": "Excel `Workbook.onSelectionChanged` (and `WorksheetCollection.onSelectionChanged`): `listener` gets each selection change on the worksheets that exist when this is called (worksheets added later are not covered)."
       }
      ]
+    },
+    {
+     "name": "editor.api.sheet.formula",
+     "iface": "OfflineSheetFormula",
+     "members": [
+      {
+       "name": "recalculate",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Recalculates every formula in the workbook."
+      },
+      {
+       "name": "setCalculationOptions",
+       "kind": "method",
+       "type": "(options: Partial<OfflineSheetCalculationOptions>) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getCalculationOptions",
+       "kind": "method",
+       "type": "() => OfflineSheetCalculationOptions",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "editor.api.sheet.names",
+     "iface": "OfflineSheetNames",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(name: OfflineSheetFields & { name: string; formula: string; }) => OfflineSheetDefinedName",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(name: string, target?: OfflineSheetFields) => OfflineSheetDefinedName | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => OfflineSheetDefinedName[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "update",
+       "kind": "method",
+       "type": "(name: string, changes: OfflineSheetFields, target?: OfflineSheetFields) => OfflineSheetDefinedName",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(name: string, target?: OfflineSheetFields) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "count",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
     }
    ]
   },
@@ -401,6 +503,15 @@
        "write": false,
        "status": "declared",
        "en": "The range from A1 to the last cell with content, or null for an empty worksheet."
+      },
+      {
+       "name": "getRanges",
+       "kind": "method",
+       "type": "(address: string) => { address: string; areaCount: number; areas: Extract<OfflineSheetRangeValue, { type: \"cells\"; }>[]; }",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Worksheet.getRanges`: reads several A1 areas of this worksheet at once (`\"A1:B1, C3\"`, comma separated, spaces ignored, an optional sheet name that must be this worksheet)."
       },
       {
        "name": "setVisible",
@@ -750,6 +861,804 @@
        "type": "OfflineSheetTextBoxes",
        "access": "r",
        "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "worksheet.pivotTables",
+     "iface": "OfflineSheetPivotTables",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(pivotTable: OfflineSheetFields) => OfflineSheetPivotTable",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(pivotTableId: string) => OfflineSheetPivotTable | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => OfflineSheetPivotTable[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "update",
+       "kind": "method",
+       "type": "(pivotTableId: string, changes: OfflineSheetFields) => OfflineSheetPivotTable",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(pivotTableId: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteByRange",
+       "kind": "method",
+       "type": "(range: OfflineSheetRangeValue) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "count",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "worksheet.conditionalFormats",
+     "iface": "OfflineSheetConditionalFormats",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(rule: OfflineSheetRuleInput) => OfflineSheetRule",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(ruleId: string) => OfflineSheetRule | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => OfflineSheetRule[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "update",
+       "kind": "method",
+       "type": "(ruleId: string, changes: OfflineSheetFields) => OfflineSheetRule",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "replace",
+       "kind": "method",
+       "type": "(ruleId: string, rule: OfflineSheetRuleInput) => Promise<OfflineSheetRule>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Replaces a rule with `rule` (any type; `ranges`, `stopIfTrue` and `name` default to the old rule's) at the old rule's place in the priority order: Excel's `changeRuleTo*`, or clearing its style (`update` cannot change the type or drop style keys)."
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(ruleId: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteByRange",
+       "kind": "method",
+       "type": "(range: OfflineSheetRangeValue | OfflineSheetRangeValue[]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "count",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "worksheet.dataValidations",
+     "iface": "OfflineSheetDataValidations",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(rule: OfflineSheetRuleInput) => OfflineSheetRule",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(ruleId: string) => OfflineSheetRule | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => OfflineSheetRule[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "update",
+       "kind": "method",
+       "type": "(ruleId: string, changes: OfflineSheetFields) => OfflineSheetRule",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(ruleId: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteByRange",
+       "kind": "method",
+       "type": "(range: OfflineSheetRangeValue | OfflineSheetRangeValue[]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "count",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getForCell",
+       "kind": "method",
+       "type": "(cell: { row: number; column: number; }) => OfflineSheetRule | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "validate",
+       "kind": "method",
+       "type": "(cell: { row: number; column: number; }, value: string | number | boolean | Date | null) => boolean",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Whether `value` would pass the rule of the cell."
+      }
+     ]
+    },
+    {
+     "name": "worksheet.filter",
+     "iface": "OfflineSheetFilter",
+     "members": [
+      {
+       "name": "create",
+       "kind": "method",
+       "type": "(options?: OfflineSheetFields) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "reset",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "() => OfflineSheetFilterInfo | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "apply",
+       "kind": "method",
+       "type": "(options: OfflineSheetFields) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "(column?: number) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "reapply",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "sort",
+       "kind": "method",
+       "type": "(options: OfflineSheetFields) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "worksheet.slicers",
+     "iface": "OfflineSheetSlicers",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(slicer: OfflineSheetFields) => OfflineSheetSlicer",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(slicerId: string) => OfflineSheetSlicer | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => OfflineSheetSlicer[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "update",
+       "kind": "method",
+       "type": "(slicerId: string, changes: OfflineSheetFields) => OfflineSheetSlicer",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "updateItem",
+       "kind": "method",
+       "type": "(slicerId: string, fieldIndex: number, changes: OfflineSheetFields) => OfflineSheetFields",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setFilter",
+       "kind": "method",
+       "type": "(slicerId: string, fieldIndex: number, options: OfflineSheetFields) => OfflineSheetFields",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clearFilter",
+       "kind": "method",
+       "type": "(slicerId: string, fieldIndex?: number) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(slicerId: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteItem",
+       "kind": "method",
+       "type": "(slicerId: string, fieldIndex: number) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "count",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getItems",
+       "kind": "method",
+       "type": "(slicerId: string, fieldIndex?: number) => { key: string; name: string; isSelected: boolean; hasData: boolean; }[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Slicer.slicerItems` for the field at `fieldIndex` (0 by default) of a slicer on a pivot table: one item per distinct value of that source column below its header (compared without case; empty cells make no item), numbers first, then text in alphabetical order; `isSelected` is true for every item while the slicer has no filter."
+      }
+     ]
+    },
+    {
+     "name": "worksheet.tableStyles",
+     "iface": "OfflineSheetTableStyles",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(style: OfflineSheetFields & { range: OfflineSheetRangeValue; }) => OfflineSheetTableStyle",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Applies a table style to `range`."
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(styleId: string) => OfflineSheetTableStyle | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => OfflineSheetTableStyle[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "update",
+       "kind": "method",
+       "type": "(styleId: string, changes: OfflineSheetFields) => OfflineSheetTableStyle",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "setTotalRow",
+       "kind": "method",
+       "type": "(styleId: string, show: boolean) => Promise<void>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Table.showTotals`: turns the total row on by growing the table one row down (that row must be empty and inside the worksheet) and setting `style.totalRow`, or off by shrinking it one row, clearing that row and `style.totalRow`."
+      },
+      {
+       "name": "sort",
+       "kind": "method",
+       "type": "(styleId: string, options: OfflineSheetTableSortOptions) => OfflineSheetTableStyle",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Excel `TableSort.apply`: sorts the rows below the title row (and above the total row) and keeps the sort state."
+      },
+      {
+       "name": "reapplySort",
+       "kind": "method",
+       "type": "(styleId: string) => OfflineSheetTableStyle",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Excel `TableSort.reapply`: sorts again by the kept state; nothing happens without one."
+      },
+      {
+       "name": "clearSort",
+       "kind": "method",
+       "type": "(styleId: string) => OfflineSheetTableStyle",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Excel `TableSort.clear`: drops the kept sort state; cells stay as they are."
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(styleId: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteByRange",
+       "kind": "method",
+       "type": "(range: OfflineSheetRangeValue | OfflineSheetRangeValue[]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "() => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "count",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "worksheet.groups",
+     "iface": "OfflineSheetGroups",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(group: OfflineSheetFields & { range: OfflineSheetRangeValue; }) => OfflineSheetGroup",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(groupId: string) => OfflineSheetGroup | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => OfflineSheetGroup[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(groupId: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteByRange",
+       "kind": "method",
+       "type": "(range: OfflineSheetRangeValue, options?: OfflineSheetFields) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "clear",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "expand",
+       "kind": "method",
+       "type": "(groupId: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "collapse",
+       "kind": "method",
+       "type": "(groupId: string) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "expandAll",
+       "kind": "method",
+       "type": "(options?: { type?: \"rows\" | \"columns\"; level?: number; }) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "collapseAll",
+       "kind": "method",
+       "type": "(options?: { type?: \"rows\" | \"columns\"; level?: number; }) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "count",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => number",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "worksheet.duplicates",
+     "iface": "OfflineSheetDuplicates",
+     "members": [
+      {
+       "name": "remove",
+       "kind": "method",
+       "type": "(options?: { range?: OfflineSheetRangeValue | OfflineSheetRangeValue[]; ignoreHeading?: boolean; expandRange?: boolean; columns?: number[]; }) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": "Removes rows whose values repeat in the given columns (all columns of the range when omitted)."
+      },
+      {
+       "name": "count",
+       "kind": "method",
+       "type": "(range?: OfflineSheetRangeValue | OfflineSheetRangeValue[]) => { value: OfflineSheetCellValue; count: number; }[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Each value that occurs more than once, with how often."
+      }
+     ]
+    },
+    {
+     "name": "worksheet.remarks",
+     "iface": "OfflineSheetRemarks",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(remark: OfflineSheetFields & { row: number; column: number; content: string; }) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getByCell",
+       "kind": "method",
+       "type": "(row: number, column: number) => OfflineSheetRemark | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getContent",
+       "kind": "method",
+       "type": "(row: number, column: number) => string | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "(query?: OfflineSheetFields) => OfflineSheetRemark[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "update",
+       "kind": "method",
+       "type": "(remark: OfflineSheetFields & { row: number; column: number; }) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteByCell",
+       "kind": "method",
+       "type": "(row: number, column: number) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "deleteByRange",
+       "kind": "method",
+       "type": "(range?: OfflineSheetRangeValue | OfflineSheetRangeValue[]) => void",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      }
+     ]
+    },
+    {
+     "name": "worksheet.textBoxes",
+     "iface": "OfflineSheetTextBoxes",
+     "members": [
+      {
+       "name": "add",
+       "kind": "method",
+       "type": "(textBox: OfflineSheetFields) => OfflineSheetTextBox",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "get",
+       "kind": "method",
+       "type": "(textBoxId: string) => OfflineSheetTextBox | undefined",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "getAll",
+       "kind": "method",
+       "type": "() => OfflineSheetTextBox[]",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "update",
+       "kind": "method",
+       "type": "(textBoxId: string, changes: OfflineSheetFields) => OfflineSheetTextBox",
+       "access": "-",
+       "write": true,
+       "status": "declared",
+       "en": ""
+      },
+      {
+       "name": "delete",
+       "kind": "method",
+       "type": "(textBoxId: string) => void",
+       "access": "-",
+       "write": true,
        "status": "declared",
        "en": ""
       }
@@ -1268,6 +2177,15 @@
        "write": false,
        "status": "declared",
        "en": "Draws charts as images, found by `chartId`: one entry per query, undefined for a chart that is not there."
+      },
+      {
+       "name": "activate",
+       "kind": "method",
+       "type": "(chartId: string) => Promise<void>",
+       "access": "-",
+       "write": false,
+       "status": "declared",
+       "en": "Excel `Chart.activate`: selects the chart as a click would (other objects on its sheet are unselected and the cell selection is put aside), switching to its sheet first."
       }
      ]
     }

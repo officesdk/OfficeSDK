@@ -5230,7 +5230,7 @@
       {
        "name": "getRange",
        "kind": "method",
-       "type": "() => Range",
+       "type": "(rangeLocation?: string) => Range",
        "access": "-",
        "status": "declared",
        "en": ""

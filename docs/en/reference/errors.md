@@ -34,7 +34,7 @@ Errors thrown by the editor's in-page API (JS API) use a separate set of codes; 
 | `unknown-field` | The request has a field the op does not list | Remove the extra field and send again. The top-level `id` is taken before decoding and is not an unknown field |
 | `missing-field` | A required field of the op is missing and the field has no dedicated code | Add the fields in `required` of `guide/host-channel.json` |
 | `forbidden-field` | The request has work-directory keys | Remove those keys. `error` names them |
-| `response-too-large` | The document or response is too large: the escaped content does not fit in one response frame, a document or presentation exceeds the decode limits, or a resource exceeds its byte limit | A new open, new or import created no record; a failed re-import leaves the existing record unchanged. Tell the user the file is too large; with `detail`, you may word it more precisely, see below |
+| `response-too-large` | The document or response is too large: the escaped content does not fit in one response frame, a document or presentation exceeds the decode limits (also when saving or exporting merges the unsaved changes past the same limits), or a resource exceeds its byte limit | A new open, new or import created no record; a failed re-import leaves the existing record unchanged; a failed save or export wrote no file and keeps the unsaved changes. Tell the user the file is too large; with `detail`, you may word it more precisely, see below |
 | `response-rejected` | The runtime's response contained a work-directory key or a password key and the outbound filter stopped it | Treat it as an explicit failure of this request and do not replay it. Keep the stderr log and report a runtime defect |
 
 
@@ -137,7 +137,7 @@ For decode limits, `actual` is the count where decoding stopped, often just abov
 | `restriction-password-incorrect` | The current password is wrong | Ask the user to enter it again |
 | `restriction-password-already-set` | Setting a password while the document already has one, or a rules request carries `setPassword` while the document already has one | Change the password instead |
 | `restriction-password-not-set` | Changing the password while the document has none | Set a password instead |
-| `protection-unsupported` | The document's edit-restriction data cannot be written back to DOCX as is (for example several rules, or per-user rules) | Tell the user this restriction cannot be saved offline in this release. Do not retry and do not open the file with another model |
+| `protection-unsupported` | The document's edit-restriction data cannot be written back to DOCX as is (for example several rules, or per-user rules); on `open` of a PDF: the file needs a password or uses an unknown encryption method; converting an encrypted PDF to `.ofd`, `.docx`, `.xlsx`, or `.pptx` | Tell the user this restriction cannot be saved offline in this release; when opening or converting a PDF, tell the user the file is encrypted and the operation is not supported. Do not retry and do not open the file with another model |
 
 ## Subscription licenses
 

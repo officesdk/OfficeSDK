@@ -11,6 +11,10 @@
   "zh": "接受集合中的全部修订",
   "en": "Accepts all tracked changes in the collection"
  },
+ "activate": {
+  "zh": "Excel `Chart.activate`: selects the chart as a click would (other objects on its sheet are unselected and the cell selection is put aside), switching to its sheet first.",
+  "en": "Excel `Chart.activate`: selects the chart as a click would (other objects on its sheet are unselected and the cell selection is put aside), switching to its sheet first."
+ },
  "activeCell": {
   "zh": "当前活动单元格；没有时为 null",
   "en": "The active cell, or null when there is none"
@@ -116,8 +120,8 @@
   "en": "Adds a text box to the slide"
  },
  "addUndoRedoStateChangedListener": {
-  "zh": "Called when undo or redo availability may have changed; read getUndoRedoState() for the value.",
-  "en": "Called when undo or redo availability may have changed; read getUndoRedoState() for the value."
+  "zh": "监听撤销、重做是否可用的变化",
+  "en": "Listens for changes in undo and redo availability"
  },
  "addUrlChangedListener": {
   "zh": "监听地址变化，返回取消监听的函数",
@@ -186,6 +190,10 @@
  "applicationName": {
   "zh": "创建文档的应用名",
   "en": "Name of the application that created the document"
+ },
+ "apply": {
+  "zh": "按列应用筛选条件",
+  "en": "Applies filter conditions by column"
  },
  "applyLayout": {
   "zh": "为幻灯片套用指定版式",
@@ -260,8 +268,8 @@
   "en": "The style this one is based on"
  },
  "batchChanges": {
-  "zh": "Runs `callback` (which may call any write of this API) as one undo step, like Excel's one `context.sync()`.",
-  "en": "Runs `callback` (which may call any write of this API) as one undo step, like Excel's one `context.sync()`."
+  "zh": "把回调里的多次写入合成一步撤销",
+  "en": "Runs the writes in a callback as one undo step"
  },
  "beginArrowheadLength": {
   "zh": "起点箭头长度",
@@ -371,6 +379,22 @@
   "zh": "工作表的图表",
   "en": "The worksheet's charts"
  },
+ "charts.delete": {
+  "zh": "按 ID 删除图表",
+  "en": "Deletes a chart by ID"
+ },
+ "charts.get": {
+  "zh": "按 ID 读取图表",
+  "en": "Gets a chart by ID"
+ },
+ "charts.getAll": {
+  "zh": "读取全部图表，可按条件筛选",
+  "en": "Gets all charts, optionally filtered"
+ },
+ "charts.update": {
+  "zh": "修改图表的类型、区域、位置或设置，返回修改后的图表",
+  "en": "Updates the chart type, range, position or settings and returns the chart"
+ },
  "checkboxContentControl": {
   "zh": "复选框内容控件的数据",
   "en": "Checkbox content control data"
@@ -384,12 +408,20 @@
   "en": "Clears the content or formatting"
  },
  "clearAll": {
-  "zh": "Clears values, formulas and styles of the range.",
-  "en": "Clears values, formulas and styles of the range."
+  "zh": "清除区域的值、公式和样式",
+  "en": "Clears values, formulas and styles of the range"
+ },
+ "clearFilter": {
+  "zh": "清除筛选",
+  "en": "Clears the filter"
+ },
+ "clearSort": {
+  "zh": "Excel `TableSort.clear`: drops the kept sort state; cells stay as they are.",
+  "en": "Excel `TableSort.clear`: drops the kept sort state; cells stay as they are."
  },
  "clearStyle": {
-  "zh": "Clears the styles of the range and keeps its values.",
-  "en": "Clears the styles of the range and keeps its values."
+  "zh": "清除区域的样式，保留值",
+  "en": "Clears the styles of the range and keeps its values"
  },
  "close": {
   "zh": "关闭",
@@ -398,6 +430,14 @@
  "code": {
   "zh": "域代码",
   "en": "Field code"
+ },
+ "collapse": {
+  "zh": "折叠",
+  "en": "Collapses it"
+ },
+ "collapseAll": {
+  "zh": "全部折叠",
+  "en": "Collapses all"
  },
  "color": {
   "zh": "颜色",
@@ -452,8 +492,40 @@
   "en": "Whether compatible line spacing is used"
  },
  "conditionalFormats": {
-  "zh": "conditionalFormats",
-  "en": "conditionalFormats"
+  "zh": "工作表的条件格式",
+  "en": "Conditional formats of the worksheet"
+ },
+ "conditionalFormats.add": {
+  "zh": "添加条件格式规则",
+  "en": "Adds a conditional format rule"
+ },
+ "conditionalFormats.clear": {
+  "zh": "删除全部条件格式规则",
+  "en": "Deletes all conditional format rules"
+ },
+ "conditionalFormats.count": {
+  "zh": "条件格式规则个数，可按条件筛选",
+  "en": "Number of conditional format rules, optionally filtered"
+ },
+ "conditionalFormats.delete": {
+  "zh": "按 ID 删除条件格式规则",
+  "en": "Deletes a conditional format rule by ID"
+ },
+ "conditionalFormats.deleteByRange": {
+  "zh": "删除与区域相交的条件格式规则",
+  "en": "Deletes the conditional format rules that intersect the given range"
+ },
+ "conditionalFormats.get": {
+  "zh": "按 ID 读取条件格式规则",
+  "en": "Gets a conditional format rule by ID"
+ },
+ "conditionalFormats.getAll": {
+  "zh": "读取全部条件格式规则，可按条件筛选",
+  "en": "Gets all conditional format rules, optionally filtered"
+ },
+ "conditionalFormats.update": {
+  "zh": "修改条件格式规则，返回修改后的条件格式规则",
+  "en": "Updates a conditional format rule and returns it"
  },
  "containedType": {
   "zh": "占位符中内容的类型",
@@ -482,6 +554,10 @@
  "count": {
   "zh": "调整点个数",
   "en": "Number of adjustment points"
+ },
+ "create": {
+  "zh": "创建",
+  "en": "Creates it"
  },
  "createDocument": {
   "zh": "新建一个文档对象",
@@ -524,8 +600,48 @@
   "en": "Data"
  },
  "dataValidations": {
-  "zh": "dataValidations",
-  "en": "dataValidations"
+  "zh": "工作表的数据验证",
+  "en": "Data validations of the worksheet"
+ },
+ "dataValidations.add": {
+  "zh": "添加数据验证规则",
+  "en": "Adds a data validation rule"
+ },
+ "dataValidations.clear": {
+  "zh": "删除全部数据验证规则",
+  "en": "Deletes all data validation rules"
+ },
+ "dataValidations.count": {
+  "zh": "数据验证规则个数，可按条件筛选",
+  "en": "Number of data validation rules, optionally filtered"
+ },
+ "dataValidations.delete": {
+  "zh": "按 ID 删除数据验证规则",
+  "en": "Deletes a data validation rule by ID"
+ },
+ "dataValidations.deleteByRange": {
+  "zh": "删除与区域相交的数据验证规则",
+  "en": "Deletes the data validation rules that intersect the given range"
+ },
+ "dataValidations.get": {
+  "zh": "按 ID 读取数据验证规则",
+  "en": "Gets a data validation rule by ID"
+ },
+ "dataValidations.getAll": {
+  "zh": "读取全部数据验证规则，可按条件筛选",
+  "en": "Gets all data validation rules, optionally filtered"
+ },
+ "dataValidations.getForCell": {
+  "zh": "读取单元格适用的数据验证规则",
+  "en": "Gets the data validation rule of a cell"
+ },
+ "dataValidations.update": {
+  "zh": "修改数据验证规则，返回修改后的数据验证规则",
+  "en": "Updates a data validation rule and returns it"
+ },
+ "dataValidations.validate": {
+  "zh": "检查值能否通过单元格的数据验证规则",
+  "en": "Checks whether a value passes the data validation rule of a cell"
  },
  "date": {
   "zh": "日期",
@@ -559,6 +675,14 @@
   "zh": "删除书签",
   "en": "Deletes a bookmark"
  },
+ "deleteByCell": {
+  "zh": "删除指定单元格上的项",
+  "en": "Deletes the item on the given cell"
+ },
+ "deleteByRange": {
+  "zh": "删除与区域相交的项",
+  "en": "Deletes the items that intersect the given range"
+ },
  "deleteColumn": {
   "zh": "删除列",
   "en": "Deletes a column"
@@ -570,6 +694,10 @@
  "deleteElement": {
   "zh": "删除 XML 元素",
   "en": "Deletes an XML element"
+ },
+ "deleteItem": {
+  "zh": "删除一项子项",
+  "en": "Deletes a sub-item"
  },
  "deleteRow": {
   "zh": "删除行",
@@ -584,8 +712,8 @@
   "en": "Deletes all text in the text frame"
  },
  "deleteWorksheet": {
-  "zh": "Deletes a worksheet.",
-  "en": "Deletes a worksheet."
+  "zh": "删除工作表",
+  "en": "Deletes a worksheet"
  },
  "detachFromList": {
   "zh": "把段落移出列表",
@@ -632,8 +760,16 @@
   "en": "Drop-down list content control data"
  },
  "duplicates": {
-  "zh": "duplicates",
-  "en": "duplicates"
+  "zh": "工作表的重复项工具",
+  "en": "Duplicate tools of the worksheet"
+ },
+ "duplicates.count": {
+  "zh": "统计出现多次的值及次数",
+  "en": "Counts each value that occurs more than once"
+ },
+ "duplicates.remove": {
+  "zh": "删除指定列上值重复的行",
+  "en": "Removes rows whose values repeat in the given columns"
  },
  "duration": {
   "zh": "时长",
@@ -683,6 +819,14 @@
   "zh": "事件订阅",
   "en": "Event subscriptions"
  },
+ "expand": {
+  "zh": "展开",
+  "en": "Expands it"
+ },
+ "expandAll": {
+  "zh": "全部展开",
+  "en": "Expands all"
+ },
  "expandTo": {
   "zh": "扩展到包含另一个区域",
   "en": "Expands to include another range"
@@ -692,8 +836,8 @@
   "en": "Expands to include another range, or returns a null object"
  },
  "export": {
-  "zh": "Draws charts as images, found by `chartId`: one entry per query, undefined for a chart that is not there.",
-  "en": "Draws charts as images, found by `chartId`: one entry per query, undefined for a chart that is not there."
+  "zh": "把图表画成图片",
+  "en": "Draws charts as images"
  },
  "exportAsBase64": {
   "zh": "把幻灯片导出为单独的幻灯片文件（Base64）",
@@ -716,8 +860,40 @@
   "en": "Fill"
  },
  "filter": {
-  "zh": "filter",
-  "en": "filter"
+  "zh": "工作表的筛选",
+  "en": "Filter of the worksheet"
+ },
+ "filter.apply": {
+  "zh": "按列应用筛选条件",
+  "en": "Applies filter conditions by column"
+ },
+ "filter.clear": {
+  "zh": "清除一列的筛选条件（不给列时清除全部）",
+  "en": "Clears the conditions of a column (all columns when omitted)"
+ },
+ "filter.create": {
+  "zh": "创建筛选",
+  "en": "Creates the filter"
+ },
+ "filter.delete": {
+  "zh": "删除筛选",
+  "en": "Deletes the filter"
+ },
+ "filter.get": {
+  "zh": "读取筛选（范围与各列条件）",
+  "en": "Gets the filter (its range and column conditions)"
+ },
+ "filter.reapply": {
+  "zh": "重新应用筛选",
+  "en": "Applies the filter again"
+ },
+ "filter.reset": {
+  "zh": "清除全部筛选条件，保留筛选",
+  "en": "Clears all filter conditions and keeps the filter"
+ },
+ "filter.sort": {
+  "zh": "在筛选范围内排序",
+  "en": "Sorts within the filter range"
  },
  "find": {
   "zh": "Excel `Range.find` inside this range: the first cell (row by row; the last with `searchDirection: \"Backward\"`) whose displayed text contains `text` (equals it with `completeMatch`; case-sensitive with `matchCase`), or null.",
@@ -776,8 +952,20 @@
   "en": "Format"
  },
  "formula": {
-  "zh": "formula",
-  "en": "formula"
+  "zh": "工作簿的公式计算",
+  "en": "Formula calculation of the workbook"
+ },
+ "formula.getCalculationOptions": {
+  "zh": "读取工作簿的计算选项",
+  "en": "Gets the workbook calculation options"
+ },
+ "formula.recalculate": {
+  "zh": "重新计算工作簿里的全部公式",
+  "en": "Recalculates every formula in the workbook"
+ },
+ "formula.setCalculationOptions": {
+  "zh": "设置工作簿的计算选项（自动 / 手动等）",
+  "en": "Sets the workbook calculation options (automatic, manual and so on)"
  },
  "fromWordArt": {
   "zh": "是否按艺术字处理文字",
@@ -800,8 +988,8 @@
   "en": "The active worksheet"
  },
  "getAll": {
-  "zh": "getAll",
-  "en": "getAll"
+  "zh": "读取全部项",
+  "en": "Gets all items"
  },
  "getAncestor": {
   "zh": "取指定类型的祖先 XML 节点",
@@ -855,6 +1043,10 @@
   "zh": "The smallest range that covers this range and `other`.",
   "en": "The smallest range that covers this range and `other`."
  },
+ "getByCell": {
+  "zh": "读取指定单元格上的项",
+  "en": "Gets the item on the given cell"
+ },
  "getByChangeTrackingStates": {
   "zh": "按修订状态筛选",
   "en": "Filters by change tracking state"
@@ -891,6 +1083,10 @@
   "zh": "按类型筛选",
   "en": "Gets items by type"
  },
+ "getCalculationOptions": {
+  "zh": "读取计算选项",
+  "en": "Gets the calculation options"
+ },
  "getCell": {
   "zh": "取单元格",
   "en": "Gets a cell"
@@ -916,12 +1112,12 @@
   "en": "Gets the cell's typed value"
  },
  "getColumnVisible": {
-  "zh": "getColumnVisible",
-  "en": "getColumnVisible"
+  "zh": "读取列是否显示",
+  "en": "Gets whether a column is visible"
  },
  "getColumnWidth": {
-  "zh": "getColumnWidth",
-  "en": "getColumnWidth"
+  "zh": "读取列宽",
+  "en": "Gets the column width"
  },
  "getComments": {
   "zh": "取批注",
@@ -971,17 +1167,21 @@
   "zh": "取脚注正文",
   "en": "Gets the footnote body"
  },
+ "getForCell": {
+  "zh": "读取单元格适用的项",
+  "en": "Gets the item that applies to a cell"
+ },
  "getFormula": {
-  "zh": "Formulas row by row (`null` for a cell without one), in A1 style or R1C1 style.",
-  "en": "Formulas row by row (`null` for a cell without one), in A1 style or R1C1 style."
+  "zh": "按行读取公式",
+  "en": "Gets the formulas row by row"
  },
  "getFrozenColumnCount": {
-  "zh": "getFrozenColumnCount",
-  "en": "getFrozenColumnCount"
+  "zh": "读取冻结的列数",
+  "en": "Gets the number of frozen columns"
  },
  "getFrozenRowCount": {
-  "zh": "getFrozenRowCount",
-  "en": "getFrozenRowCount"
+  "zh": "读取冻结的行数",
+  "en": "Gets the number of frozen rows"
  },
  "getGradientFillOrNullObject": {
   "zh": "渐变填充属性；不是渐变时返回空对象",
@@ -992,8 +1192,8 @@
   "en": "The graphic object, or a null object"
  },
  "getGridlineVisible": {
-  "zh": "getGridlineVisible",
-  "en": "getGridlineVisible"
+  "zh": "读取是否显示网格线",
+  "en": "Gets whether gridlines are shown"
  },
  "getHeader": {
   "zh": "取页眉",
@@ -1008,8 +1208,8 @@
   "en": "Gets the hyperlink ranges"
  },
  "getImage": {
-  "zh": "A PNG image of the range as a data URL.",
-  "en": "A PNG image of the range as a data URL."
+  "zh": "把区域画成图片",
+  "en": "Draws the range as an image"
  },
  "getImageAsBase64": {
   "zh": "把幻灯片渲染成图片（Base64）",
@@ -1034,6 +1234,10 @@
  "getItemOrNullObject": {
   "zh": "按键或 ID 取；没有时返回空对象",
   "en": "Gets an item by key or ID, or a null object"
+ },
+ "getItems": {
+  "zh": "Excel `Slicer.slicerItems` for the field at `fieldIndex` (0 by default) of a slicer on a pivot table: one item per distinct value of that source column below its header (compared without case; empty cells make no item), numbers first, then text in alphabetical order; `isSelected` is true for every item while the slicer has no filter.",
+  "en": "Excel `Slicer.slicerItems` for the field at `fieldIndex` (0 by default) of a slicer on a pivot table: one item per distinct value of that source column below its header (compared without case; empty cells make no item), numbers first, then text in alphabetical order; `isSelected` is true for every item while the slicer has no filter."
  },
  "getLabelingCapabilities": {
   "zh": "宿主支持的敏感度标签能力",
@@ -1191,17 +1395,21 @@
   "zh": "Where Ctrl+arrow from `activeCell` (the top-left cell by default; must be one cell inside this range) stops, as one cell: the end of the block of values it is in, else the next cell with a value, else the worksheet's last row or column.",
   "en": "Where Ctrl+arrow from `activeCell` (the top-left cell by default; must be one cell inside this range) stops, as one cell: the end of the block of values it is in, else the next cell with a value, else the worksheet's last row or column."
  },
+ "getRanges": {
+  "zh": "Excel `Worksheet.getRanges`: reads several A1 areas of this worksheet at once (`\"A1:B1, C3\"`, comma separated, spaces ignored, an optional sheet name that must be this worksheet).",
+  "en": "Excel `Worksheet.getRanges`: reads several A1 areas of this worksheet at once (`\"A1:B1, C3\"`, comma separated, spaces ignored, an optional sheet name that must be this worksheet)."
+ },
  "getReviewedText": {
   "zh": "取接受或拒绝修订后的文字",
   "en": "Gets the text with tracked changes accepted or rejected"
  },
  "getRowHeight": {
-  "zh": "getRowHeight",
-  "en": "getRowHeight"
+  "zh": "读取行高",
+  "en": "Gets the row height"
  },
  "getRowVisible": {
-  "zh": "getRowVisible",
-  "en": "getRowVisible"
+  "zh": "读取行是否显示",
+  "en": "Gets whether a row is visible"
  },
  "getSelectedShapes": {
   "zh": "当前幻灯片里选中的形状",
@@ -1236,8 +1444,8 @@
   "en": "Solid fill properties, or a null object"
  },
  "getSpans": {
-  "zh": "The merged areas inside the range (cell ranges), or null when there are none.",
-  "en": "The merged areas inside the range (cell ranges), or null when there are none."
+  "zh": "读取区域里的合并单元格",
+  "en": "Gets the merged areas inside the range"
  },
  "getSpecialCells": {
   "zh": "Excel `Range.getSpecialCells`: the cells of the range that are `\"Constants\"` (filtered by `valueType`, Excel's `SpecialCellValueType`), `\"Formulas\"` or `\"Blanks\"`, as ranges.",
@@ -1260,8 +1468,8 @@
   "en": "Gets a text range for a substring"
  },
  "getTabColor": {
-  "zh": "getTabColor",
-  "en": "getTabColor"
+  "zh": "读取工作表标签颜色",
+  "en": "Gets the sheet tab color"
  },
  "getTable": {
   "zh": "形状是表格时返回表格",
@@ -1288,8 +1496,8 @@
   "en": "Gets the tracked changes"
  },
  "getUndoRedoState": {
-  "zh": "Whether undo and redo are available in the workbook (Sheet's own state, without the page's checks).",
-  "en": "Whether undo and redo are available in the workbook (Sheet's own state, without the page's checks)."
+  "zh": "读取能否撤销、重做",
+  "en": "Gets whether undo and redo are available"
  },
  "getUsedRange": {
   "zh": "从 A1 到最后一个有内容单元格的区域；空表为 null",
@@ -1328,8 +1536,52 @@
   "en": "Groups the shapes in the collection"
  },
  "groups": {
-  "zh": "groups",
-  "en": "groups"
+  "zh": "工作表的行列分组",
+  "en": "Row and column groups of the worksheet"
+ },
+ "groups.add": {
+  "zh": "添加分组",
+  "en": "Adds a group"
+ },
+ "groups.clear": {
+  "zh": "删除全部分组",
+  "en": "Deletes all groups"
+ },
+ "groups.collapse": {
+  "zh": "折叠分组",
+  "en": "Collapses a group"
+ },
+ "groups.collapseAll": {
+  "zh": "折叠全部分组，可按类型、级别筛选",
+  "en": "Collapses all groups, optionally by type or level"
+ },
+ "groups.count": {
+  "zh": "分组个数，可按条件筛选",
+  "en": "Number of groups, optionally filtered"
+ },
+ "groups.delete": {
+  "zh": "按 ID 删除分组",
+  "en": "Deletes a group by ID"
+ },
+ "groups.deleteByRange": {
+  "zh": "删除区域内的分组",
+  "en": "Deletes the groups in the given range"
+ },
+ "groups.expand": {
+  "zh": "展开分组",
+  "en": "Expands a group"
+ },
+ "groups.expandAll": {
+  "zh": "展开全部分组，可按类型、级别筛选",
+  "en": "Expands all groups, optionally by type or level"
+ },
+ "groups.get": {
+  "zh": "按 ID 读取分组",
+  "en": "Gets a group by ID"
+ },
+ "groups.getAll": {
+  "zh": "读取全部分组，可按条件筛选",
+  "en": "Gets all groups, optionally filtered"
  },
  "hangingPunctuation": {
   "zh": "是否允许标点悬挂在边距外",
@@ -1812,8 +2064,36 @@
   "en": "Localized name"
  },
  "names": {
-  "zh": "names",
-  "en": "names"
+  "zh": "工作簿的名称",
+  "en": "Defined names of the workbook"
+ },
+ "names.add": {
+  "zh": "添加名称",
+  "en": "Adds a defined name"
+ },
+ "names.clear": {
+  "zh": "删除符合条件的全部名称",
+  "en": "Deletes all defined names that match"
+ },
+ "names.count": {
+  "zh": "名称个数，可按条件筛选",
+  "en": "Number of defined names, optionally filtered"
+ },
+ "names.delete": {
+  "zh": "按名称删除",
+  "en": "Deletes a defined name"
+ },
+ "names.get": {
+  "zh": "按名称读取",
+  "en": "Gets a defined name by name"
+ },
+ "names.getAll": {
+  "zh": "读取全部名称，可按条件筛选",
+  "en": "Gets all defined names, optionally filtered"
+ },
+ "names.update": {
+  "zh": "修改名称，返回修改后的名称",
+  "en": "Updates a defined name and returns it"
  },
  "namespaceUri": {
   "zh": "命名空间 URI",
@@ -1980,8 +2260,36 @@
   "en": "Pattern"
  },
  "pivotTables": {
-  "zh": "pivotTables",
-  "en": "pivotTables"
+  "zh": "工作表的数据透视表",
+  "en": "Pivot tables of the worksheet"
+ },
+ "pivotTables.add": {
+  "zh": "添加数据透视表",
+  "en": "Adds a pivot table"
+ },
+ "pivotTables.count": {
+  "zh": "数据透视表个数，可按条件筛选",
+  "en": "Number of pivot tables, optionally filtered"
+ },
+ "pivotTables.delete": {
+  "zh": "按 ID 删除数据透视表",
+  "en": "Deletes a pivot table by ID"
+ },
+ "pivotTables.deleteByRange": {
+  "zh": "删除与区域相交的数据透视表",
+  "en": "Deletes the pivot tables that intersect the given range"
+ },
+ "pivotTables.get": {
+  "zh": "按 ID 读取数据透视表",
+  "en": "Gets a pivot table by ID"
+ },
+ "pivotTables.getAll": {
+  "zh": "读取全部数据透视表，可按条件筛选",
+  "en": "Gets all pivot tables, optionally filtered"
+ },
+ "pivotTables.update": {
+  "zh": "修改数据透视表，返回修改后的数据透视表",
+  "en": "Updates a pivot table and returns it"
  },
  "placeholderFormat": {
   "zh": "占位符属性",
@@ -2023,9 +2331,21 @@
   "zh": "区域",
   "en": "Range"
  },
+ "reapply": {
+  "zh": "重新应用",
+  "en": "Applies it again"
+ },
+ "reapplySort": {
+  "zh": "Excel `TableSort.reapply`: sorts again by the kept state; nothing happens without one.",
+  "en": "Excel `TableSort.reapply`: sorts again by the kept state; nothing happens without one."
+ },
+ "recalculate": {
+  "zh": "重新计算全部公式",
+  "en": "Recalculates every formula"
+ },
  "redo": {
-  "zh": "Redoes one step; same rules as undo.",
-  "en": "Redoes one step; same rules as undo."
+  "zh": "重做一步",
+  "en": "Redoes one step"
  },
  "reference": {
   "zh": "引用",
@@ -2040,16 +2360,48 @@
   "en": "Rejects all tracked changes in the collection"
  },
  "remarks": {
-  "zh": "remarks",
-  "en": "remarks"
+  "zh": "工作表的备注",
+  "en": "Remarks of the worksheet"
+ },
+ "remarks.add": {
+  "zh": "给单元格添加备注",
+  "en": "Adds a remark to a cell"
+ },
+ "remarks.deleteByCell": {
+  "zh": "删除单元格的备注",
+  "en": "Deletes the remark of a cell"
+ },
+ "remarks.deleteByRange": {
+  "zh": "删除区域内的备注",
+  "en": "Deletes the remarks in the given range"
+ },
+ "remarks.getAll": {
+  "zh": "读取全部备注，可按区域筛选",
+  "en": "Gets all remarks, optionally in a range"
+ },
+ "remarks.getByCell": {
+  "zh": "读取单元格的备注",
+  "en": "Gets the remark of a cell"
+ },
+ "remarks.getContent": {
+  "zh": "读取单元格备注的文字",
+  "en": "Gets the text of a cell's remark"
+ },
+ "remarks.update": {
+  "zh": "修改单元格的备注",
+  "en": "Updates the remark of a cell"
+ },
+ "remove": {
+  "zh": "删除",
+  "en": "Removes it"
  },
  "removeHighlight": {
   "zh": "取消高亮",
   "en": "Removes the highlight"
  },
  "removeSpan": {
-  "zh": "Unmerges every merged area in the range.",
-  "en": "Unmerges every merged area in the range."
+  "zh": "取消区域里的合并单元格",
+  "en": "Unmerges the merged areas in the range"
  },
  "removeWhenEdited": {
   "zh": "编辑后是否删除内容控件",
@@ -2060,8 +2412,8 @@
   "en": "Renames the worksheet"
  },
  "replace": {
-  "zh": "Replaces `oldText` with `newText` in the worksheet or the given ranges; reports the cells replaced and those that failed.",
-  "en": "Replaces `oldText` with `newText` in the worksheet or the given ranges; reports the cells replaced and those that failed."
+  "zh": "在工作表或指定区域里替换文字",
+  "en": "Replaces text in the worksheet or the given ranges"
  },
  "replies": {
   "zh": "回复集合",
@@ -2183,6 +2535,10 @@
   "zh": "切换活动工作表",
   "en": "Sets the active worksheet"
  },
+ "setCalculationOptions": {
+  "zh": "设置计算选项",
+  "en": "Sets the calculation options"
+ },
  "setCellFormula": {
   "zh": "写入公式（`=SUM(A1:A3)`）；null 清空",
   "en": "Writes a formula (`=SUM(A1:A3)`); null clears it"
@@ -2192,12 +2548,12 @@
   "en": "Sets the cell padding"
  },
  "setCheckbox": {
-  "zh": "Checks or unchecks a checkbox cell.",
-  "en": "Checks or unchecks a checkbox cell."
+  "zh": "勾选或取消勾选复选框单元格",
+  "en": "Checks or unchecks a checkbox cell"
  },
  "setColumnsVisible": {
-  "zh": "setColumnsVisible",
-  "en": "setColumnsVisible"
+  "zh": "显示或隐藏列",
+  "en": "Shows or hides columns"
  },
  "setColumnsWidth": {
   "zh": "设置列宽",
@@ -2215,13 +2571,17 @@
   "zh": "设置形状效果",
   "en": "Sets shape effects"
  },
+ "setFilter": {
+  "zh": "设置筛选",
+  "en": "Sets the filter"
+ },
  "setFocus": {
   "zh": "让表格获得或失去焦点",
   "en": "Focuses or blurs the sheet"
  },
  "setFrozenColumnCount": {
-  "zh": "setFrozenColumnCount",
-  "en": "setFrozenColumnCount"
+  "zh": "设置冻结的列数",
+  "en": "Sets the number of frozen columns"
  },
  "setFrozenRowCount": {
   "zh": "设置冻结行数",
@@ -2236,8 +2596,8 @@
   "en": "Sets a gradient fill"
  },
  "setGridlineVisible": {
-  "zh": "setGridlineVisible",
-  "en": "setGridlineVisible"
+  "zh": "显示或隐藏网格线",
+  "en": "Shows or hides gridlines"
  },
  "setHiddenEffects": {
   "zh": "保存形状效果但不显示，供之后编辑",
@@ -2284,12 +2644,12 @@
   "en": "Sets the selection; null clears it"
  },
  "setRowsHeight": {
-  "zh": "Row heights and column widths are in pixels.",
-  "en": "Row heights and column widths are in pixels."
+  "zh": "设置行高",
+  "en": "Sets row heights"
  },
  "setRowsVisible": {
-  "zh": "setRowsVisible",
-  "en": "setRowsVisible"
+  "zh": "显示或隐藏行",
+  "en": "Shows or hides rows"
  },
  "setSelected": {
   "zh": "在视图中选中该文字区域",
@@ -2312,12 +2672,12 @@
   "en": "Sets a solid fill"
  },
  "setSpan": {
-  "zh": "Merges the range into one cell.",
-  "en": "Merges the range into one cell."
+  "zh": "把区域合并成一个单元格",
+  "en": "Merges the range into one cell"
  },
  "setTabColor": {
-  "zh": "Sets the sheet tab color (`#RRGGBB`).",
-  "en": "Sets the sheet tab color (`#RRGGBB`)."
+  "zh": "设置工作表标签颜色",
+  "en": "Sets the sheet tab color"
  },
  "setThemeColor": {
   "zh": "设置主题色的颜色值",
@@ -2327,13 +2687,17 @@
   "zh": "插件设置集合",
   "en": "Add-in settings"
  },
+ "setTotalRow": {
+  "zh": "Excel `Table.showTotals`: turns the total row on by growing the table one row down (that row must be empty and inside the worksheet) and setting `style.totalRow`, or off by shrinking it one row, clearing that row and `style.totalRow`.",
+  "en": "Excel `Table.showTotals`: turns the total row on by growing the table one row down (that row must be empty and inside the worksheet) and setting `style.totalRow`, or off by shrinking it one row, clearing that row and `style.totalRow`."
+ },
  "setValue": {
   "zh": "从区域左上角按行写值；null 清空单元格",
   "en": "Writes values row by row from the top left; null clears a cell"
  },
  "setVisible": {
-  "zh": "Shows or hides this worksheet (its tab); `visible` reads it back.",
-  "en": "Shows or hides this worksheet (its tab); `visible` reads it back."
+  "zh": "显示或隐藏工作表",
+  "en": "Shows or hides the worksheet"
  },
  "setXml": {
   "zh": "设置 XML 内容",
@@ -2388,8 +2752,48 @@
   "en": "Size"
  },
  "slicers": {
-  "zh": "slicers",
-  "en": "slicers"
+  "zh": "工作表的切片器",
+  "en": "Slicers of the worksheet"
+ },
+ "slicers.add": {
+  "zh": "添加切片器",
+  "en": "Adds a slicer"
+ },
+ "slicers.clearFilter": {
+  "zh": "清除切片器的筛选",
+  "en": "Clears the filter of a slicer"
+ },
+ "slicers.count": {
+  "zh": "切片器个数，可按条件筛选",
+  "en": "Number of slicers, optionally filtered"
+ },
+ "slicers.delete": {
+  "zh": "按 ID 删除切片器",
+  "en": "Deletes a slicer by ID"
+ },
+ "slicers.deleteItem": {
+  "zh": "删除切片器的一个字段",
+  "en": "Deletes a field of a slicer"
+ },
+ "slicers.get": {
+  "zh": "按 ID 读取切片器",
+  "en": "Gets a slicer by ID"
+ },
+ "slicers.getAll": {
+  "zh": "读取全部切片器，可按条件筛选",
+  "en": "Gets all slicers, optionally filtered"
+ },
+ "slicers.setFilter": {
+  "zh": "设置切片器一个字段选中的项",
+  "en": "Sets the selected items of a slicer field"
+ },
+ "slicers.update": {
+  "zh": "修改切片器，返回修改后的切片器",
+  "en": "Updates a slicer and returns it"
+ },
+ "slicers.updateItem": {
+  "zh": "修改切片器的一个字段",
+  "en": "Updates a field of a slicer"
  },
  "slideHeight": {
   "zh": "幻灯片高度",
@@ -2416,8 +2820,8 @@
   "en": "Whether small caps are used"
  },
  "sort": {
-  "zh": "Sorts `range` (the used range when omitted) by the conditions in order.",
-  "en": "Sorts `range` (the used range when omitted) by the conditions in order."
+  "zh": "按条件排序",
+  "en": "Sorts by the given conditions"
  },
  "spaceAfter": {
   "zh": "段后间距",
@@ -2544,8 +2948,40 @@
   "en": "Table style"
  },
  "tableStyles": {
-  "zh": "tableStyles",
-  "en": "tableStyles"
+  "zh": "工作表的表格样式",
+  "en": "Table styles of the worksheet"
+ },
+ "tableStyles.add": {
+  "zh": "添加表格样式",
+  "en": "Adds a table style"
+ },
+ "tableStyles.clear": {
+  "zh": "删除全部表格样式",
+  "en": "Deletes all table styles"
+ },
+ "tableStyles.count": {
+  "zh": "表格样式个数，可按条件筛选",
+  "en": "Number of table styles, optionally filtered"
+ },
+ "tableStyles.delete": {
+  "zh": "按 ID 删除表格样式",
+  "en": "Deletes a table style by ID"
+ },
+ "tableStyles.deleteByRange": {
+  "zh": "删除与区域相交的表格样式",
+  "en": "Deletes the table styles that intersect the given range"
+ },
+ "tableStyles.get": {
+  "zh": "按 ID 读取表格样式",
+  "en": "Gets a table style by ID"
+ },
+ "tableStyles.getAll": {
+  "zh": "读取全部表格样式，可按条件筛选",
+  "en": "Gets all table styles, optionally filtered"
+ },
+ "tableStyles.update": {
+  "zh": "修改表格样式，返回修改后的表格样式",
+  "en": "Updates a table style and returns it"
  },
  "tabs": {
   "zh": "制表位",
@@ -2576,8 +3012,28 @@
   "en": "3-D text settings"
  },
  "textBoxes": {
-  "zh": "textBoxes",
-  "en": "textBoxes"
+  "zh": "工作表的文本框",
+  "en": "Text boxes of the worksheet"
+ },
+ "textBoxes.add": {
+  "zh": "添加文本框",
+  "en": "Adds a text box"
+ },
+ "textBoxes.delete": {
+  "zh": "按 ID 删除文本框",
+  "en": "Deletes a text box by ID"
+ },
+ "textBoxes.get": {
+  "zh": "按 ID 读取文本框",
+  "en": "Gets a text box by ID"
+ },
+ "textBoxes.getAll": {
+  "zh": "读取全部文本框",
+  "en": "Gets all text boxes"
+ },
+ "textBoxes.update": {
+  "zh": "修改文本框，返回修改后的文本框",
+  "en": "Updates a text box and returns it"
  },
  "textDirection": {
   "zh": "文字方向",
@@ -2648,8 +3104,8 @@
   "en": "Underline color"
  },
  "undo": {
-  "zh": "Undoes one step like the toolbar button; does nothing while undo is unavailable.",
-  "en": "Undoes one step like the toolbar button; does nothing while undo is unavailable."
+  "zh": "撤销一步",
+  "en": "Undoes one step"
  },
  "ungroup": {
   "zh": "取消组合",
@@ -2664,8 +3120,8 @@
   "en": "Unique local ID of the paragraph"
  },
  "update": {
-  "zh": "Changes the chart type, range, position or settings; resolves with the chart as it now is.",
-  "en": "Changes the chart type, range, position or settings; resolves with the chart as it now is."
+  "zh": "修改一项",
+  "en": "Updates an item"
  },
  "updateAttribute": {
   "zh": "更新 XML 属性",
@@ -2675,9 +3131,17 @@
   "zh": "更新 XML 元素",
   "en": "Updates an XML element"
  },
+ "updateItem": {
+  "zh": "修改一项子项",
+  "en": "Updates a sub-item"
+ },
  "updateResult": {
   "zh": "更新域结果",
   "en": "Updates the field result"
+ },
+ "validate": {
+  "zh": "检查值能否通过规则",
+  "en": "Checks whether a value passes the rule"
  },
  "value": {
   "zh": "值",

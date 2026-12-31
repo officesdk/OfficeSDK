@@ -57,6 +57,7 @@ Errors thrown by `editor.api` and the API objects it returns carry a `code`. Bra
 | `unsupported` | A write on a read-only Sheet page, undo or redo on a read-only Slide page; the editor lacks the capability | Use edit mode or a supported member |
 | `invalid-request` | Invalid arguments, for example an unknown field in the `ui` creation option | Fix the arguments according to the type declarations |
 | `transfer-fault` | A change happened before the `change` listener was registered, or an earlier change delivery failed (for example the `change` listener threw and the page emitted `transferFault`) | Fix the host's listener and create the editor again |
+| `edit-incomplete` | `prepare()` was called while the input in a Sheet cell fails validation (for example a mistyped formula), so the cell is still being edited; or a just-committed array formula was not delivered in time | The page has not failed, so do not recreate the editor: stop this save or close, keep the document unsaved, and ask the user to correct the input or press Esc, then try again; if the input is already committed, try again shortly |
 
 ```ts
 try {

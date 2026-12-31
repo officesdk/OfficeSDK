@@ -31,7 +31,7 @@
 
 | 成员 | 说明 |
 | --- | --- |
-| `Word`、`Office`、`OfficeExtension` | 当前文档的脚本接口（只读与编辑模式都可用）。只读模式下只用于读取，写入不会交给 runtime；编辑模式的写入与界面输入一样受限制编辑约束 |
+| `Word`、`Office`、`OfficeExtension` | 当前文档的脚本接口（只读与编辑模式都可用）。只读模式下只用于读取，写入不会交给 runtime；编辑模式的写入与界面输入一样受限制编辑约束。`Word.Public.print` 透出（与编辑器 Cmd/Ctrl+P 同一条浏览器打印）；`Word.Public.export` 与 `Word.History` 不透出 |
 | `bookmarks.list({ limit })` | 列出书签的展示字段 |
 | `exportSnapshot()` | 返回页面当前文档的 JSON 快照，可与 runtime 合并后的内容对照 |
 | `getProfileIdentity()`、`isDisposed()` | 编辑器标识与编辑器句柄是否已失效（页面销毁后再访问接口对象会抛出 `disposed`） |
@@ -42,7 +42,7 @@
 import type { WriterJsApi } from "@officesdk/officesdk-core-editor/writer-types";
 
 if (editor.suite === "document") {
-  const word = editor.api.writer.Word as Omit<WriterJsApi["Word"], "History" | "Public">;
+  const word = editor.api.writer.Word as Omit<WriterJsApi["Word"], "History">;
   const text = await word.run(async (context) => {
     const body = context.document.body;
     body.load("text");

@@ -303,6 +303,7 @@ Errors thrown by the editor's page APIs carry a `code`. Branch on it, not on the
 | `unsupported` | A Sheet write or a Slide undo or redo on a read-only page, or a capability this editor does not have |
 | `invalid-request` | Invalid arguments, for example an unknown field in `ui` |
 | `transfer-fault` | A change was produced before the `change` listener was registered (see [Before you start](#before-you-start)), or delivering an earlier change failed (for example the `change` listener threw and the page emitted `transferFault`), so later `start()`, `prepare()` and save or export intents are refused |
+| `edit-incomplete` | `prepare()` was called while the input in a Sheet cell fails validation (for example a mistyped formula), or a just-committed array formula was not delivered in time; the page stays editable, and `prepare()` can be called again once the input is corrected (or shortly after) |
 
 ```ts
 try {

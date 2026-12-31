@@ -85,6 +85,11 @@ export declare function createPageMount(input: unknown): PageMount;
 
 export declare const EDITOR_CAPABILITIES: {
     readonly fileMetadata: true;
+    /**
+     * Writer 编辑器句柄有 `updateFileMetadata({ name?, createdAt?, updatedAt?, size? })`：宿主保存、另存后整份替换文件信息，
+     * Writer「文档信息」下次打开即显示新值，不重建编辑器。Sheet 等其他套件的句柄没有该方法。
+     */
+    readonly fileMetadataUpdate: true;
     readonly writerClipboard: true;
     readonly writerClipboardLocalImage: true;
     readonly writerAssetCopy: true;
@@ -97,10 +102,20 @@ export declare const EDITOR_CAPABILITIES: {
     readonly writerMemberDirectory: true;
     /** Writer 接受 `fileCreator`（文档记录的创建者，限制编辑入口只对创建者可用）；宿主据此判断能否传入。 */
     readonly writerFileCreator: true;
+    /**
+     * Writer 接受 `docxPackage`（宿主的 DOCX → MOW 转换端口，装成 Writer SDK 的 `jsApi.word2mowAdapter`）；宿主据此且 Kit
+     * 声明 docxPackage 时才传。依赖 Writer 的 `jsApi.word2mowAdapter`；锁回还没有它的 Writer 时必须改为 false。
+     */
+    readonly writerDocxPackage: true;
     readonly undoRedo: true;
     readonly hostUndoRedo: true;
     /** Presentation 编辑接受 `user`（批注作者），传了才开放「审阅 > 批注」；宿主据此判断能否传入。 */
     readonly presentationComment: true;
+    /**
+     * Presentation 接受 `slidePackage`（宿主的 pptx 导出、导入端口，装成 Presentation SDK 的 `jsApi.slidePackage`）；宿主据此且
+     * Kit 声明 slidePackage 时才传。依赖 Presentation 的 `jsApi.slidePackage`；锁回还没有它的版本时必须改为 false。
+     */
+    readonly presentationSlidePackage: true;
 };
 
 export declare const EDITOR_PACKAGE_STATUS: {
@@ -554,6 +569,12 @@ export declare type OfflineEditor = OfflineEditorBase & ({
     readonly api: {
         readonly writer: OfflineWriterApi;
     };
+    /**
+     * 保存、另存后告诉 Writer 文件的当前信息（`name`、`createdAt`、`updatedAt`、`size`），整份替换上一次的值；
+     * 「文档信息」下次打开即显示新值，不重建编辑器。缺省的字段回落到创建时 `file` 给的值，都没有时显示「—」。
+     * 校验同 `file`，不合法时抛 invalid-request 且不改当前值。能力 `EDITOR_CAPABILITIES.fileMetadataUpdate`。
+     */
+    updateFileMetadata(file: OfflineEditorFileUpdate): void;
 } | {
     readonly suite: "sheet";
     readonly api: {
@@ -651,6 +672,9 @@ export declare interface OfflineEditorFile extends OfflineFileMetadata {
     name?: string;
 }
 
+/** Writer 句柄 `updateFileMetadata` 的参数：保存、另存后文件的展示名与文件事实，校验规则同 `file`。 */
+export declare type OfflineEditorFileUpdate = Omit<OfflineEditorFile, "id">;
+
 export declare type OfflineEditorOptions = OfflineWriterOptions | OfflineSheetOptions | OfflinePresentationOptions | OfflinePdfOptions | OfflineMarkdownOptions | OfflineDiagramOptions;
 
 export declare type OfflineEditorRequest = Omit<PageRequest, "viewId" | "documentHandle" | "instanceId">;
@@ -738,6 +762,8 @@ export declare type OfflineEditRestrictionVerifyResult = {
  * - writerClipboardStaging：Writer 的 `clipboardStaging` 创建选项（宿主转发通道 `call` 与 Kit 的 `kitRootId`；
  *   剪贴板暂存与解析由页面包发起）。
  * - writerViewPreferences：Writer 的 `viewPreferences`（宿主保存的「显示书签」偏好）。
+ * - writerDocxPackage：Writer 接受 `docxPackage`（宿主的 DOCX → MOW 转换端口 `importDocx`，打开 insertOoxml、
+ *   insertFileFromBase64 与 retrieveStylesFromBase64）；依赖 Writer 的 `jsApi.word2mowAdapter`，旧页面包会把它当未知键拒绝。
  * - undoRedo：四个套件都有 `editor.undo()`、`editor.redo()`、`editor.getUndoRedoState()` 与
  *   `on("undoRedoStateChange")`（经页面把关）；`editor.api.<suite>` 也透出套件自己的撤销、重做接口（同样经页面把关）。
  * - hostUndoRedo：四个套件接受 `hostUndoRedo` 创建选项：撤销、重做由宿主提供，Kit 隐藏套件工具栏（PDF 为功能区）上的
@@ -746,6 +772,8 @@ export declare type OfflineEditRestrictionVerifyResult = {
  *   取代 0.3.0-rc.23～rc.25 的 `toolbarOption`（`toolbar` / `menu` 原样透传，已移除）。
  * - presentationComment：Presentation 编辑接受 `user`（本地用户，批注作者），传了才把批注面板交给 SDK、开放「审阅 > 批注」；
  *   旧页面包会把 `user` 当未知键拒绝。
+ * - presentationSlidePackage：Presentation 接受 `slidePackage`（宿主的 pptx 转换端口 `exportPptx` / `importPptx`），
+ *   依赖 Presentation 的 `jsApi.slidePackage`，旧页面包会把它当未知键拒绝。
  */
 /**
  * 宿主读到的文件事实：Kit 的 `open`、`import` 与 `content` 响应里的 `file`，
@@ -1011,6 +1039,13 @@ export declare interface OfflinePresentationApi {
 declare interface OfflinePresentationBaseOptions extends OfflineEditorBaseOptions {
     suite: "presentation";
     productFontCatalog?: OfflineWriterProductFontCatalog;
+    /**
+     * 宿主的 pptx 转换端口：`exportPptx`（只读与编辑都用，PowerPoint JS API 的 exportAsBase64 等）与
+     * `importPptx`（只在编辑时用，insertSlidesFromBase64）。宿主把两个请求原样转给 Kit；`documentHandle` 取 `file.id`，
+     * 传本选项时 `file.id` 应是该文档的 Kit `documentId`。宿主在 `EDITOR_CAPABILITIES.presentationSlidePackage`
+     * 为真且 Kit 声明 slidePackage 时才传。
+     */
+    slidePackage?: OfflinePresentationSlidePackage;
     link?: never;
     help?: never;
     viewPreferences?: never;
@@ -1093,6 +1128,25 @@ declare type OfflinePresentationOptions = OfflinePresentationBaseOptions & ({
     nextChangeSetRevision: number;
     attachment?: OfflineEditableAttachment;
 });
+
+/**
+ * 宿主的 pptx 转换端口（「页面 → 宿主」请求 presentation.exportPptx / presentation.importPptx），宿主原样转给 Kit。
+ * `documentHandle` 是页面的文档标识（`file.id`；未传时为页面生成的随机标识），宿主据此找到 Kit 文档记录。
+ */
+export declare interface OfflinePresentationSlidePackage {
+    /** 把页面当前快照（MOP JSON，含未保存修改，已按要导出的幻灯片裁好）转成 pptx 字节；只读与编辑都会调用。 */
+    exportPptx(request: {
+        documentHandle: string;
+        content: string;
+    }): Promise<Uint8Array>;
+    /** 把 pptx 字节转成 MOP JSON（资源已写进当前文档）；只在编辑时调用。 */
+    importPptx?(request: {
+        documentHandle: string;
+        file: Uint8Array;
+    }): Promise<{
+        content: string;
+    }>;
+}
 
 declare interface OfflineRawAttachmentPicker {
     open(options: OfflineFilePickerOptions): Promise<OfflineRawPickedFile[]>;
@@ -1313,6 +1367,13 @@ export declare interface OfflineSheetCharts {
      * through a chart export component the page does not mount), so check for an array before reading it.
      */
     export(charts: OfflineSheetChartImageQuery[]): Promise<(OfflineSheetChartImage | undefined)[] | undefined>;
+    /**
+     * Excel `Chart.activate`: selects the chart as a click would (other objects on its sheet are unselected and the cell
+     * selection is put aside), switching to its sheet first. Selection is local and never reaches the document; it is not
+     * brought to front, focused or scrolled into view. Rejects with `Chart not found.` for an unknown id; works on a read-only
+     * page. Only on newer editors; on older editors the member reads as `undefined`.
+     */
+    activate?(chartId: string): Promise<void>;
 }
 
 /**
@@ -1484,7 +1545,8 @@ export declare type OfflineSheetLanguage = typeof SHEET_LANGUAGES[number];
 /**
  * Defined names of the workbook. Writes are refused on a read-only page. Newer Sheet editors also read back the evaluated name:
  * `type` (Range / Double / String / Boolean / Error / Array), `value`, `arrayValues` and `rangeAddress` (Excel NamedItem); on the
- * Sheet editor locked in this release these keys are absent.
+ * Sheet editor locked in this release these keys are absent. For a range name covering more than 10,000 cells those editors omit
+ * `arrayValues` (`value` and `rangeAddress` are still given); read such cells through the range instead.
  */
 export declare interface OfflineSheetNames {
     add(name: OfflineSheetFields & {
@@ -1788,6 +1850,10 @@ export declare interface OfflineSheetTableStyle extends OfflineSheetFields {
 
 /** Table styles of one worksheet. Writes are refused on a read-only page. */
 export declare interface OfflineSheetTableStyles {
+    /**
+     * Applies a table style to `range`. Like Excel's `tables.add`, the new table shows filter buttons unless `style.filter` is
+     * given or `style.firstRow` is false (the editor's own default is no filter buttons; tables created in the editor UI keep it).
+     */
     add(style: OfflineSheetFields & {
         range: OfflineSheetRangeValue;
     }): OfflineSheetTableStyle;
@@ -1922,6 +1988,19 @@ export declare interface OfflineSheetWorksheet {
     getRange(range: OfflineSheetRangeValue): OfflineSheetRange | null;
     /** The range from A1 to the last cell with content, or null for an empty worksheet. */
     getUsedRange(): OfflineSheetRange | null;
+    /**
+     * Excel `Worksheet.getRanges`: reads several A1 areas of this worksheet at once (`"A1:B1, C3"`, comma separated, spaces
+     * ignored, an optional sheet name that must be this worksheet). Only parses the address; nothing is written. `address`
+     * joins each area's address with `,` (`Sheet1!A1:B1,Sheet1!C3`); `areas` are plain cell ranges. Whole rows or columns
+     * (`A:A`, `3:3`) are refused with an invalid-request error (no recorded Excel answer for their address form yet).
+     */
+    getRanges(address: string): {
+        address: string;
+        areaCount: number;
+        areas: Extract<OfflineSheetRangeValue, {
+            type: "cells";
+        }>[];
+    };
     /** Shows or hides this worksheet (its tab); `visible` reads it back. Refused on a read-only page. */
     setVisible(visible: boolean): void;
     /** The write operations below are refused on a read-only page. */
@@ -2106,6 +2185,30 @@ declare interface OfflineWriterBaseOptions extends OfflineEditorBaseOptions {
      * 声明 clipboardStaging 时传。
      */
     clipboardStaging?: OfflineClipboardStagingHost;
+    /**
+     * DOCX → MOW 转换端口 `{ importDocx({ documentHandle, file }) }`：宿主原样转给 Kit 的 convert-docx-to-mow，返回 Kit 的
+     * `{ content, resources }`。页面包装成 Writer SDK 的 `jsApi.word2mowAdapter`，打开 insertOoxml、insertFileFromBase64 与
+     * retrieveStylesFromBase64；只读与编辑都接受。`documentHandle` 取 `file.id`，传本选项时 `file.id` 应是该文档的 Kit
+     * `documentId`。宿主在 `EDITOR_CAPABILITIES.writerDocxPackage` 为真且 Kit 声明 docxPackage 时才传。
+     */
+    docxPackage?: OfflineWriterDocxPackage;
+}
+
+/**
+ * Writer 宿主的 DOCX → MOW 转换端口：宿主把请求原样转给 Kit 的 `convert-docx-to-mow`（documentId 取 `documentHandle`），
+ * 把 Kit 成功响应的 `content`、`resources` 原样返回；失败时 reject，带 Kit 的错误码 `code`。
+ */
+export declare interface OfflineWriterDocxPackage {
+    importDocx(request: {
+        documentHandle: string;
+        file: Uint8Array;
+    }): Promise<{
+        content: string;
+        resources: readonly {
+            key: string;
+            base64: string;
+        }[];
+    }>;
 }
 
 export declare interface OfflineWriterError {

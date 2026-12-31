@@ -51,14 +51,13 @@ runtime 包里的文件放在同一目录，runtime 按自身可执行文件所�
 | --- | --- |
 | `offline-kit-runtime` | runtime 主程序（Windows 为 `.exe`） |
 | `compose-worker` | 表格合并用的子进程（Windows 为 `.exe`） |
-| `modoc.js` | `compose-worker` 加载的脚本 |
 | `mow_wasm.js`、`mow_wasm.d.ts`、`mow_wasm_bg.wasm` | 文档模型的 WebAssembly 文件 |
 | `guide/` | 随包的协议说明，`guide/host-channel.json` 是各命令字段的定义 |
 | `release.json` | 发行信息，见[发行信息](#发行信息) |
 | `LICENSE.md` | 许可声明 |
 | `okfont/` | 只有商业版带：导出 PDF 用的保底字体与其许可证，见[导出 PDF](#导出-pdf) |
 
-- 分发时保持这个布局，不要改名或拆开。`serve` 启动时检查 `compose-worker` 与 `modoc.js` 是否存在，缺少时启动失败。三个 WebAssembly 文件随包提供，`serve` 不读取它们。`okfont/` 不影响启动，但要原样保留、不要改动其中文件，缺失或不全时导出 PDF 返回 `pdf-font-missing`。
+- 分发时保持这个布局，不要改名或拆开。`serve` 启动时检查 `compose-worker` 是否存在，缺少时启动失败。三个 WebAssembly 文件随包提供，`serve` 不读取它们。`okfont/` 不影响启动，但要原样保留、不要改动其中文件，缺失或不全时导出 PDF 返回 `pdf-font-missing`。
 - HarmonyOS 包的文件不同，见[嵌入模式](#嵌入模式-harmonyos)。
 
 ## 标准流
@@ -201,7 +200,7 @@ Host 必须先读到 `ready` 为 `true` 再发送命令，并且不能因为 rea
 
 `set-license` 默认整体替换当前证书；`persist: true` 时同时写入用户配置目录。导入续订证书请带 `append: true`：新证书接在当前证书后面（按原文去重，合并后不超过 16 张、1 MiB），原证书到期前续订证书还没生效时收费功能不中断；当前证书来自环境变量 `OFFICESDK_LICENSE` 或 `OFFICESDK_LICENSE_FILE` 时不能追加，回 `license-append-env-source`。状态的 `purchaseUrl`、`accountUrl` 与收费拒绝失败帧的 `purchaseUrl` 是完整的 `https://` 地址，直接展示即可。证书来源、收费规则与状态字段见随包的 `guide/07-license.md`。
 
-OfficeSDK 商业版的证书卡点默认开启（任何版本），发行包不能用环境变量关闭；没有含 `commercial` 的证书时，下面列出的收费能力都返回 `license-required`。升级前先准备好证书，用 `set-license` 导入（HarmonyOS 嵌入模式每次启动都要导入），或设环境变量 `OFFICESDK_LICENSE`、`OFFICESDK_LICENSE_FILE`。卡点开启后还检查版本有效期：出包日期起 12 个月内收费能力可用，之后返回 `license-version-expired`。社区版规则不变（目前默认关闭）。
+OfficeSDK 商业版的证书卡点默认开启（任何版本），发行包不能用环境变量关闭；没有含 `commercial` 的证书时，下面列出的收费能力都返回 `license-required`。升级前先准备好证书，用 `set-license` 导入（HarmonyOS 嵌入模式每次启动都要导入），或设环境变量 `OFFICESDK_LICENSE`、`OFFICESDK_LICENSE_FILE`。卡点开启后还检查版本有效期：出包日期起 12 个月内收费能力可用，之后返回 `license-version-expired`。社区版 1.0.0 之前默认关闭，1.0.0 起默认启用（发行构建关不掉）；社区版唯一的收费能力是写出 `.pdf`。
 
 证书只认一个收费键 `commercial`（商业版），含它时放行全部收费能力，不含时一律拒绝（`feature` 为 `commercial`）：打开 `.doc`、`.xls`、`.ppt`、模板 `.dot`、`.xlt`、`.pot` 与 WPS 的 `.wps`、`.wpt`、`.et`、`.ett`、`.dps`、`.dpt`；读写 UOF（`.uot`、`.uos`、`.uop`）、`.csv`、`.ods`、`.odt`、`.odp`；打开 `.txt`、`.rtf`；写出任何 `.pdf`（含 Markdown 导出 PDF）与 `.ofd`；PDF 转 `.docx`、`.xlsx`、`.pptx`。水印与证书无关：runtime 自己不加水印；社区版导出与保存的文件总带 officesdk.com 品牌水印和来源（由转换器写，证书去不掉），商业版默认不带水印、只写来源。`.docx`、`.xlsx`、`.pptx` 的打开编辑保存，商业版里它们的模板、启用宏与放映格式（`.dotx`、`.docm`、`.dotm`、`.xltx`、`.xlsm`、`.xltm`、`.potx`、`.potm`、`.pptm`、`.ppsx`、`.ppsm`，社区版打不开），以及打开 PDF、OFD 都免费，不读证书。
 
@@ -212,11 +211,11 @@ OfficeSDK 商业版的证书卡点默认开启（任何版本），发行包不�
 | `document` | `.docx`（包括设了打开密码的文件）；商业版另可打开 `.dotx`、`.docm`、`.dotm`（只能打开，见[OOXML 模板与启用宏的格式](#ooxml-variants)）、`.doc`、`.dot`、`.wps`、`.wpt`（只能打开，见 [WPS 格式](#wps)）、`.txt`、`.rtf`（只能打开，见 [TXT 与 RTF](#txt-rtf)）、`.uot`、`.odt` | `.docx`；商业版另可导出 `.pdf`、`.ofd`、`.uot`、`.odt` |
 | `sheet` | `.xlsx`（包括设了打开密码的文件）；商业版另可打开 `.xltx`、`.xlsm`、`.xltm`（只能打开）、`.xls`、`.xlt`、`.et`、`.ett`（只能打开）、`.uos`、`.csv`、`.ods` | `.xlsx`；商业版另可导出 `.pdf`、`.ofd`（同上）、`.uos`、`.csv`、`.ods` |
 | `presentation` | `.pptx`（包括设了打开密码的文件）；商业版另可打开 `.potx`、`.potm`、`.pptm`、`.ppsx`、`.ppsm`（只能打开）、`.ppt`、`.pot`、`.dps`、`.dpt`（只能打开）、`.uop`、`.odp` | `.pptx`；商业版另可导出 `.pdf`、`.ofd`（同上）、`.uop`、`.odp` |
-| `pdf` | `.pdf`；商业版另可打开 `.ofd`（转成 PDF） | `.pdf`；商业版另可导出 `.ofd`，以及 `.docx`、`.xlsx`、`.pptx`（转换，只写副本） |
+| `pdf` | `.pdf`；商业版另可打开 `.ofd`（转成 PDF） | `.pdf`（写出任何 `.pdf` 要商业版证书；社区版 1.0.0 起无证书时返回 `license-required`，不写文件）；商业版另可导出 `.ofd`，以及 `.docx`、`.xlsx`、`.pptx`（转换，只写副本） |
 
 公开发布的 runtime 是 OfficeSDK 社区版（`--edition` 输出 `community`），能打开上表的 `.docx`、`.xlsx`、`.pptx`、`.pdf`，设了打开密码的 `.docx`、`.xlsx`、`.pptx` 也可以打开（见[文件密码](#文件密码)）。它按文件名拒绝 `.doc`、`.xls`、`.ppt`、二进制模板 `.dot`、`.xlt`、`.pot`、WPS 格式（见 [WPS 格式](#wps)），以及（自本版本起）OOXML 模板、启用宏与放映的格式（见[OOXML 模板与启用宏的格式](#ooxml-variants)）：`open`、`import` 的源文件是这些扩展名时，返回 `legacy-format-unsupported`，不读这个文件（`open` 不建立记录，`import` 不改动已有记录）。内容实际是 `.doc`、`.xls`、`.ppt` 的其他扩展名文件（未加密的 OLE 复合文件，例如改名为 `.xlsx` 的 `.xls`），`open` 与 `import` 同样返回这个码。请用户先在 Office 等软件里把文件另存为 `.docx`、`.xlsx`、`.pptx` 再打开。OfficeSDK 商业版（`--edition` 输出 `full`）另可打开 `.doc`、`.xls`、`.ppt` 与 `.dot`、`.xlt`、`.pot`，分别得到 `document`、`sheet`、`presentation`；保存时同样只写上表「可导出」的格式，这些文件需另存为 `.docx`、`.xlsx`、`.pptx`。
 
-保存与导出写与原文件同类的文件。跨格式转换只有导出 PDF、读写 OFD、读写 UOF、表格读写 CSV 与 ODS、文稿与幻灯片读写 ODT 与 ODP 和 PDF 转文稿、表格、幻灯片，都只有 OfficeSDK 商业版提供（见下文[导出 PDF](#导出-pdf)、[OFD](#ofd)、[UOF](#uof)、[CSV 与 ODS](#csv-ods)、[ODT 与 ODP](#odt-odp)、[PDF 转文稿、表格、幻灯片](#pdf-to-office)）；`.docx`、`.xlsx`、`.pptx` 不能写成 `.doc`、`.xls`、`.ppt`，WPS 格式，模板、启用宏与放映的格式（`.dot`、`.dotx`、`.dotm`、`.docm`、`.xlt`、`.xltx`、`.xltm`、`.xlsm`、`.pot`、`.potx`、`.potm`、`.pptm`、`.ppsx`、`.ppsm`），`.rtf`、`.txt` 或图片，两种构建相同；`.csv`、`.ods` 只有商业版的表格能写，`.odt`、`.odp` 只有商业版的文稿、幻灯片能写。目标不在「可导出」列时返回 `unsupported-format`，响应带中文 `hint` 说明各类文档能写的格式；runtime 在提交合并与写盘之前返回，不写任何文件，编辑不会丢失，仍在记录里。0.3.0-rc.18 及以前 sheet 写成 `.xls` 时返回成功、内容却是 `.xlsx`，现在同样返回 `unsupported-format`。`new` 可以新建 `document`、`sheet`、`presentation` 与 `pdf`（PDF 为一页空白 A4）。
+保存与导出写与原文件同类的文件。写出 `.pdf`（含 PDF 套件保存或导出 `.pdf`）要商业版证书；社区版 1.0.0 起无证书时返回 `license-required`，不写文件。跨格式转换只有导出 PDF、读写 OFD、读写 UOF、表格读写 CSV 与 ODS、文稿与幻灯片读写 ODT 与 ODP 和 PDF 转文稿、表格、幻灯片，都只有 OfficeSDK 商业版提供（见下文[导出 PDF](#导出-pdf)、[OFD](#ofd)、[UOF](#uof)、[CSV 与 ODS](#csv-ods)、[ODT 与 ODP](#odt-odp)、[PDF 转文稿、表格、幻灯片](#pdf-to-office)）；`.docx`、`.xlsx`、`.pptx` 不能写成 `.doc`、`.xls`、`.ppt`，WPS 格式，模板、启用宏与放映的格式（`.dot`、`.dotx`、`.dotm`、`.docm`、`.xlt`、`.xltx`、`.xltm`、`.xlsm`、`.pot`、`.potx`、`.potm`、`.pptm`、`.ppsx`、`.ppsm`），`.rtf`、`.txt` 或图片，两种构建相同；`.csv`、`.ods` 只有商业版的表格能写，`.odt`、`.odp` 只有商业版的文稿、幻灯片能写。目标不在「可导出」列时返回 `unsupported-format`，响应带中文 `hint` 说明各类文档能写的格式；runtime 在提交合并与写盘之前返回，不写任何文件，编辑不会丢失，仍在记录里。0.3.0-rc.18 及以前 sheet 写成 `.xls` 时返回成功、内容却是 `.xlsx`，现在同样返回 `unsupported-format`。`new` 可以新建 `document`、`sheet`、`presentation` 与 `pdf`（PDF 为一页空白 A4）。
 
 ### OOXML 模板与启用宏的格式 {#ooxml-variants}
 
@@ -241,9 +240,9 @@ OfficeSDK 商业版能打开 Office 的模板、启用宏和放映的文件（�
 
 OfficeSDK 商业版的 macOS、Windows、Linux 与 HarmonyOS 包可以把文稿、表格、幻灯片导出为 PDF：`export` 的 `target` 扩展名为 `.pdf`（不分大小写），或 `save` 带扩展名为 `.pdf` 的 `target`。PDF 渲染只用 `<工作根>/user-fonts`（Host 在启动 runtime 之前放好）、runtime 包内的保底字体 `okfont/` 与系统字体目录里的字体，并按文档里写的字体名找（如等线、宋体、微软雅黑、Calibri）。Windows 系统自带这些字体；macOS、Linux 与 HarmonyOS 通常没有。文档要的字体本机没装时，由转换器在字体目录里回退，回退不到的文字改用 `okfont/` 的保底字体，导出照常成功，但字形与分页和原文档不同（见下面「字体回退」）。包内 `okfont/` 缺失或不全（被删掉或改动过）时返回 `pdf-font-missing`，`hint` 说明怎么处理，不写任何文件；字体目录里一个字体文件都没有时，文稿、表格、幻灯片也都返回 `pdf-font-missing`。要让版式与原文档一致，Host 仍需准备文档用到的字体；Host 准备的字体，授权由 Host 负责。公开发布的 OfficeSDK 社区版不支持（社区版的包也不带 `okfont/`）。不支持时返回 `unsupported-format`，`hint` 说明原因，不写任何文件。`license-status` 返回的 `formats.officeToPdf` 表示当前 runtime 能否导出 PDF，为 `false` 时不要提供这个入口。
 
-- 另存为 `.pdf` 只写一份副本：记录仍绑定原文件，未保存状态不变，成功响应带 `rebound: false`（见[文档会话](#文档会话)）。`pdf` 套件另存为 `.pdf` 照常改绑。
+- 另存为 `.pdf` 只写一份副本：记录仍绑定原文件，未保存状态不变，成功响应带 `rebound: false`（见[文档会话](#文档会话)）。`pdf` 套件另存为 `.pdf` 在证书放行时照常改绑；社区版 1.0.0 起无证书时保存或导出 `.pdf` 返回 `license-required`，不写文件、不改绑。
 - 字体目录：依次为 `<工作根>/fonts-ttf`（CFF 字体的转换缓存，见下）、`<工作根>/user-fonts`、包内 `okfont/`、系统字体目录，同名字体先用排在前面的；runtime 启动后第一次用到时确定，之后新放的字体要重启 runtime 才用上。
-- 保底字体 `okfont/`：商业版包内自带 okfont-basic，`required/` 为 Carlito、Noto Sans SC、Noto Sans Symbols 2，`serif/` 为 Caladea、Noto Serif SC，`LICENSES/` 为这些字体的许可证（SIL OFL 1.1；Caladea 为 Apache-2.0）。字体按族名识别：文档点名 Carlito、Caladea、Noto Sans SC 等族时直接用它们，其余字体按名字找不到时才落到这里；它们与 Office 字体不同名，不会遮住本机已装的 Office 字体。桌面 runtime 在可执行文件所在目录找它（与 `modoc.js` 相同），HarmonyOS 在 `resourceDir` 下找（见[嵌入模式](#嵌入模式-harmonyos)）。Noto Sans SC 是可变字体，用它画的文字在 PDF 里可能写成 Type3 字形，这部分文字复制、搜索的效果可能不好。缺 `okfont/` 时 runtime 的 stderr 日志保留转换器原文 `fallback fonts missing, deploy okfont-basic into the font dirs`。
+- 保底字体 `okfont/`：商业版包内自带 okfont-basic，`required/` 为 Carlito、Noto Sans SC、Noto Sans Symbols 2，`serif/` 为 Caladea、Noto Serif SC，`LICENSES/` 为这些字体的许可证（SIL OFL 1.1；Caladea 为 Apache-2.0）。字体按族名识别：文档点名 Carlito、Caladea、Noto Sans SC 等族时直接用它们，其余字体按名字找不到时才落到这里；它们与 Office 字体不同名，不会遮住本机已装的 Office 字体。桌面 runtime 在可执行文件所在目录找它，HarmonyOS 在 `resourceDir` 下找（见[嵌入模式](#嵌入模式-harmonyos)）。Noto Sans SC 是可变字体，用它画的文字在 PDF 里可能写成 Type3 字形，这部分文字复制、搜索的效果可能不好。缺 `okfont/` 时 runtime 的 stderr 日志保留转换器原文 `fallback fonts missing, deploy okfont-basic into the font dirs`。
 - 字体回退：文稿、表格、幻灯片缺字体时都由转换器在字体目录里回退，runtime 不改文档里的字体名，也不复制、不改任何字体文件。转换器不保证落到本机的同类字体，版式按实际用到的字体排，与 Windows 上 Word 的分页不保证一致。macOS 上只有系统字体与 `okfont/` 时的已知情况：中文落到 `okfont/` 的 Noto Sans SC（PDF 里为 Type3 字形），宋体、仿宋、楷体、华文中宋等衬线字体也画成无衬线；韩文可能画成方框；只有 Windows 符号字体才有的字（例如 U+1D11E 𝄞）没有字体能画时整份导出返回 `pdf-font-missing`。要让版式与原文档一致，请把文档用到的字体放进 `<工作根>/user-fonts`。
 - CFF 字体：`<工作根>/user-fonts` 里只有 CFF 轮廓的字体（例如官方发布的 Noto Sans CJK、思源黑体 OTF/OTC）由 runtime 在本机转成 TrueType 后使用，缓存在 `<工作根>/fonts-ttf/`，按源文件只转一次（Noto Sans CJK SC Regular 首次约 0.85 秒、占 18.6 MB），之后启动直接用；转不了的字体按缺失处理。只转 `user-fonts`，不转系统字体，转换结果只在本机缓存；商业字体请先确认授权允许格式转换。表格导出 PDF 暂时不用 `user-fonts` 里的字体（上游限制，与是否 CFF 无关）。
 - PDF 不加密：设了文件密码的文档导出的 PDF 没有密码，原文件和密码不变。
@@ -323,7 +322,7 @@ OfficeSDK 商业版在能导出 PDF 的平台上（macOS、Windows、Linux x64/a
 - 水印：runtime 不加水印；PDF 转出的文件不带品牌水印与来源。
 - 字体：转 `.xlsx`、`.pptx` 时，没有文字层的 PDF 借 PDF 的字体目录（`<工作根>/user-fonts`、包内 `okfont/` 与系统字体目录）按字形识别文字；转 `.docx` 不使用 `user-fonts`，只拿系统字体作参考。没有字体时照常转换，不会因此返回 `pdf-font-missing`。
 - 与导出 PDF 一样，同一个 runtime 一次只做一个转换，转换期间其他命令要等它完成。转 `.xlsx`、`.pptx` 时转换器每次都会读取字体目录来识别字形（即使 PDF 本身有文字层也一样），比转 `.docx` 慢、占内存多。在一台 Apple 芯片的 Mac 上（系统自带字体）实测：1 页的合同样例转 `.docx` 不到 0.5 秒，2 到 3 页的表格、幻灯片样例转 `.xlsx`、`.pptx` 约 3 到 6 秒，runtime 峰值内存比转 `.docx` 时多约 0.6 到 0.7 GB；实际耗时随机器、字体数量和 PDF 内容变化。Host 把它当作耗时操作，显示进度，不要指望同一个 runtime 的其他命令立即返回。
-- 不支持时返回 `unsupported-format`，`hint` 说明原因：社区版为「社区版暂不支持把 PDF 转为文稿、表格、幻灯片，PDF 只能保存或导出为 .pdf」，其他构建为「本平台的 Kit 暂不支持把 PDF 转为文稿、表格、幻灯片，PDF 只能保存或导出为 .pdf」。不写任何文件，不要提示购买。
+- 不支持时返回 `unsupported-format`，`hint` 说明原因：社区版为「社区版暂不支持把 PDF 转为文稿、表格、幻灯片，PDF 只能保存或导出为 .pdf」，其他构建为「本平台的 Kit 暂不支持把 PDF 转为文稿、表格、幻灯片，PDF 只能保存或导出为 .pdf」。不写任何文件，不要提示购买。这条是 PDF→Office 没有能力时的格式错误（产品现有文案）；社区版保存 PDF 本身走证书卡点，无证书时返回 `license-required`，不是这一条。
 - 个别 PDF 的内容转不成幻灯片（目前只有 `.pptx` 目标会这样）时返回 `unsupported-format`，`hint` 为「这个 PDF 含有无法转成幻灯片（.pptx）的内容，可以改为转成 .docx 或 .xlsx，或保留 .pdf」，另带 `detail`（转换器的诊断文本，记进日志，不要解析或展示给用户）。这种情况取决于文件内容：换一种目标或换一个文件可能就成功，Host 不要按错误码记下「这种格式不支持」。字体类失败返回 `pdf-font-missing`；其他转换失败返回 `convert-failed`，可能带 `detail`。都不写目标，PDF 的编辑仍在记录里。
 
 ## 错误码
@@ -345,9 +344,9 @@ OfficeSDK 商业版在能导出 PDF 的平台上（macOS、Windows、Linux x64/a
 
 ## 嵌入模式（HarmonyOS）
 
-HarmonyOS 应用不能执行可执行文件，runtime 以 N-API 模块 `liboffline_kit.so` 运行在应用进程里。命令帧、侧流帧、命令与错误码同上。包内文件：`liboffline_kit.so`（放进 HAP 模块的 `libs/arm64-v8a/`）、ArkTS 类型声明 `index.d.ts`、`modoc.js`、三个 WebAssembly 文件、`guide/`、`release.json`、`LICENSE.md`，商业版另有 `okfont/`；没有 `offline-kit-runtime` 与 `compose-worker`。
+HarmonyOS 应用不能执行可执行文件，runtime 以 N-API 模块 `liboffline_kit.so` 运行在应用进程里。命令帧、侧流帧、命令与错误码同上。包内文件：`liboffline_kit.so`（放进 HAP 模块的 `libs/arm64-v8a/`）、ArkTS 类型声明 `index.d.ts`、三个 WebAssembly 文件、`guide/`、`release.json`、`LICENSE.md`，商业版另有 `okfont/`；没有 `offline-kit-runtime` 与 `compose-worker`。
 
-Host 把 `modoc.js` 放进 rawfile，启动前复制到应用沙箱里的一个目录，把这个目录作为 `resourceDir` 传给 `start`。商业版还要把整个 `okfont/` 目录一起放进 rawfile，启动前原样复制到 `resourceDir/okfont/`：文件名含方括号（例如 `NotoSansSC[wght].ttf`），不要改名，也不要漏掉或改动文件，缺失或不全时导出 PDF 返回 `pdf-font-missing`。
+Host 在应用沙箱里准备一个目录，作为 `resourceDir` 传给 `start`；社区版没有要放进去的文件。商业版要把整个 `okfont/` 目录放进 rawfile，启动前原样复制到 `resourceDir/okfont/`：文件名含方括号（例如 `NotoSansSC[wght].ttf`），不要改名，也不要漏掉或改动文件，缺失或不全时导出 PDF 返回 `pdf-font-missing`。
 
 ```ts
 import kit from 'liboffline_kit.so';
@@ -360,7 +359,7 @@ kit.edition();                // 与 offline-kit-runtime --edition 相同：comm
 
 | 成员 | 说明 |
 | --- | --- |
-| `start(resourceDir, workDir, onFrame, onSide, onExit, maxFrameBytes?)` | 启动并立即返回 runtime 句柄。`resourceDir` 是放 `modoc.js`（商业版还有 `okfont/`）的沙箱目录，`workDir` 对应 `serve --work`；`onFrame` 收到去掉长度前缀的响应帧（第一条是 ready），`onSide` 收到侧流原始字节，`onExit` 在停止时调用（正常关闭为 `null`，失败为错误文本）；可选的 `maxFrameBytes` 声明 Host 能收的最大帧，不传时 67108864（见「帧上限」） |
+| `start(resourceDir, workDir, onFrame, onSide, onExit, maxFrameBytes?)` | 启动并立即返回 runtime 句柄。`resourceDir` 是资源沙箱目录（商业版放 `okfont/`），`workDir` 对应 `serve --work`；`onFrame` 收到去掉长度前缀的响应帧（第一条是 ready），`onSide` 收到侧流原始字节，`onExit` 在停止时调用（正常关闭为 `null`，失败为错误文本）；可选的 `maxFrameBytes` 声明 Host 能收的最大帧，不传时 67108864（见「帧上限」） |
 | `handle.send(frame)` | 写一条命令帧（不带长度前缀）；超过生效的帧上限（默认 67108864 字节）直接抛错，属于明确失败 |
 | `handle.sideWrite(bytes)` | 写侧流字节（插入媒体） |
 | `handle.close()` | 等同结束 stdin，处理完已接受的命令后停止 |
@@ -433,7 +432,7 @@ runtime 包与页面整合包都带同一份发行信息：runtime 包根目录�
 
 - 工作根里的文件与目录结构（打开中的记录、关联表、转换临时目录）。Host 只把工作根交给 runtime，不读写其中内容。
 - `production.json` 的字段含义。它由随包的转换器解释，runtime 只检查它是 JSON 对象。
-- runtime 包里辅助文件（`compose-worker`、`modoc.js`、`mow_wasm*`）的调用方式与它们之间的协议。按[包内文件](#包内文件)的布局随 runtime 分发即可（HarmonyOS 另按 `resourceDir` 的要求复制 `modoc.js` 与 `okfont/`）。
+- runtime 包里辅助文件（`compose-worker`、`mow_wasm*`）的调用方式与它们之间的协议。按[包内文件](#包内文件)的布局随 runtime 分发即可（HarmonyOS 另按 `resourceDir` 的要求复制 `okfont/`）。
 - runtime 对进程环境变量（`CONFIG_PATH`、`TMPDIR`）的具体用法。
 - stderr 上的文本，以及失败响应里英文 `error` 的措辞。
 - 参考集成里 Host 自己的方法名、页面桥接方式与资源地址。runtime 只认上面的命令帧，不提供 HTTP 服务；页面加载资源、读取媒体所用的地址（自定义协议或本地 HTTP）由 Host 实现。
